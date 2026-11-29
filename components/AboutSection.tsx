@@ -24,13 +24,13 @@ export default function AboutSection() {
 
         {/* Full-Width Angled Light Plaster Board */}
         <div
-          className="relative z-10 w-full bg-[#DAD7D0] text-[#11191B] py-8 sm:py-10 lg:py-12 shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden"
+          className="relative z-10 w-full bg-[#DAD7D0] text-[#11191B] py-7 sm:py-9 lg:py-11 shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden"
           style={{
             clipPath:
               "polygon(54px 0%, calc(100% - 28px) 0%, 100% 28px, 100% calc(100% - 46px), calc(100% - 56px) 100%, 0% 100%, 0% 46px)",
           }}
         >
-          {/* Full-Bleed Light Background Image (Top/Bottom/Left/Right Fitted, Mobile Zoomed) */}
+          {/* Full-Bleed Light Background Image */}
           <img
             src="/light-bg.png"
             alt=""
@@ -109,11 +109,11 @@ export default function AboutSection() {
               </p>
             </div>
 
-            {/* Bottom 2 Cards */}
-            <div className="relative z-20 isolate mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7 max-w-5xl">
+            {/* Bottom 2 Compact Square-ish Cards (No Extra Empty Space) */}
+            <div className="relative z-20 isolate mt-5 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-[680px]">
               {/* Our Mission Card */}
               <div
-                className="relative overflow-hidden px-6 py-5 sm:px-7 sm:py-6 text-white"
+                className="relative overflow-hidden px-5 py-4 sm:px-6 sm:py-5 text-white"
                 style={{
                   borderRadius: "18px",
                   backgroundColor: "#041619",
@@ -132,12 +132,12 @@ export default function AboutSection() {
                   }}
                 />
 
-                <div className="relative z-10 flex items-start gap-4 sm:gap-5">
+                <div className="relative z-10 flex flex-col gap-3">
                   <div
-                    className="mt-0.5 shrink-0 text-[#26F0D6]"
+                    className="shrink-0 text-[#26F0D6]"
                     style={{ filter: "drop-shadow(0 0 8px rgba(38, 240, 214, 0.75))" }}
                   >
-                    <svg viewBox="0 0 48 48" fill="none" className="h-11 w-11 sm:h-12 sm:w-12">
+                    <svg viewBox="0 0 48 48" fill="none" className="h-9 w-9 sm:h-10 sm:w-10">
                       <circle cx="22" cy="26" r="15" stroke="currentColor" strokeWidth="2.8" />
                       <circle cx="22" cy="26" r="9" stroke="currentColor" strokeWidth="2.5" />
                       <circle cx="22" cy="26" r="3" fill="currentColor" />
@@ -152,10 +152,10 @@ export default function AboutSection() {
                   </div>
 
                   <div>
-                    <h3 className="text-xl sm:text-[22px] font-extrabold text-white tracking-tight leading-snug">
+                    <h3 className="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug">
                       Our Mission
                     </h3>
-                    <p className="mt-1.5 text-xs sm:text-[13.5px] leading-[1.55] text-[#D7E2E1] max-w-[280px] sm:max-w-[305px]">
+                    <p className="mt-1 text-xs sm:text-[13px] leading-[1.5] text-[#D7E2E1]">
                       To create impactful, high-quality iPhone content and creative
                       solutions that help brands grow.
                     </p>
@@ -165,7 +165,7 @@ export default function AboutSection() {
 
               {/* Our Vision Card */}
               <div
-                className="relative overflow-hidden px-6 py-5 sm:px-7 sm:py-6 text-white"
+                className="relative overflow-hidden px-5 py-4 sm:px-6 sm:py-5 text-white"
                 style={{
                   borderRadius: "18px",
                   backgroundColor: "#0A0B0C",
@@ -184,12 +184,12 @@ export default function AboutSection() {
                   }}
                 />
 
-                <div className="relative z-10 flex items-start gap-4 sm:gap-5">
+                <div className="relative z-10 flex flex-col gap-3">
                   <div
-                    className="mt-0.5 shrink-0 text-[#FBBF24]"
+                    className="shrink-0 text-[#FBBF24]"
                     style={{ filter: "drop-shadow(0 0 8px rgba(251, 191, 36, 0.75))" }}
                   >
-                    <svg viewBox="0 0 48 48" fill="none" className="h-11 w-11 sm:h-12 sm:w-12">
+                    <svg viewBox="0 0 48 48" fill="none" className="h-9 w-9 sm:h-10 sm:w-10">
                       <path
                         d="M5 24C9.5 15.5 16 12 24 12C32 12 38.5 15.5 43 24C38.5 32.5 32 36 24 36C16 36 9.5 32.5 5 24Z"
                         stroke="currentColor"
@@ -202,10 +202,10 @@ export default function AboutSection() {
                   </div>
 
                   <div>
-                    <h3 className="text-xl sm:text-[22px] font-extrabold text-white tracking-tight leading-snug">
+                    <h3 className="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug">
                       Our Vision
                     </h3>
-                    <p className="mt-1.5 text-xs sm:text-[13.5px] leading-[1.55] text-[#E2DFDA] max-w-[280px] sm:max-w-[305px]">
+                    <p className="mt-1 text-xs sm:text-[13px] leading-[1.5] text-[#E2DFDA]">
                       To be a leading mobile-first creative studio that empowers stories,
                       brands, and founders across the region.
                     </p>

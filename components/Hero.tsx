@@ -23,14 +23,18 @@ function AnimatedStatValue({
   target,
   suffix = "+",
   startAnimation,
-  duration = 1400,
+  duration = 1500,
   className = "",
 }: AnimatedStatValueProps) {
   const [count, setCount] = useState(0);
   const [settled, setSettled] = useState(false);
 
   useEffect(() => {
-    if (!startAnimation) return;
+    if (!startAnimation) {
+      setCount(0);
+      setSettled(false);
+      return;
+    }
 
     let frameId: number;
     let startTime: number | null = null;
@@ -41,7 +45,6 @@ function AnimatedStatValue({
       const elapsed = timestamp - startTime;
       const progress = Math.min(elapsed / duration, 1);
 
-      // Ease-out cubic for crisp deceleration
       const eased = 1 - Math.pow(1 - progress, 3);
       const currentValue = Math.round(eased * target);
       setCount(currentValue);
@@ -60,8 +63,8 @@ function AnimatedStatValue({
 
   return (
     <span
-      className={`inline-block transition-transform duration-300 ${
-        settled ? "scale-100" : "scale-[1.03]"
+      className={`inline-block tabular-nums transition-transform duration-300 ${
+        settled ? "scale-100" : "scale-[1.04] text-[#28E8D0]"
       } ${className}`}
     >
       {count}
@@ -75,21 +78,12 @@ export default function Hero() {
   const [statsVisible, setStatsVisible] = useState(false);
 
   useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
+    // Wait until LogoPreloader finishes (~1.75s) so counting is clearly visible on screen
+    const preloaderDoneTimer = setTimeout(() => {
+      setStatsVisible(true);
+    }, 1850);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setStatsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
+    return () => clearTimeout(preloaderDoneTimer);
   }, []);
 
   const desktopStats = [
@@ -108,9 +102,8 @@ export default function Hero() {
     <section
       ref={heroRef}
       id="home"
-      className="relative w-full min-h-[84vh] lg:min-h-[90vh] flex flex-col justify-between bg-[#091315] text-[#F3E7D9] overflow-hidden pt-4 pb-6 sm:pt-10 sm:pb-10 lg:py-12"
+      className="relative w-full min-h-[82vh] lg:min-h-[88vh] flex flex-col justify-between bg-[#091315] text-[#F3E7D9] overflow-hidden pt-0 pb-6 sm:pt-2 sm:pb-9 lg:pt-3 lg:pb-10"
     >
-      {/* Subtle Studio Texture & Ambient Motion Keyframes */}
       <style jsx>{`
         @keyframes heroAmbientPulse {
           0%,
@@ -151,7 +144,7 @@ export default function Hero() {
         }}
       />
 
-      {/* Mobile Background Image (Below md — clean framing so rig & studio lights stay clear) */}
+      {/* Mobile Background Image (Below md) */}
       <div
         className="pointer-events-none block md:hidden absolute inset-0 z-0 bg-cover bg-no-repeat bg-[center_78%] scale-105 origin-center opacity-100"
         style={{
@@ -160,7 +153,7 @@ export default function Hero() {
         }}
       />
 
-      {/* Mobile Image Texture + Effects Layer (Grid + Grain + Teal/Amber Glow + Animated Light Beam) */}
+      {/* Mobile Image Texture + Effects Layer */}
       <div
         aria-hidden="true"
         className="pointer-events-none block md:hidden absolute inset-0 z-[1]"
@@ -178,7 +171,7 @@ export default function Hero() {
         className="pointer-events-none block md:hidden absolute top-20 right-2 z-[1] h-56 w-28 rotate-12 bg-gradient-to-b from-amber-400/16 via-amber-500/6 to-transparent blur-xl"
       />
 
-      {/* Textured Studio Overlay: Fine Grid + Micro Grain + Teal/Amber Glow */}
+      {/* Textured Studio Overlay */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1] opacity-[0.16]"
@@ -222,7 +215,7 @@ export default function Hero() {
         }}
       />
 
-      {/* Mobile Overlay over Image + Texture */}
+      {/* Mobile Overlay */}
       <div
         className="pointer-events-none block md:hidden absolute inset-0 z-[2]"
         style={{
@@ -238,21 +231,17 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-grow flex flex-col justify-between">
         {/* Upper / Main Content Area */}
-        <div className="relative px-0.5 py-1 sm:px-7 sm:py-4 my-auto">
-          {/* Desktop Top Corner Brackets */}
+        <div className="relative px-0.5 pt-1 pb-1 sm:px-7 sm:py-3 my-auto">
           <span className="pointer-events-none hidden md:block absolute top-0 left-0 h-6 w-6 border-t-[1.5px] border-l-[1.5px] border-[#F3E7D9]/45" />
           <span className="pointer-events-none hidden md:block absolute top-0 right-0 h-6 w-6 border-t-[1.5px] border-r-[1.5px] border-[#F3E7D9]/45" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8 py-1 sm:py-4">
-            {/* Left / Mobile Top Content Column */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8 py-0.5 sm:py-3">
             <div className="lg:col-span-7 space-y-3.5 sm:space-y-5 max-w-xl">
-              {/* Eyebrow Label */}
               <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#F3E7D9]/90">
                 <span className="h-2 w-2 rounded-full bg-[#E50914] animate-pulse" />
                 <span>CREATIVE IPHONE PRODUCTION STUDIO</span>
               </div>
 
-              {/* Main Headline */}
               <h1 className="text-[38px] sm:text-5xl lg:text-[62px] font-extrabold tracking-tight leading-[1.03] text-[#F3E7D9] drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
                 Build. Create.
                 <span className="mt-1 flex flex-wrap items-center gap-x-4">
@@ -280,18 +269,16 @@ export default function Hero() {
                 </span>
               </h1>
 
-              {/* Subheadline */}
               <p className="text-sm sm:text-base lg:text-[17px] leading-[1.52] text-[#F3E7D9]/85 font-normal max-w-[340px] sm:max-w-md drop-shadow-[0_1px_8px_rgba(0,0,0,0.65)]">
                 From idea to final production — we create high-impact iPhone
                 content, stories and studio setups for camera-shy founders and
                 growing brands.
               </p>
 
-              {/* CTA Buttons — Compact on Mobile so Rig & Camera Lens Stay Visible */}
-              <div className="flex flex-wrap sm:flex-row items-center gap-2 sm:gap-3 pt-0.5 sm:pt-1">
+              <div className="flex flex-row items-center gap-2.5 sm:gap-3.5 pt-1 sm:pt-1.5">
                 <a
                   href="#consultation"
-                  className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 sm:gap-2.5 rounded-full bg-[#F3E7D9] md:bg-gradient-to-r md:from-[#24d8c1] md:to-[#1DB9A5] px-4 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-[#091315] hover:brightness-105 active:scale-[0.99] transition shadow-[0_6px_24px_rgba(0,0,0,0.45)] md:shadow-[0_0_28px_rgba(29,185,165,0.35)] whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F3E7D9] md:bg-gradient-to-r md:from-[#24d8c1] md:to-[#1DB9A5] px-4 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-[#091315] hover:brightness-105 active:scale-[0.99] transition shadow-[0_6px_24px_rgba(0,0,0,0.45)] md:shadow-[0_0_28px_rgba(29,185,165,0.35)] whitespace-nowrap"
                 >
                   <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4 md:hidden text-[#091315]" />
                   <span>Book Consultation</span>
@@ -301,7 +288,7 @@ export default function Hero() {
 
                 <a
                   href="#portfolio"
-                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2.5 rounded-full border border-[#F3E7D9]/25 md:border-[#F3E7D9]/35 bg-[#091315]/80 backdrop-blur-xs px-3.5 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-[#F3E7D9] hover:text-[#1DB9A5] hover:border-[#1DB9A5] transition whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#F3E7D9]/25 md:border-[#F3E7D9]/35 bg-[#091315]/80 backdrop-blur-xs px-4 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-[#F3E7D9] hover:text-[#1DB9A5] hover:border-[#1DB9A5] transition whitespace-nowrap"
                 >
                   <span className="flex h-5 w-5 items-center justify-center rounded-full border border-[#F3E7D9]/60 md:border-none md:bg-[#F3E7D9] text-[#F3E7D9] md:text-[#091315]">
                     <Play className="h-2.5 w-2.5 fill-current ml-0.5" />
@@ -311,16 +298,14 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Right Column Space on Desktop */}
             <div className="hidden lg:block lg:col-span-5 min-h-[240px]" />
           </div>
 
-          {/* Mobile Spacer so iPhone Rig & Amber Lights Have Clear Breathing Space */}
           <div className="h-44 sm:h-52 md:hidden" />
         </div>
 
         {/* Bottom Stats Bar */}
-        <div className="relative mt-1 sm:mt-6 md:border-t md:border-[#F3E7D9]/15 pt-3 pb-0 md:pt-6 md:pb-2 px-1 sm:px-8">
+        <div className="relative mt-1 sm:mt-5 md:border-t md:border-[#F3E7D9]/15 pt-3 pb-0 md:pt-5 md:pb-2 px-1 sm:px-8">
           <span className="pointer-events-none hidden md:block absolute top-3 left-0 h-5 w-5 border-t-[1.5px] border-l-[1.5px] border-[#F3E7D9]/45" />
           <span className="pointer-events-none hidden md:block absolute top-3 right-0 h-5 w-5 border-t-[1.5px] border-r-[1.5px] border-[#F3E7D9]/45" />
           <span className="pointer-events-none hidden md:block absolute bottom-0 left-0 h-5 w-5 border-b-[1.5px] border-l-[1.5px] border-[#F3E7D9]/45" />
@@ -338,7 +323,7 @@ export default function Hero() {
                     target={item.target}
                     suffix={item.suffix}
                     startAnimation={statsVisible}
-                    duration={1300 + idx * 180}
+                    duration={1400 + idx * 200}
                   />
                 </div>
                 <div className="mt-1 text-xs font-medium text-[#F3E7D9]/85 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
@@ -363,7 +348,7 @@ export default function Hero() {
                       target={item.target}
                       suffix={item.suffix}
                       startAnimation={statsVisible}
-                      duration={1400 + idx * 200}
+                      duration={1500 + idx * 220}
                     />
                   </div>
                   <div className="mt-0.5 text-xs font-medium text-[#F3E7D9]/75">

@@ -4,9 +4,9 @@ import React, { useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
-  Video,
+  PenTool,
   Camera,
-  Layers,
+  Scissors,
 } from "lucide-react";
 
 interface ServiceItem {
@@ -14,6 +14,7 @@ interface ServiceItem {
   title: string;
   subtitle: string;
   tag: string;
+  deliverable: string;
   icon: React.ComponentType<{ className?: string }>;
   image: string;
   desktopPos: string;
@@ -23,36 +24,39 @@ interface ServiceItem {
 
 const SERVICES: ServiceItem[] = [
   {
-    id: "video-production",
-    title: "Video Production",
-    subtitle: "Brand Films, Ads, Reels & Documentaries",
-    tag: "4K / ProRes Mobile Rig",
-    icon: Video,
-    image: "/iphone-shooting.png",
-    desktopPos: "38% center",
-    mobilePos: "35% center",
+    id: "scripting-storytelling",
+    title: "Scripting and Storytelling",
+    subtitle: "Sharp hooks, founder narratives, structured scripts & shot flow",
+    tag: "Hooks & Narrative",
+    deliverable: "Scripts • Angles • Shot Plan",
+    icon: PenTool,
+    image: "/contant-writing.png",
+    desktopPos: "40% center",
+    mobilePos: "36% center",
     accent: "amber",
   },
   {
-    id: "photography",
-    title: "Photography",
-    subtitle: "Product Shots, Founder Portraits & Studio Stills",
-    tag: "Studio & Natural Light",
+    id: "shooting",
+    title: "Shooting",
+    subtitle: "Agile iPhone production, lighting, framing & guided on-set direction",
+    tag: "4K / ProRes iPhone Rig",
+    deliverable: "Multi-Angle • Guided Direction",
     icon: Camera,
-    image: "/photoshot.png",
+    image: "/iphone-shooting.png",
     desktopPos: "38% center",
     mobilePos: "35% center",
     accent: "teal",
   },
   {
-    id: "content-strategy",
-    title: "Content Strategy",
-    subtitle: "Hooks, Scripts, Shot Lists & Growth Systems",
-    tag: "Retention & Conversion",
-    icon: Layers,
-    image: "/contant-writing.png",
-    desktopPos: "40% center",
-    mobilePos: "36% center",
+    id: "editing",
+    title: "Editing",
+    subtitle: "Tight retention pacing, color polish, captions & sound design",
+    tag: "Post & Retention Cut",
+    deliverable: "Reels • Ads • Brand Cuts",
+    icon: Scissors,
+    image: "/photoshot.png",
+    desktopPos: "38% center",
+    mobilePos: "35% center",
     accent: "amber",
   },
 ];
@@ -106,7 +110,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative w-full bg-[#091315] text-[#F3E7D9] pt-5 pb-5 sm:pt-7 sm:pb-7 lg:pt-8 lg:pb-8 overflow-hidden"
+      className="relative w-full bg-[#091315] text-[#F3E7D9] pt-6 pb-6 sm:pt-8 sm:pb-8 lg:pt-9 lg:pb-9 overflow-hidden"
     >
       {/* Card Reveal & Ambient Glow Keyframes */}
       <style jsx>{`
@@ -171,22 +175,22 @@ export default function Services() {
       <div className="pointer-events-none hidden sm:block absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-amber-500/50 via-[#1DB9A5]/70 to-amber-400/50" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Compact Header + Quick Selector Tabs */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        {/* Header + Spacious Service Switcher Tabs */}
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/85 mb-1">
+            <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/85 mb-1.5">
               <span className="h-[2px] w-4 bg-[#1DB9A5]" />
               <span>OUR SERVICES</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#F3E7D9]">
-              End-to-End Creative{" "}
-              <span className="text-[#1DB9A5]">Solutions.</span>
+              Three Focused Pillars.{" "}
+              <span className="text-[#1DB9A5]">Zero Friction.</span>
             </h2>
           </div>
 
-          {/* Quick Service Switcher Pills */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          {/* Spacious Filter / Service Tabs */}
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             {SERVICES.map((item, idx) => {
               const isSelected = idx === activeIndex;
               return (
@@ -194,13 +198,14 @@ export default function Services() {
                   key={item.id}
                   type="button"
                   onClick={() => handleSelect(idx)}
-                  className={`rounded-full px-3 py-1 text-[11px] font-bold transition cursor-pointer border ${
+                  className={`rounded-full px-4 py-1.5 sm:px-5 sm:py-2 text-xs font-bold tracking-wide transition cursor-pointer border ${
                     isSelected
-                      ? "border-[#28E8D0] bg-[#1DB9A5]/20 text-[#28E8D0] shadow-[0_0_14px_rgba(40,232,208,0.2)]"
-                      : "border-[#F3E7D9]/15 bg-[#071113]/70 text-[#F3E7D9]/70 hover:border-[#F3E7D9]/40 hover:text-white"
+                      ? "border-[#28E8D0] bg-[#1DB9A5]/20 text-[#28E8D0] shadow-[0_0_16px_rgba(40,232,208,0.22)]"
+                      : "border-[#F3E7D9]/20 bg-[#071113]/80 text-[#F3E7D9]/75 hover:border-[#F3E7D9]/45 hover:text-white"
                   }`}
                 >
-                  0{idx + 1}. {item.title}
+                  <span className="mr-1.5 opacity-75">0{idx + 1}</span>
+                  <span>{item.title}</span>
                 </button>
               );
             })}
@@ -209,7 +214,7 @@ export default function Services() {
 
         {/* ==================== MOBILE VIEW (Below md) ==================== */}
         <div
-          className="mt-3.5 flex md:hidden items-center gap-2"
+          className="mt-4 flex md:hidden items-center gap-2"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -237,8 +242,8 @@ export default function Services() {
                 boxShadow: cardGlowShadow,
               }}
             >
-              <div className="relative w-full h-[126px] bg-[#071113] rounded-[14.5px] overflow-hidden flex items-stretch">
-                <div className="relative w-[43%] shrink-0 overflow-hidden bg-[#060E10]">
+              <div className="relative w-full h-[132px] bg-[#071113] rounded-[14.5px] overflow-hidden flex items-stretch">
+                <div className="relative w-[42%] shrink-0 overflow-hidden bg-[#060E10]">
                   <img
                     src={activeService.image}
                     alt={activeService.title}
@@ -254,7 +259,7 @@ export default function Services() {
                   />
                 </div>
 
-                <div className="relative z-10 w-[57%] bg-[#071113] pr-3 pl-2 py-2.5 flex flex-col justify-center text-left">
+                <div className="relative z-10 w-[58%] bg-[#071113] pr-3 pl-2.5 py-2.5 flex flex-col justify-center text-left">
                   <div className="mb-1 flex items-center gap-1.5">
                     <span className="animate-icon-float">
                       <ActiveIcon
@@ -270,11 +275,11 @@ export default function Services() {
                     </span>
                   </div>
 
-                  <h3 className="text-[15px] font-extrabold text-white leading-[1.18] tracking-tight">
+                  <h3 className="text-[14px] font-extrabold text-white leading-[1.18] tracking-tight">
                     {activeService.title}
                   </h3>
 
-                  <p className="mt-1 text-[11px] leading-[1.32] text-[#F3E7D9]/75 line-clamp-2">
+                  <p className="mt-1 text-[10.5px] leading-[1.35] text-[#F3E7D9]/75 line-clamp-2">
                     {activeService.subtitle}
                   </p>
                 </div>
@@ -293,7 +298,7 @@ export default function Services() {
         </div>
 
         {/* ==================== DESKTOP / LAPTOP VIEW (md and up) ==================== */}
-        <div className="hidden md:flex items-center justify-between gap-5 lg:gap-8 mt-4 lg:mt-5">
+        <div className="hidden md:flex items-center justify-between gap-5 lg:gap-8 mt-5 lg:mt-6">
           <button
             type="button"
             onClick={handlePrev}
@@ -313,7 +318,7 @@ export default function Services() {
             }`}
           >
             <div
-              className="group relative w-full h-[235px] lg:h-[255px] p-[1.5px] rounded-[24px] transition-all duration-300"
+              className="group relative w-full h-[240px] lg:h-[260px] p-[1.5px] rounded-[24px] transition-all duration-300"
               style={{
                 transform: "skewX(-6deg)",
                 background: borderGradient,
@@ -327,7 +332,7 @@ export default function Services() {
                   className="pointer-events-none absolute inset-0 z-20 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full"
                 />
 
-                <div className="pointer-events-none absolute inset-y-0 left-0 w-[58%] overflow-hidden bg-[#060E10]">
+                <div className="pointer-events-none absolute inset-y-0 left-0 w-[56%] overflow-hidden bg-[#060E10]">
                   <img
                     src={activeService.image}
                     alt={activeService.title}
@@ -354,10 +359,10 @@ export default function Services() {
                 </div>
 
                 <div
-                  className="relative z-10 w-[42%] pr-10 lg:pr-14 pl-6 flex flex-col justify-center"
+                  className="relative z-10 w-[44%] pr-10 lg:pr-14 pl-6 flex flex-col justify-center"
                   style={{ transform: "skewX(6deg)" }}
                 >
-                  <div className="mb-2.5 inline-flex items-center gap-2.5">
+                  <div className="mb-2.5 inline-flex items-center gap-2.5 flex-wrap">
                     <div
                       className={`animate-icon-float flex h-10 w-10 items-center justify-center rounded-xl border ${
                         activeService.accent === "amber"
@@ -367,18 +372,22 @@ export default function Services() {
                     >
                       <ActiveIcon className="h-5 w-5 stroke-[1.8]" />
                     </div>
-                    <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#28E8D0]">
+                    <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#28E8D0]">
                       {activeService.tag}
                     </span>
                   </div>
 
-                  <h3 className="text-2xl lg:text-[30px] font-extrabold text-[#F3E7D9] leading-[1.12] tracking-tight">
+                  <h3 className="text-2xl lg:text-[28px] font-extrabold text-[#F3E7D9] leading-[1.14] tracking-tight">
                     {activeService.title}
                   </h3>
 
-                  <p className="mt-2 text-xs lg:text-[14px] leading-[1.55] text-[#F3E7D9]/75 max-w-[275px]">
+                  <p className="mt-2 text-xs lg:text-[14px] leading-[1.55] text-[#F3E7D9]/75 max-w-[300px]">
                     {activeService.subtitle}
                   </p>
+
+                  <div className="mt-3 text-[11px] font-semibold text-[#F3E7D9]/60">
+                    {activeService.deliverable}
+                  </div>
                 </div>
               </div>
             </div>
@@ -395,7 +404,7 @@ export default function Services() {
         </div>
 
         {/* Compact Pagination Dots */}
-        <div className="mt-3 sm:mt-4 flex items-center justify-center gap-2">
+        <div className="mt-4 flex items-center justify-center gap-2.5">
           {SERVICES.map((item, idx) => {
             const isActive = idx === activeIndex;
             return (

@@ -184,14 +184,14 @@ export default function ClientsSection() {
 
         {/* Continuous Smooth Moving Logo Slider */}
         <div className="client-marquee-wrapper relative mt-8 sm:mt-10 overflow-hidden">
-          {/* Left & Right Edge Fade Masks */}
+          {/* Soft Left & Right Edge Fade Masks (No Heavy Black Shadow) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-20 bg-gradient-to-r from-[#071113] to-transparent"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 sm:w-12 bg-gradient-to-r from-[#091315]/55 to-transparent"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-20 bg-gradient-to-l from-[#071113] to-transparent"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-12 bg-gradient-to-l from-[#091315]/55 to-transparent"
           />
 
           <div className="client-marquee-track items-center">
