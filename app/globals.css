@@ -3,12 +3,13 @@
 /* ⚡ PURE HARDWARE VELOCITY SMOOTH SCROLLING */
 html {
   scroll-behavior: smooth !important;
+  background-color: #091315;
 }
 
-/* 🏙️ ABSOLUTE RE-ENGINEERED BASE STYLES FOR ROX TECH */
+/* 🎬 STUDIO FOUNDERS BASE STYLES */
 body {
-  background-color: #C0C0C0;
-  color: #0F172A;
+  background-color: #091315;
+  color: #F3E7D9;
   font-family: var(--font-jakarta), Arial, Helvetica, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -20,11 +21,45 @@ body {
   --font-serif: var(--font-jakarta), sans-serif;
   --font-sans: var(--font-jakarta), sans-serif;
 
-  /* ROX Brand Custom Theme Colors */
-  --color-rox-silver: #C0C0C0;
-  --color-rox-orange: #F97316;
-  --color-rox-green: #22C55E;
-  --color-rox-dark: #0F172A;
+  /* Studio Founders Brand Colors */
+  --color-studio-dark: #091315;
+  --color-studio-dark-elevated: #0E1C1F;
+  --color-studio-teal: #1DB9A5;
+  --color-studio-cream: #F3E7D9;
+  --color-studio-cream-soft: #E8D8C5;
+  --color-studio-red: #E50914;
+}
+
+/* ✨ AESTHETIC DARK GRADIENT SURFACE (Hero, Services, Pricing, CTA, Footer) */
+.bg-studio-dark-gradient {
+  background-color: #091315;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(29, 185, 165, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 14% 85%, rgba(29, 185, 165, 0.10) 0%, transparent 42%),
+    radial-gradient(circle at 65% 75%, rgba(243, 231, 217, 0.05) 0%, transparent 40%),
+    linear-gradient(180deg, #091315 0%, #0C181B 50%, #091315 100%);
+}
+
+/* 🍨 WARM CREAM SECTION SURFACE (About, Portfolio, Clients, Process) */
+.bg-studio-cream-gradient {
+  background-color: #F3E7D9;
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(29, 185, 165, 0.09) 0%, transparent 45%),
+    linear-gradient(180deg, #F3E7D9 0%, #ECE0D0 100%);
+  color: #091315;
+}
+
+/* 🪟 GLASS CARD STYLING FOR DARK SECTIONS */
+.studio-glass-card {
+  background: rgba(14, 28, 31, 0.72);
+  border: 1px solid rgba(243, 231, 217, 0.12);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.studio-glass-card:hover {
+  border-color: rgba(29, 185, 165, 0.55);
+  box-shadow: 0 10px 30px rgba(29, 185, 165, 0.14);
 }
 
 /* ⚡ SMOOTH FADE-IN UTILITY FOR DYNAMIC GRID EXPANDERS */
@@ -75,12 +110,12 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #E5E7EB;
+  background: #091315;
 }
 ::-webkit-scrollbar-thumb {
-  background: #9CA3AF;
+  background: #1E3338;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #F97316;
+  background: #1DB9A5;
 }

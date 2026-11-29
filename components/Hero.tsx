@@ -1,177 +1,203 @@
-import Link from "next/link";
-import Image from "next/image";
+"use client";
+
+import React from "react";
 import {
+  Play,
+  ArrowUpRight,
   ArrowRight,
-  ShieldCheck,
-  Headphones,
-  MapPin,
-  Package,
-  Wrench,
-  UserCheck,
-  MessageSquare
+  Calendar,
+  Clapperboard,
+  Users,
+  Trophy,
 } from "lucide-react";
 
-export default function HeroSection() {
+export default function Hero() {
+  const desktopStats = [
+    { icon: Clapperboard, value: "120+", label: "Projects Delivered" },
+    { icon: Users, value: "50+", label: "Happy Clients" },
+    { icon: Trophy, value: "3+", label: "Years of Excellence" },
+  ];
+
+  const mobileStats = [
+    { value: "120+", label: "Projects" },
+    { value: "50+", label: "Clients" },
+    { value: "3+", label: "Years" },
+  ];
+
   return (
-    <section className="w-full h-auto bg-[#C0C0C0] overflow-hidden flex flex-col items-center m-0 p-0">
+    <section
+      id="home"
+      className="relative w-full min-h-[84vh] lg:min-h-[90vh] flex flex-col justify-between bg-[#091315] text-[#F3E7D9] overflow-hidden pt-6 pb-6 sm:pt-10 sm:pb-10 lg:py-12"
+    >
+      {/* Desktop Background Image (md and up) */}
+      <div
+        className="pointer-events-none hidden md:block absolute inset-0 z-0 bg-cover bg-no-repeat bg-[78%_center] lg:bg-right opacity-95"
+        style={{
+          backgroundImage:
+            "url('/Cinematic Smartphone Filming Rig Studio.png')",
+        }}
+      />
 
-      {/* ================= UNIFIED HERO CONTAINER ================= */}
-      <div className="w-full max-w-[2700px] mx-auto lg:bg-[url('/home-hero-banner.png?v=2')] lg:bg-cover lg:bg-right lg:bg-no-repeat lg:h-[540px] xl:h-[560px] 2xl:h-[900px] relative flex flex-col justify-center">
-        
-        {/* Desktop Gradient Overlay */}
-        <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#C0C0C0]/40 via-transparent to-transparent pointer-events-none" />
+      {/* Mobile Background Image (Below md — zoomed & centered for crisp rig framing) */}
+      <div
+        className="pointer-events-none block md:hidden absolute inset-0 z-0 bg-cover bg-no-repeat bg-[center_84%] scale-125 origin-center opacity-100"
+        style={{
+          backgroundImage:
+            "url('/Cinematic iPhone Filming Rig in Teal Smoke.png')",
+        }}
+      />
 
-        <div className="relative z-15 w-full max-w-[1500px] 2xl:max-w-[2400px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-20 py-6 lg:py-0 flex flex-col lg:flex-row items-center">
-          
-          {/* ================= SHARED TEXT CONTENT (SINGLE H1 FOR SEO) ================= */}
-          <div className="w-full max-w-2xl 2xl:max-w-4xl space-y-4 sm:space-y-5 2xl:space-y-8">
+      {/* Top-Left Diagonal Dark Panel + Glowing Teal Slice (Desktop) */}
+      <div
+        className="pointer-events-none hidden md:block absolute -top-2 -left-2 z-0 h-[350px] w-[58%] lg:w-[52%] bg-gradient-to-br from-[#060C0E] via-[#0A1517] to-[#091315]/95 opacity-95"
+        style={{
+          clipPath: "polygon(0 0, 100% 0, 82% 100%, 0% 100%)",
+        }}
+      />
+      <div
+        className="pointer-events-none hidden md:block absolute top-0 left-[46%] lg:left-[43%] z-0 h-44 w-24 bg-gradient-to-b from-[#1DB9A5]/75 via-[#1DB9A5]/25 to-transparent blur-[1px]"
+        style={{
+          clipPath: "polygon(65% 0, 100% 0, 22% 100%, 0 100%)",
+        }}
+      />
 
-            <div className="inline-flex items-center gap-1.5 2xl:gap-2.5 text-xs 2xl:text-base font-semibold text-gray-800 bg-white/90 backdrop-blur-sm px-3.5 py-1.5 2xl:px-6 2xl:py-2.5 rounded-full border border-gray-300 shadow-sm">
-              <MapPin className="w-3.5 h-3.5 2xl:w-5 2xl:h-5 text-[#F97316]" />
-              <span>Cashel, County Tipperary, Ireland</span>
+      {/* Mobile Overlay */}
+      <div className="pointer-events-none block md:hidden absolute inset-0 z-0 bg-gradient-to-b from-[#091315] from-0% via-[#091315]/78 via-44% to-[#091315]/20" />
+      <div className="pointer-events-none block md:hidden absolute inset-x-0 bottom-0 h-32 z-0 bg-gradient-to-t from-[#091315] via-[#091315]/75 to-transparent" />
+
+      {/* Desktop Overlays */}
+      <div className="pointer-events-none hidden md:block absolute inset-0 z-0 bg-gradient-to-r from-[#091315] via-[#091315]/80 to-transparent lg:via-[#091315]/58" />
+      <div className="pointer-events-none hidden md:block absolute inset-0 z-0 bg-gradient-to-t from-[#091315]/85 via-transparent to-[#091315]/35" />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-grow flex flex-col justify-between">
+        {/* Upper / Main Content Area */}
+        <div className="relative px-1 py-1 sm:px-7 sm:py-4 my-auto">
+          {/* Desktop Top Corner Brackets */}
+          <span className="pointer-events-none hidden md:block absolute top-0 left-0 h-6 w-6 border-t-[1.5px] border-l-[1.5px] border-[#F3E7D9]/45" />
+          <span className="pointer-events-none hidden md:block absolute top-0 right-0 h-6 w-6 border-t-[1.5px] border-r-[1.5px] border-[#F3E7D9]/45" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8 py-1 sm:py-4">
+            {/* Left / Mobile Top Content Column */}
+            <div className="lg:col-span-7 space-y-3.5 sm:space-y-5 max-w-xl">
+              {/* Eyebrow Label */}
+              <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-bold tracking-[0.22em] uppercase text-[#F3E7D9]/90">
+                <span className="h-2 w-2 rounded-full bg-[#E50914] animate-pulse" />
+                <span>CREATIVE IPHONE PRODUCTION STUDIO</span>
+              </div>
+
+              {/* Main Headline */}
+              <h1 className="text-[40px] sm:text-5xl lg:text-[62px] font-extrabold tracking-tight leading-[1.03] text-[#F3E7D9]">
+                Build. Create.
+                <span className="mt-1 flex flex-wrap items-center gap-x-4">
+                  <span className="text-[#1DB9A5]">Scale.</span>
+                  <svg
+                    viewBox="0 0 180 24"
+                    fill="none"
+                    className="hidden sm:block w-44 h-5 text-amber-400"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 11C52 5 124 4 176 9"
+                      stroke="currentColor"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M22 18C68 14 118 13 158 16"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      opacity="0.85"
+                    />
+                  </svg>
+                </span>
+              </h1>
+
+              {/* Subheadline */}
+              <p className="text-sm sm:text-base lg:text-[17px] leading-[1.55] text-[#F3E7D9]/85 font-normal max-w-[340px] sm:max-w-md">
+                From idea to final production — we create high-impact iPhone
+                content, stories and studio setups for camera-shy founders and
+                growing brands.
+              </p>
+
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row items-center sm:items-center gap-3 pt-2">
+                <a
+                  href="#consultation"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#F3E7D9] md:bg-gradient-to-r md:from-[#24d8c1] md:to-[#1DB9A5] px-6 py-3.5 text-sm font-bold text-[#091315] hover:brightness-105 active:scale-[0.99] transition shadow-[0_6px_24px_rgba(0,0,0,0.45)] md:shadow-[0_0_28px_rgba(29,185,165,0.35)]"
+                >
+                  <Calendar className="h-4 w-4 md:hidden text-[#091315]" />
+                  <span>Book a Consultation</span>
+                  <ArrowUpRight className="h-4 w-4 md:hidden text-[#091315]" />
+                  <ArrowRight className="hidden md:inline-block h-4 w-4 text-[#091315]" />
+                </a>
+
+                <a
+                  href="#portfolio"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#F3E7D9]/20 md:border-[#F3E7D9]/35 bg-[#091315]/75 backdrop-blur-xs px-5 py-2 md:px-6 md:py-3.5 text-sm font-semibold text-[#F3E7D9] hover:text-[#1DB9A5] hover:border-[#1DB9A5] transition"
+                >
+                  <span className="flex h-6 w-6 md:h-5 md:w-5 items-center justify-center rounded-full border border-[#F3E7D9]/60 md:border-none md:bg-[#F3E7D9] text-[#F3E7D9] md:text-[#091315]">
+                    <Play className="h-2.5 w-2.5 fill-current ml-0.5" />
+                  </span>
+                  <span>Watch Showreel</span>
+                </a>
+              </div>
             </div>
 
-            {/* Poore page ka iklaota SEO-friendly H1 */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-5xl 2xl:text-7xl 3xl:text-8xl font-black text-[#0F172A] leading-tight tracking-tight">
-              Your Premier Tech & <br />
-              Repair Hub in Cashel
-            </h1>
+            {/* Right Column Space on Desktop */}
+            <div className="hidden lg:block lg:col-span-5 min-h-[240px]" />
+          </div>
 
-            <p className="text-gray-800 text-sm sm:text-base xl:text-lg 2xl:text-2xl 3xl:text-3xl font-medium leading-relaxed max-w-xl 2xl:max-w-3xl">
-              Discover the latest technology, everyday accessories and reliable device repairs, backed by friendly local service in Cashel.
-            </p>
+          {/* Mobile Spacer so iPhone Rig & Amber Lights Have Clear Breathing Space */}
+          <div className="h-36 sm:h-44 md:hidden" />
+        </div>
 
-            <div className="flex flex-wrap items-center gap-3.5 2xl:gap-5 pt-2">
-              <Link
-                href="/shop"
-                className="flex items-center gap-2 2xl:gap-3 bg-[#F97316] hover:bg-[#EA580C] text-white px-6 py-3 2xl:px-9 2xl:py-4 rounded-full font-bold text-sm 2xl:text-lg shadow-md transition transform hover:-translate-y-0.5"
+        {/* Bottom Stats Bar */}
+        <div className="relative mt-1 sm:mt-6 md:border-t md:border-[#F3E7D9]/15 pt-3 pb-0 md:pt-6 md:pb-2 px-1 sm:px-8">
+          <span className="pointer-events-none hidden md:block absolute top-3 left-0 h-5 w-5 border-t-[1.5px] border-l-[1.5px] border-[#F3E7D9]/45" />
+          <span className="pointer-events-none hidden md:block absolute top-3 right-0 h-5 w-5 border-t-[1.5px] border-r-[1.5px] border-[#F3E7D9]/45" />
+          <span className="pointer-events-none hidden md:block absolute bottom-0 left-0 h-5 w-5 border-b-[1.5px] border-l-[1.5px] border-[#F3E7D9]/45" />
+          <span className="pointer-events-none hidden md:block absolute bottom-0 right-0 h-5 w-5 border-b-[1.5px] border-r-[1.5px] border-[#F3E7D9]/45" />
+
+          {/* Mobile 3-Column Stats */}
+          <div className="grid grid-cols-3 md:hidden divide-x divide-[#F3E7D9]/25 text-center">
+            {mobileStats.map((item, idx) => (
+              <div
+                key={idx}
+                className="px-2 flex flex-col items-center justify-center"
               >
-                <span>Explore Products</span>
-                <ArrowRight className="w-4 h-4 2xl:w-6 2xl:h-6" />
-              </Link>
-
-              <a
-                href="https://wa.me/353896091839"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 2xl:gap-3 bg-[#22C55E] hover:bg-[#16A34A] text-white px-6 py-3 2xl:px-9 2xl:py-4 rounded-full font-bold text-sm 2xl:text-lg shadow-md transition transform hover:-translate-y-0.5"
-              >
-                <span>WhatsApp Us</span>
-              </a>
-            </div>
-
-            {/* Desktop Badges */}
-            <div className="hidden lg:grid grid-cols-3 gap-3 2xl:gap-6 pt-6 2xl:pt-9 border-t border-gray-400/50 text-xs 2xl:text-base font-bold text-gray-800">
-              <div className="flex items-center gap-2 2xl:gap-3">
-                <ShieldCheck className="w-4 h-4 2xl:w-6 2xl:h-6 text-[#0F172A] shrink-0" />
-                <div>
-                  <p className="text-[#0F172A] leading-tight text-xs 2xl:text-base">Quality Products</p>
-                  <p className="text-[10px] 2xl:text-sm text-gray-700 font-normal">Trusted Brands</p>
+                <div className="text-[26px] font-extrabold text-[#F3E7D9] tracking-tight leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                  {item.value}
+                </div>
+                <div className="mt-1 text-xs font-medium text-[#F3E7D9]/85 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+                  {item.label}
                 </div>
               </div>
+            ))}
+          </div>
 
-              <div className="flex items-center gap-2 2xl:gap-3">
-                <Headphones className="w-4 h-4 2xl:w-6 2xl:h-6 text-[#0F172A] shrink-0" />
-                <div>
-                  <p className="text-[#0F172A] leading-tight text-xs 2xl:text-base">Expert Support</p>
-                  <p className="text-[10px] 2xl:text-sm text-gray-700 font-normal">Local Team</p>
+          {/* Desktop 3-Column Stats with Icons */}
+          <div className="hidden md:grid grid-cols-3 divide-x divide-[#F3E7D9]/20 text-center">
+            {desktopStats.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={idx}
+                  className="px-4 lg:px-6 flex flex-col items-center justify-center"
+                >
+                  <Icon className="mb-2 h-6 w-6 text-[#F3E7D9]/85 stroke-[1.75]" />
+                  <div className="text-3xl font-extrabold text-[#F3E7D9] tracking-tight">
+                    {item.value}
+                  </div>
+                  <div className="mt-0.5 text-xs font-medium text-[#F3E7D9]/75">
+                    {item.label}
+                  </div>
                 </div>
-              </div>
-
-              <div className="flex items-center gap-2 2xl:gap-3">
-                <MapPin className="w-4 h-4 2xl:w-6 2xl:h-6 text-[#0F172A] shrink-0" />
-                <div>
-                  <p className="text-[#0F172A] leading-tight text-xs 2xl:text-base">Local Service</p>
-                  <p className="text-[10px] 2xl:text-sm text-gray-700 font-normal">In Cashel</p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-
-      {/* ================= MOBILE ONLY IMAGE ================= */}
-      <div className="block lg:hidden w-full px-4 pt-2 pb-4 space-y-3">
-        <div className="w-full overflow-hidden my-1 relative h-64 sm:h-80">
-          <Image
-            src="/home-hero-mobile.png?v=2"
-            alt="ROX Tech Devices Showcase"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover rounded-lg shadow-sm"
-          />
-        </div>
-
-        {/* Mobile Badges Card */}
-        <div className="grid grid-cols-3 gap-1 p-3 bg-white rounded-xl shadow-sm border border-gray-200 text-xs font-bold text-gray-800">
-          <div className="flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-[#0F172A] shrink-0" />
-            <div>
-              <p className="text-[#0F172A] text-[10px] sm:text-xs leading-tight">Quality Products</p>
-              <p className="text-[8px] sm:text-[10px] text-gray-700 font-normal">Trusted Brands</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <Headphones className="w-4 h-4 text-[#0F172A] shrink-0" />
-            <div>
-              <p className="text-[#0F172A] text-[10px] sm:text-xs leading-tight">Expert Support</p>
-              <p className="text-[8px] sm:text-[10px] text-gray-700 font-normal">Local Team</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <MapPin className="w-4 h-4 text-[#0F172A] shrink-0" />
-            <div>
-              <p className="text-[#0F172A] text-[10px] sm:text-xs leading-tight">Local Service</p>
-              <p className="text-[8px] sm:text-[10px] text-gray-700 font-normal">In Cashel</p>
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>
-
-      {/* ================= BOTTOM FEATURE BAR (Desktop Only) ================= */}
-      <div className="hidden lg:block w-full bg-white border-t border-b border-gray-300/80 py-4 sm:py-5 px-4 sm:px-12 shadow-sm m-0">
-        <div className="w-full grid grid-cols-4 gap-6 items-center">
-          
-          <div className="flex items-center gap-3">
-            <Package className="w-8 h-8 text-[#0F172A] shrink-0" />
-            <div>
-              <h4 className="text-sm font-bold text-[#0F172A] leading-tight">Wide Range of Products</h4>
-              <p className="text-xs text-gray-500">Top Brands & Accessories</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 border-l border-gray-200 pl-6">
-            <Wrench className="w-8 h-8 text-[#0F172A] shrink-0" />
-            <div>
-              <h4 className="text-sm font-bold text-[#0F172A] leading-tight">Expert Device Repairs</h4>
-              <p className="text-xs text-gray-500">Fast & Reliable Service</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 border-l border-gray-200 pl-6">
-            <UserCheck className="w-8 h-8 text-[#0F172A] shrink-0" />
-            <div>
-              <h4 className="text-sm font-bold text-[#0F172A] leading-tight">Local Customer Support</h4>
-              <p className="text-xs text-gray-500">Friendly & Knowledgeable</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 border-l border-gray-200 pl-6">
-            <MessageSquare className="w-8 h-8 text-[#0F172A] shrink-0" />
-            <div>
-              <h4 className="text-sm font-bold text-[#0F172A] leading-tight">Convenient Contact</h4>
-              <p className="text-xs text-gray-500">WhatsApp, Call or Visit</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
     </section>
   );
 }

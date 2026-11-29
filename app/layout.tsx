@@ -12,44 +12,22 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://roxtechsolutions.ie"),
   title: {
-    default: "ROX Tech Solutions | #1 Tech, Vape & Repair Hub in Cashel, Ireland",
-    template: "%s | ROX Tech Solutions Cashel",
+    default: "Studio Founders | iPhone Production & Creative Studio",
+    template: "%s | Studio Founders",
   },
   description:
-    "Looking for the latest tech, mobile accessories, vapes, or expert device repairs in Cashel? Visit ROX Tech Solutions at Cashel Shopping Centre (Unit 3) or Bank Place today!",
-  verification: {
-    google: "vOzP0wZkT5zoXwO8OhXFeb6YNqHaFybY0ns1nTFB5Iw",
-  },
+    "Camera shy? Heavy DSLR rigs scare you? Studio Founders shoots sharp, high-converting stories on iPhone for founders, creators, and brands.",
   icons: {
-    icon: "/fav.png",
-    shortcut: "/fav.png",
-    apple: "/fav.png",
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
   },
   openGraph: {
-    title: "ROX Tech Solutions | Premier Tech, Vape & Repair Hub in Cashel",
+    title: "Studio Founders | iPhone Production & Creative Studio",
     description:
-      "Your go-to local destination for electronics, everyday accessories, vape products and professional device repair assistance across two Cashel locations.",
-    url: "https://roxtechsolutions.ie",
-    siteName: "ROX Tech Solutions",
-    images: [
-      {
-        url: "https://roxtechsolutions.ie/feature.jpg",
-        width: 1200,
-        height: 630,
-        alt: "ROX Tech Solutions Cashel Storefront Banner",
-      },
-    ],
-    locale: "en_IE",
+      "Agile iPhone visual production, direction, and content for camera-shy founders and growing brands.",
     type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "ROX Tech Solutions | Cashel, Ireland",
-    description:
-      "Premier tech accessories, vape products, and expert device repairs in Cashel.",
-    images: ["https://roxtechsolutions.ie/feature.jpg"],
   },
 };
 
@@ -58,68 +36,12 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const multiLocationSchema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "MobilePhoneStore",
-        "@id": "https://roxtechsolutions.ie/cashel-shopping-centre#store",
-        name: "ROX Tech Solutions - Cashel Town Shopping Centre",
-        url: "https://roxtechsolutions.ie/cashel-shopping-centre",
-        telephone: "+353896091839",
-        image: "https://roxtechsolutions.ie/feature.jpg",
-        priceRange: "€€",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "Unit 3, Cashel Town Shopping Centre, Ashwell's-Lot",
-          addressLocality: "Cashel",
-          addressRegion: "Co. Tipperary",
-          postalCode: "E25 EF82",
-          addressCountry: "IE",
-        },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 52.5146,
-          longitude: -7.8894,
-        },
-      },
-      {
-        "@type": "MobilePhoneStore",
-        "@id": "https://roxtechsolutions.ie/bank-place-cashel#store",
-        name: "ROX Tech Solutions - Bank Place Cashel",
-        url: "https://roxtechsolutions.ie/bank-place-cashel",
-        telephone: "+353896091839",
-        image: "https://roxtechsolutions.ie/feature.jpg",
-        priceRange: "€€",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "Bank Place",
-          addressLocality: "Cashel",
-          addressRegion: "Co. Tipperary",
-          postalCode: "E25 VE04",
-          addressCountry: "IE",
-        },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 52.5158,
-          longitude: -7.8856,
-        },
-      },
-    ],
-  };
-
   return (
     <html lang="en" className={`${plusJakarta.variable} scroll-smooth`}>
       <body
-        className={`${plusJakarta.className} bg-[#C0C0C0] text-[#0F172A] antialiased min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-[#F97316] selection:text-white`}
+        className={`${plusJakarta.className} bg-[#091315] text-[#F3E7D9] antialiased min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-[#1DB9A5] selection:text-[#091315]`}
         suppressHydrationWarning={true}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(multiLocationSchema),
-          }}
-        />
         <Navbar />
         <main className="flex-grow w-full relative z-10 flex flex-col items-center justify-start">
           <div className="w-full max-w-[2600px] mx-auto flex flex-col items-stretch justify-start">
