@@ -75,7 +75,7 @@ function InlineStepArrow({
       <svg
         viewBox="0 0 132 76"
         fill="none"
-        className={`w-14 sm:w-28 lg:w-36 h-9 sm:h-16 lg:h-[72px] overflow-visible ${
+        className={`w-14 sm:w-32 lg:w-40 h-9 sm:h-[68px] lg:h-20 overflow-visible ${
           direction === "down-left" ? "-scale-x-100" : ""
         }`}
       >
@@ -251,8 +251,8 @@ export default function ProcessSection() {
             </button>
           </div>
 
-          {/* Connected Step + Arrow Flow (Mobile + Desktop) */}
-          <div className="mt-6 sm:mt-8 flex flex-col gap-2.5 sm:gap-3.5">
+          {/* Connected Step + Arrow Flow (Mobile Unchanged, Laptop Refined Alignment) */}
+          <div className="mt-6 sm:mt-9 flex flex-col gap-2.5 sm:gap-4 lg:gap-5">
             {PROCESS_STEPS.map((step, idx) => {
               const IconComponent = step.icon;
               const isAmber = step.accent === "amber";
@@ -266,8 +266,8 @@ export default function ProcessSection() {
                   key={step.id}
                   className={`flex w-full items-center transition-all duration-500 ${
                     isRight
-                      ? "justify-end pr-1 sm:pr-6 lg:pr-12"
-                      : "justify-start pl-1 sm:pl-4 lg:pl-8"
+                      ? "justify-end pr-1 sm:pr-4 lg:pr-6"
+                      : "justify-start pl-1 sm:pl-2 lg:pl-4"
                   } ${
                     visible
                       ? "opacity-100 translate-y-0"
@@ -310,7 +310,7 @@ export default function ProcessSection() {
                       </div>
 
                       {hasArrow && (
-                        <div className="translate-y-5 sm:translate-y-8 -ml-1 sm:ml-1">
+                        <div className="translate-y-5 sm:translate-y-7 lg:translate-y-8 -ml-1 sm:ml-4 lg:ml-8">
                           <InlineStepArrow
                             draw={arrowDraw}
                             direction="down-right"
@@ -322,7 +322,7 @@ export default function ProcessSection() {
                     /* Right Step: [<- Inline Arrow] [Logo] [| Name + Desc] */
                     <div className="flex items-center gap-2 sm:gap-4 lg:gap-5">
                       {hasArrow && (
-                        <div className="translate-y-5 sm:translate-y-8 -mr-1 sm:mr-1">
+                        <div className="translate-y-5 sm:translate-y-7 lg:translate-y-8 -mr-1 sm:mr-4 lg:mr-8">
                           <InlineStepArrow
                             draw={arrowDraw}
                             direction="down-left"

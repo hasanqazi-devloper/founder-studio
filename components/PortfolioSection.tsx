@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   ArrowRight,
   ChevronLeft,
@@ -64,22 +64,34 @@ const PORTFOLIO_STORIES: PortfolioStory[] = [
 
 export default function Portfolio() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [slideDir, setSlideDir] = useState<"next" | "prev">("next");
   const [selectedStory, setSelectedStory] = useState<PortfolioStory | null>(
     null
   );
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const total = PORTFOLIO_STORIES.length;
 
   const handlePrev = () => {
-    setActiveIndex((prev) =>
-      prev === 0 ? PORTFOLIO_STORIES.length - 1 : prev - 1
-    );
+    setSlideDir("prev");
+    setActiveIndex((prev) => (prev === 0 ? total - 1 : prev - 1));
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) =>
-      prev === PORTFOLIO_STORIES.length - 1 ? 0 : prev + 1
-    );
+    setSlideDir("next");
+    setActiveIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
   };
+
+  // Subtle Auto-Slide (pauses on hover or when preview modal is open)
+  useEffect(() => {
+    if (isPaused || selectedStory) return;
+    const timer = setInterval(() => {
+      setSlideDir("next");
+      setActiveIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [isPaused, selectedStory, total]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStartX(e.touches[0].clientX);
@@ -93,19 +105,65 @@ export default function Portfolio() {
     setTouchStartX(null);
   };
 
-  const desktopStories = [
-    PORTFOLIO_STORIES[activeIndex % PORTFOLIO_STORIES.length],
-    PORTFOLIO_STORIES[(activeIndex + 1) % PORTFOLIO_STORIES.length],
-    PORTFOLIO_STORIES[(activeIndex + 2) % PORTFOLIO_STORIES.length],
-  ];
+  const leftIndex = (activeIndex - 1 + total) % total;
+  const centerIndex = activeIndex;
+  const rightIndex = (activeIndex + 1) % total;
 
-  const mobileStory = PORTFOLIO_STORIES[activeIndex];
+  const visibleCards = [
+    { story: PORTFOLIO_STORIES[leftIndex], position: "left" as const },
+    { story: PORTFOLIO_STORIES[centerIndex], position: "center" as const },
+    { story: PORTFOLIO_STORIES[rightIndex], position: "right" as const },
+  ];
 
   return (
     <section
       id="portfolio"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
       className="relative w-full bg-[#F2EDE4] text-[#091315] py-9 sm:py-12 lg:py-14 overflow-hidden"
     >
+      {/* Custom Slide + Sheen + Play Pulse Animations */}
+      <style jsx>{`
+        @keyframes slideInFromRight {
+          0% {
+            opacity: 0.45;
+            transform: translateX(26px) scale(0.95);
+          }
+          100% {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+          }
+        }
+        @keyframes slideInFromLeft {
+          0% {
+            opacity: 0.45;
+            transform: translateX(-26px) scale(0.95);
+          }
+          100% {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+          }
+        }
+        @keyframes playRingPulse {
+          0%,
+          100% {
+            box-shadow: 0 0 0 0 rgba(40, 232, 208, 0.45);
+          }
+          50% {
+            box-shadow: 0 0 0 10px rgba(40, 232, 208, 0);
+          }
+        }
+        .animate-center-next {
+          animation: slideInFromRight 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .animate-center-prev {
+          animation: slideInFromLeft 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .animate-play-pulse {
+          animation: playRingPulse 2.4s ease-in-out infinite;
+        }
+      `}</style>
+
       {/* Full-Bleed Light Background Image (Mobile Zoomed, Desktop Full Fit) */}
       <img
         src="/light-bg.png"
@@ -161,125 +219,143 @@ export default function Portfolio() {
           </div>
         </div>
 
-        {/* ==================== MOBILE SINGLE CARD + SIDE ARROWS (Below md) ==================== */}
+        {/* ==================== CENTER-STAGE CLEAR + COMPACT BLURRED SIDE CARDS ==================== */}
         <div
-          className="mt-5 flex md:hidden items-center gap-2.5"
+          className="mt-5 md:mt-8 flex items-center gap-1.5 md:gap-4"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
           <button
             type="button"
             onClick={handlePrev}
-            aria-label="Previous story"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#091315]/55 bg-[#F6F1E7]/65 text-[#091315] active:scale-95 transition"
+            aria-label="Previous slide"
+            className="flex h-8 w-8 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-full border border-[#091315]/40 bg-[#F6F1E7]/85 text-[#091315] hover:border-[#139A8B] hover:bg-[#091315] hover:text-white active:scale-95 transition cursor-pointer"
           >
-            <ChevronLeft className="h-4 w-4 stroke-[2.2]" />
+            <ChevronLeft className="h-4 w-4 md:h-5 md:w-5 stroke-[2.2]" />
           </button>
 
-          <button
-            type="button"
-            onClick={() => setSelectedStory(mobileStory)}
-            aria-label={`Play ${mobileStory.title}`}
-            className="group relative flex-1 min-w-0 h-[156px] rounded-[20px] overflow-hidden bg-[#091315] shadow-[0_12px_28px_rgba(9,19,21,0.18)] text-left"
-          >
-            <img
-              src={mobileStory.image}
-              alt={mobileStory.title}
-              className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-            />
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(9,19,21,0.12) 0%, rgba(9,19,21,0.28) 55%, rgba(9,19,21,0.78) 100%)",
-              }}
-            />
+          {/* Center Large + Smaller Blurred Sides on Both Mobile & Desktop */}
+          <div className="flex flex-1 items-center justify-center gap-1.5 md:gap-5 overflow-hidden py-2">
+            {visibleCards.map(({ story, position }) => {
+              const isCenter = position === "center";
+              const centerAnimClass =
+                slideDir === "next"
+                  ? "animate-center-next"
+                  : "animate-center-prev";
 
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-white/85 bg-[#091315]/45 text-white backdrop-blur-[2px] transition-transform duration-300 group-hover:scale-110">
-                <Play className="h-4 w-4 fill-white translate-x-[1px]" />
-              </span>
-            </div>
+              return (
+                <button
+                  key={`${position}-${story.id}-${activeIndex}`}
+                  type="button"
+                  onClick={() => {
+                    if (position === "left") {
+                      handlePrev();
+                    } else if (position === "right") {
+                      handleNext();
+                    } else {
+                      setSelectedStory(story);
+                    }
+                  }}
+                  aria-label={
+                    isCenter ? `Play ${story.title}` : `Focus ${story.title}`
+                  }
+                  className={`group relative rounded-[18px] md:rounded-[22px] overflow-hidden bg-[#091315] text-left cursor-pointer transition-all duration-500 ${
+                    isCenter
+                      ? `${centerAnimClass} w-[78%] md:w-[54%] h-[162px] md:h-[255px] lg:h-[280px] shrink-0 z-20 scale-100 blur-0 opacity-100 ring-2 ring-[#139A8B]/70 shadow-[0_18px_38px_rgba(9,19,21,0.26)]`
+                      : "w-[10%] md:w-[21%] h-[112px] md:h-[180px] lg:h-[200px] shrink-0 z-10 scale-[0.9] md:scale-[0.88] blur-[3px] md:blur-[3.5px] opacity-50 md:opacity-55 hover:opacity-75 hover:blur-[2px] shadow-[0_8px_18px_rgba(9,19,21,0.12)]"
+                  }`}
+                >
+                  <img
+                    src={story.image}
+                    alt={story.title}
+                    className={`h-full w-full object-cover object-center transition-transform duration-700 ${
+                      isCenter ? "group-hover:scale-105" : ""
+                    }`}
+                  />
 
-            <div className="relative z-10 flex h-full flex-col justify-end p-3">
-              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#28E8D0]">
-                {mobileStory.category}
-              </span>
-              <p className="text-xs font-extrabold text-white truncate">
-                {mobileStory.title}
-              </p>
-            </div>
-          </button>
+                  {/* Cinematic Hover Sheen on Center Card */}
+                  {isCenter && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                    />
+                  )}
+
+                  <div
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background: isCenter
+                        ? "linear-gradient(180deg, rgba(9,19,21,0.06) 0%, rgba(9,19,21,0.22) 50%, rgba(9,19,21,0.86) 100%)"
+                        : "linear-gradient(180deg, rgba(9,19,21,0.3) 0%, rgba(9,19,21,0.5) 55%, rgba(9,19,21,0.88) 100%)",
+                    }}
+                  />
+
+                  {/* Center Play Button with Pulse Ring */}
+                  <div
+                    className={`absolute inset-0 items-center justify-center ${
+                      isCenter ? "flex" : "hidden md:flex"
+                    }`}
+                  >
+                    <span
+                      className={`flex items-center justify-center rounded-full border-[1.5px] border-white/90 bg-[#091315]/50 text-white backdrop-blur-[2px] transition-all duration-300 ${
+                        isCenter
+                          ? "animate-play-pulse h-10 w-10 md:h-13 md:w-13 lg:h-14 lg:w-14 group-hover:scale-110 group-hover:border-[#28E8D0] group-hover:bg-[#091315]/80"
+                          : "h-8 w-8 opacity-65"
+                      }`}
+                    >
+                      <Play className="h-4 w-4 md:h-5 md:w-5 fill-white translate-x-[1px]" />
+                    </span>
+                  </div>
+
+                  {/* Bottom Info Strip (Visible on Center Card) */}
+                  <div
+                    className={`relative z-10 flex h-full flex-col justify-end p-2.5 md:p-4 lg:p-5 ${
+                      isCenter ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    <span className="text-[9px] md:text-[11px] font-bold uppercase tracking-[0.14em] text-[#28E8D0] truncate">
+                      {story.category}
+                    </span>
+                    <div className="flex items-center justify-between gap-2 mt-0.5">
+                      <h3 className="text-[11px] md:text-base lg:text-lg font-extrabold text-white truncate">
+                        {story.title}
+                      </h3>
+                      <span className="hidden md:inline text-[11px] font-semibold text-white/75 shrink-0">
+                        {story.client}
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
 
           <button
             type="button"
             onClick={handleNext}
-            aria-label="Next story"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#091315]/55 bg-[#F6F1E7]/65 text-[#091315] active:scale-95 transition"
+            aria-label="Next slide"
+            className="flex h-8 w-8 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-full border border-[#091315]/40 bg-[#F6F1E7]/85 text-[#091315] hover:border-[#139A8B] hover:bg-[#091315] hover:text-white active:scale-95 transition cursor-pointer"
           >
-            <ChevronRight className="h-4 w-4 stroke-[2.2]" />
+            <ChevronRight className="h-4 w-4 md:h-5 md:w-5 stroke-[2.2]" />
           </button>
         </div>
 
-        {/* ==================== DESKTOP 3-CARD SHOWCASE (md and up) ==================== */}
-        <div className="hidden md:grid md:grid-cols-3 gap-5 lg:gap-6 mt-7 lg:mt-8">
-          {desktopStories.map((story) => (
-            <button
-              key={story.id}
-              type="button"
-              onClick={() => setSelectedStory(story)}
-              aria-label={`Play ${story.title}`}
-              className="group relative h-[220px] lg:h-[240px] w-full rounded-[20px] overflow-hidden bg-[#091315] shadow-[0_14px_32px_rgba(9,19,21,0.16)] text-left cursor-pointer"
-            >
-              <img
-                src={story.image}
-                alt={story.title}
-                className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-              />
-              <div
-                className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(9,19,21,0.08) 0%, rgba(9,19,21,0.22) 50%, rgba(9,19,21,0.82) 100%)",
-                }}
-              />
-
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="flex h-12 w-12 lg:h-14 lg:w-14 items-center justify-center rounded-full border-[1.5px] border-white/85 bg-[#091315]/40 text-white backdrop-blur-[2px] transition-all duration-300 group-hover:scale-110 group-hover:border-[#28E8D0] group-hover:bg-[#091315]/70">
-                  <Play className="h-5 w-5 fill-white translate-x-[1px]" />
-                </span>
-              </div>
-
-              <div className="relative z-10 flex h-full flex-col justify-end p-4 lg:p-5">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#28E8D0]">
-                  {story.category}
-                </span>
-                <div className="flex items-center justify-between gap-2 mt-0.5">
-                  <h3 className="text-sm lg:text-base font-extrabold text-white truncate">
-                    {story.title}
-                  </h3>
-                  <span className="text-[11px] font-semibold text-white/75 shrink-0">
-                    {story.client}
-                  </span>
-                </div>
-              </div>
-            </button>
-          ))}
-        </div>
-
         {/* Pagination Dots */}
-        <div className="mt-5 sm:mt-6 flex items-center justify-center gap-2">
+        <div className="mt-4 sm:mt-6 flex items-center justify-center gap-2">
           {PORTFOLIO_STORIES.map((story, idx) => {
             const isActive = idx === activeIndex;
             return (
               <button
                 key={story.id}
                 type="button"
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => {
+                  setSlideDir(idx >= activeIndex ? "next" : "prev");
+                  setActiveIndex(idx);
+                }}
                 aria-label={`Go to ${story.title}`}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
                   isActive
-                    ? "w-5 bg-[#139A8B]"
+                    ? "w-6 bg-[#139A8B]"
                     : "w-2 bg-[#091315]/25 hover:bg-[#091315]/45"
                 }`}
               />
