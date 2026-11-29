@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import LogoPreloader from "@/components/LogoPreloader";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -42,6 +43,7 @@ export default function RootLayout({
         className={`${plusJakarta.className} bg-[#091315] text-[#F3E7D9] antialiased min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-[#1DB9A5] selection:text-[#091315]`}
         suppressHydrationWarning={true}
       >
+        <LogoPreloader />
         <Navbar />
         <main className="flex-grow w-full relative z-10 flex flex-col items-center justify-start">
           <div className="w-full max-w-[2600px] mx-auto flex flex-col items-stretch justify-start">
