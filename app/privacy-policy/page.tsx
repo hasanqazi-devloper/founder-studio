@@ -4,8 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ShieldCheck, MessageCircle } from "lucide-react";
 
-const WHATSAPP_DISPLAY = "+92 300 0000000";
-const WHATSAPP_NUMBER = "923000000000";
+const WHATSAPP_DISPLAY = "+92 323 9869805";
+const WHATSAPP_NUMBER = "923239869805";
 const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   "Hi Studio Founders, I have a question regarding your Privacy Policy."
 )}`;
