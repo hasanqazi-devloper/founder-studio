@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 type SocialPlatform = "youtube" | "instagram" | "linkedin" | "tiktok" | "facebook";
 
@@ -71,11 +71,52 @@ function SocialBrandIcon({ platform }: { platform: SocialPlatform }) {
 }
 
 export default function Footer() {
+  const footerRef = useRef<HTMLElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <footer
+      ref={footerRef}
       id="footer"
       className="relative w-full bg-[#050C0E] text-[#F3E7D9] pt-11 pb-6 sm:pt-14 sm:pb-8 overflow-hidden"
     >
+      <style jsx>{`
+        @keyframes footerReveal {
+          0% {
+            opacity: 0;
+            transform: translateY(16px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-footer-grid {
+          animation: footerReveal 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+      `}</style>
+
       {/* Full-Bleed Dark Studio Background Image (Mobile Zoomed, Desktop Full Fit) */}
       <img
         src="/dark-bg.png"
@@ -98,17 +139,21 @@ export default function Footer() {
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Main 4-Column Footer Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.9fr_0.9fr_1.15fr] gap-8 lg:gap-6 pb-8 sm:pb-10">
+        <div
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.9fr_0.9fr_1.15fr] gap-8 lg:gap-6 pb-8 sm:pb-10 ${
+            isVisible ? "animate-footer-grid" : "opacity-0"
+          }`}
+        >
           {/* Column 1: Brand Mark + Studio Description */}
-          <div className="lg:pr-6 lg:border-r lg:border-white/10">
+          <div className="group lg:pr-6 lg:border-r lg:border-white/10 transition-transform duration-300 hover:scale-[1.02]">
             <a
               href="#home"
-              className="inline-flex items-center group select-none"
+              className="inline-flex items-center select-none"
             >
               <img
                 src="/logo.png"
-                alt="Studio Founders"
-                className="h-11 sm:h-16 w-auto object-contain transition-opacity duration-200 group-hover:opacity-90"
+                alt="Founders Studio"
+                className="h-11 sm:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105 group-hover:opacity-95"
               />
             </a>
 
@@ -119,7 +164,7 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="lg:px-5 lg:border-r lg:border-white/10">
+          <div className="lg:px-5 lg:border-r lg:border-white/10 transition-transform duration-300 hover:scale-[1.02]">
             <h3 className="text-xs sm:text-sm font-extrabold text-white tracking-tight">
               Quick Links
             </h3>
@@ -128,7 +173,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    className="hover:text-[#28E8D0] transition-colors"
+                    className="inline-block hover:text-[#28E8D0] hover:translate-x-1 transition-all duration-200"
                   >
                     {item.label}
                   </a>
@@ -138,7 +183,7 @@ export default function Footer() {
           </div>
 
           {/* Column 3: Support */}
-          <div className="lg:px-5 lg:border-r lg:border-white/10">
+          <div className="lg:px-5 lg:border-r lg:border-white/10 transition-transform duration-300 hover:scale-[1.02]">
             <h3 className="text-xs sm:text-sm font-extrabold text-white tracking-tight">
               Support
             </h3>
@@ -147,7 +192,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    className="hover:text-[#28E8D0] transition-colors"
+                    className="inline-block hover:text-[#28E8D0] hover:translate-x-1 transition-all duration-200"
                   >
                     {item.label}
                   </a>
@@ -157,7 +202,7 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Connect With Us */}
-          <div className="lg:pl-5">
+          <div className="lg:pl-5 transition-transform duration-300 hover:scale-[1.02]">
             <h3 className="text-xs sm:text-sm font-extrabold text-white tracking-tight">
               Connect With Us
             </h3>
@@ -167,7 +212,7 @@ export default function Footer() {
                   key={social.name}
                   href={social.href}
                   aria-label={social.name}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-white/85 hover:border-[#28E8D0]/65 hover:text-[#28E8D0] hover:bg-white/[0.08] transition"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-white/85 hover:scale-110 hover:border-[#28E8D0]/65 hover:text-[#28E8D0] hover:bg-white/[0.08] hover:shadow-[0_0_14px_rgba(40,232,208,0.25)] transition-all duration-200"
                 >
                   <SocialBrandIcon platform={social.platform} />
                 </a>
@@ -181,18 +226,18 @@ export default function Footer() {
 
         {/* Copyright & Legal Links Row */}
         <div className="pt-4 sm:pt-5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] sm:text-xs text-[#F3E7D9]/55">
-          <p>© 2026 Studio Founders. All Rights Reserved.</p>
+          <p>© 2026 Founders Studio. All Rights Reserved.</p>
 
           <div className="flex items-center gap-3">
             <a
-              href="#privacy-policy"
+              href="/privacy-policy"
               className="hover:text-white transition-colors"
             >
               Privacy Policy
             </a>
             <span className="text-white/25">|</span>
             <a
-              href="#terms-of-service"
+              href="/terms-of-service"
               className="hover:text-white transition-colors"
             >
               Terms of Service

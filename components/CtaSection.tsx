@@ -1,14 +1,62 @@
 "use client";
 
-import React from "react";
-import { ArrowRight, Calendar } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowRight, Calendar, MessageCircle } from "lucide-react";
+
+const WHATSAPP_DISPLAY = "+92 300 0000000";
+const WHATSAPP_NUMBER = "923000000000";
+const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  "Hi Studio Founders, I would like to book a call regarding my project."
+)}`;
 
 export default function ConsultationCta() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="consultation"
       className="relative w-full bg-[#091315] text-[#F3E7D9] py-6 sm:py-10 lg:py-12 overflow-hidden"
     >
+      {/* CTA Reveal & Sheen Keyframes */}
+      <style jsx>{`
+        @keyframes ctaBannerReveal {
+          0% {
+            opacity: 0;
+            transform: translateY(18px) scale(0.985);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+        .animate-cta-banner {
+          animation: ctaBannerReveal 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+      `}</style>
+
       {/* Full-Bleed Dark Studio Background Image (Mobile Zoomed, Desktop Full Fit) */}
       <img
         src="/dark-bg.png"
@@ -29,7 +77,9 @@ export default function ConsultationCta() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Main Rounded Consultation Banner */}
         <div
-          className="relative overflow-hidden rounded-[22px] sm:rounded-[26px] px-5 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-9 transition-all duration-300"
+          className={`group relative overflow-hidden rounded-[22px] sm:rounded-[26px] px-5 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-9 transition-all duration-300 md:hover:scale-[1.015] hover:shadow-[0_0_38px_rgba(40,232,208,0.22),0_22px_48px_rgba(0,0,0,0.58)] ${
+            isVisible ? "animate-cta-banner" : "opacity-0"
+          }`}
           style={{
             background:
               "radial-gradient(circle at 92% 15%, rgba(245, 158, 11, 0.22) 0%, transparent 42%), radial-gradient(circle at 12% 85%, rgba(40, 232, 208, 0.14) 0%, transparent 48%), linear-gradient(135deg, rgba(10, 28, 32, 0.92) 0%, rgba(6, 16, 19, 0.96) 65%, rgba(14, 15, 16, 0.96) 100%)",
@@ -38,6 +88,12 @@ export default function ConsultationCta() {
               "0 0 28px rgba(40, 232, 208, 0.12), 0 18px 40px rgba(0, 0, 0, 0.5)",
           }}
         >
+          {/* Hover Sheen Sweep */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 -translate-x-full bg-gradient-to-r from-transparent via-[#28E8D0]/10 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+          />
+
           {/* Top & Bottom Subtle Rim Glows */}
           <div
             className="pointer-events-none absolute top-0 left-[12%] right-[12%] h-[1.5px]"
@@ -57,7 +113,7 @@ export default function ConsultationCta() {
           {/* Top-Right Amber Studio Window Light Accent (Matching Reference Image) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none hidden sm:block absolute -top-2 right-4 lg:right-8 h-24 w-28 lg:h-28 lg:w-32 opacity-80"
+            className="pointer-events-none hidden sm:block absolute -top-2 right-4 lg:right-8 h-24 w-28 lg:h-28 lg:w-32 opacity-80 transition-transform duration-500 group-hover:scale-105"
             style={{
               transform: "rotate(-16deg) skewX(10deg)",
               background:
@@ -79,7 +135,7 @@ export default function ConsultationCta() {
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
               {/* Glowing Cyan Calendar Badge */}
               <div
-                className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl border border-[#28E8D0]/35 bg-[#07191C]/90 text-[#28E8D0]"
+                className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl border border-[#28E8D0]/35 bg-[#07191C]/90 text-[#28E8D0] transition-transform duration-300 group-hover:scale-105"
                 style={{
                   boxShadow:
                     "0 0 18px rgba(40, 232, 208, 0.25), inset 0 0 12px rgba(40, 232, 208, 0.12)",
@@ -99,7 +155,7 @@ export default function ConsultationCta() {
                 className="hidden sm:block h-16 w-[1px] bg-white/15 shrink-0"
               />
 
-              {/* Heading + Subtext */}
+              {/* Heading + Subtext + WhatsApp */}
               <div className="max-w-xl">
                 <h2 className="text-xl sm:text-2xl lg:text-[30px] font-extrabold tracking-tight leading-[1.15] text-white">
                   Let&apos;s Create Something{" "}
@@ -110,16 +166,28 @@ export default function ConsultationCta() {
                   Book a free consultation call and let&apos;s discuss your goals,
                   ideas and next big project.
                 </p>
+
+                <a
+                  href={WHATSAPP_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#28E8D0]/30 bg-[#07191C]/80 px-3.5 py-1.5 text-xs font-semibold text-[#28E8D0] hover:border-[#28E8D0] hover:bg-[#1DB9A5]/15 hover:scale-[1.03] transition"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                  <span>WhatsApp: {WHATSAPP_DISPLAY}</span>
+                </a>
               </div>
             </div>
 
-            {/* Right Side: Glowing Cyan Pill CTA Button */}
+            {/* Right Side: Direct WhatsApp CTA Button */}
             <div className="relative z-10 shrink-0">
               <a
-                href="#contact"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#22D3EE] via-[#28E8D0] to-[#2DD4BF] px-6 py-3 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-extrabold text-[#051214] shadow-[0_0_26px_rgba(40,232,208,0.55)] hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
+                href={WHATSAPP_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#22D3EE] via-[#28E8D0] to-[#2DD4BF] px-6 py-3 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-extrabold text-[#051214] shadow-[0_0_26px_rgba(40,232,208,0.55)] hover:scale-[1.04] hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
               >
-                <span>Book a Consultation</span>
+                <span>Book a Call</span>
                 <ArrowRight className="h-4 w-4 stroke-[2.4]" />
               </a>
             </div>

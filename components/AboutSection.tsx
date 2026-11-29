@@ -1,13 +1,57 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 export default function AboutSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="about"
       className="relative w-full bg-[#091315] py-3 sm:py-5 overflow-hidden"
     >
+      <style jsx>{`
+        @keyframes aboutCardEnter {
+          0% {
+            opacity: 0;
+            transform: translateY(18px) scale(0.98);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+        .animate-about-card-1 {
+          animation: aboutCardEnter 600ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+        }
+        .animate-about-card-2 {
+          animation: aboutCardEnter 600ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+        }
+      `}</style>
+
       {/* Full-Width Wrapper */}
       <div className="relative w-full">
         {/* Top-Right Glowing Amber Bar Peeking Behind Top Cutout */}
@@ -63,7 +107,7 @@ export default function AboutSection() {
           <div className="pointer-events-none absolute top-0 left-[14%] right-[48%] h-[3px] bg-gradient-to-r from-transparent via-[#5DF7E4] to-transparent opacity-90" />
 
           {/* Inner Centered Content Container */}
-          <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-10 lg:px-14">
             {/* Distressed Grunge Clapperboard Graphic on Right */}
             <div className="pointer-events-none hidden sm:block absolute right-4 lg:right-8 -top-3 w-56 lg:w-72 opacity-[0.26] mix-blend-multiply select-none -rotate-[13deg]">
               <svg viewBox="0 0 260 230" fill="none" className="w-full h-auto">
@@ -109,22 +153,30 @@ export default function AboutSection() {
               </p>
             </div>
 
-            {/* Bottom 2 Compact Square-ish Cards (No Extra Empty Space) */}
-            <div className="relative z-20 isolate mt-5 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-[680px]">
+            {/* Bottom 2 Cards: 1 Line on Laptop/Desktop, Compact Stacked Cards on Mobile */}
+            <div className="relative z-20 isolate mt-5 sm:mt-6 grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5 max-w-[345px] mx-auto md:mx-0 md:max-w-4xl">
               {/* Our Mission Card */}
               <div
-                className="relative overflow-hidden px-5 py-4 sm:px-6 sm:py-5 text-white"
+                className={`group relative overflow-hidden px-4 py-3.5 sm:px-6 sm:py-5 text-white transition-all duration-300 md:hover:scale-[1.03] hover:shadow-[0_20px_40px_rgba(29,185,165,0.22)] ${
+                  isVisible ? "animate-about-card-1" : "opacity-0"
+                }`}
                 style={{
                   borderRadius: "18px",
                   backgroundColor: "#041619",
                   backgroundImage:
-                    "radial-gradient(140px circle at 10% 95%, rgba(29, 185, 165, 0.38) 0%, rgba(29, 185, 165, 0.08) 55%, transparent 100%), linear-gradient(135deg, #062226 0%, #041316 55%, #030E10 100%)",
-                  border: "1px solid rgba(45, 226, 204, 0.28)",
-                  boxShadow: "0 16px 32px rgba(0, 0, 0, 0.45)",
+                    "radial-gradient(150px circle at 12% 95%, rgba(29, 185, 165, 0.38) 0%, rgba(29, 185, 165, 0.08) 55%, transparent 100%), linear-gradient(135deg, #062226 0%, #041316 55%, #030E10 100%)",
+                  border: "1px solid rgba(45, 226, 204, 0.34)",
+                  boxShadow: "0 14px 30px rgba(0, 0, 0, 0.42)",
                 }}
               >
+                {/* Hover Light Sheen */}
                 <div
-                  className="pointer-events-none absolute top-0 left-[22%] right-[22%] h-[2px]"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#52FFEE]/10 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                />
+
+                <div
+                  className="pointer-events-none absolute top-0 left-[18%] right-[18%] h-[2px]"
                   style={{
                     background:
                       "linear-gradient(90deg, transparent 0%, #52FFEE 50%, transparent 100%)",
@@ -132,51 +184,91 @@ export default function AboutSection() {
                   }}
                 />
 
-                <div className="relative z-10 flex flex-col gap-3">
-                  <div
-                    className="shrink-0 text-[#26F0D6]"
-                    style={{ filter: "drop-shadow(0 0 8px rgba(38, 240, 214, 0.75))" }}
-                  >
-                    <svg viewBox="0 0 48 48" fill="none" className="h-9 w-9 sm:h-10 sm:w-10">
-                      <circle cx="22" cy="26" r="15" stroke="currentColor" strokeWidth="2.8" />
-                      <circle cx="22" cy="26" r="9" stroke="currentColor" strokeWidth="2.5" />
-                      <circle cx="22" cy="26" r="3" fill="currentColor" />
-                      <path
-                        d="M22 26L39 9M39 9H31M39 9V17"
-                        stroke="currentColor"
-                        strokeWidth="2.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
+                {/* Mobile Watermark Letter M */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none md:hidden absolute -top-2 right-3 text-6xl font-black text-[#26F0D6]/20 select-none leading-none transition-transform duration-300 group-hover:scale-110"
+                >
+                  M
+                </span>
 
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug">
+                <div className="relative z-10 flex flex-col gap-2 sm:gap-2.5">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className="shrink-0 text-[#26F0D6] transition-transform duration-300 group-hover:scale-110"
+                      style={{
+                        filter: "drop-shadow(0 0 8px rgba(38, 240, 214, 0.75))",
+                      }}
+                    >
+                      <svg
+                        viewBox="0 0 48 48"
+                        fill="none"
+                        className="h-9 w-9 sm:h-10 sm:w-10"
+                      >
+                        <circle
+                          cx="22"
+                          cy="26"
+                          r="15"
+                          stroke="currentColor"
+                          strokeWidth="2.8"
+                        />
+                        <circle
+                          cx="22"
+                          cy="26"
+                          r="9"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                        />
+                        <circle cx="22" cy="26" r="3" fill="currentColor" />
+                        <path
+                          d="M22 26L39 9M39 9H31M39 9V17"
+                          stroke="currentColor"
+                          strokeWidth="2.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className="h-6 w-[1.5px] bg-[#26F0D6]/45 shrink-0"
+                    />
+
+                    <h3 className="text-base sm:text-xl font-extrabold text-white tracking-tight leading-snug">
                       Our Mission
                     </h3>
-                    <p className="mt-1 text-xs sm:text-[13px] leading-[1.5] text-[#D7E2E1]">
-                      To create impactful, high-quality iPhone content and creative
-                      solutions that help brands grow.
-                    </p>
                   </div>
+
+                  <p className="text-[11.5px] sm:text-[13.5px] leading-[1.48] text-[#D7E2E1]">
+                    To create impactful, high-quality iPhone content and creative
+                    solutions that help brands grow.
+                  </p>
                 </div>
               </div>
 
               {/* Our Vision Card */}
               <div
-                className="relative overflow-hidden px-5 py-4 sm:px-6 sm:py-5 text-white"
+                className={`group relative overflow-hidden px-4 py-3.5 sm:px-6 sm:py-5 text-white transition-all duration-300 md:hover:scale-[1.03] hover:shadow-[0_20px_40px_rgba(245,158,11,0.2)] ${
+                  isVisible ? "animate-about-card-2" : "opacity-0"
+                }`}
                 style={{
                   borderRadius: "18px",
                   backgroundColor: "#0A0B0C",
                   backgroundImage:
-                    "radial-gradient(140px circle at 10% 95%, rgba(245, 158, 11, 0.34) 0%, rgba(245, 158, 11, 0.07) 55%, transparent 100%), linear-gradient(135deg, #1B130B 0%, #0D0E0F 55%, #08090A 100%)",
-                  border: "1px solid rgba(251, 191, 36, 0.24)",
-                  boxShadow: "0 16px 32px rgba(0, 0, 0, 0.45)",
+                    "radial-gradient(150px circle at 12% 95%, rgba(245, 158, 11, 0.34) 0%, rgba(245, 158, 11, 0.07) 55%, transparent 100%), linear-gradient(135deg, #1B130B 0%, #0D0E0F 55%, #08090A 100%)",
+                  border: "1px solid rgba(251, 191, 36, 0.32)",
+                  boxShadow: "0 14px 30px rgba(0, 0, 0, 0.42)",
                 }}
               >
+                {/* Hover Light Sheen */}
                 <div
-                  className="pointer-events-none absolute top-0 left-[22%] right-[22%] h-[2px]"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#FBBF24]/10 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                />
+
+                <div
+                  className="pointer-events-none absolute top-0 left-[18%] right-[18%] h-[2px]"
                   style={{
                     background:
                       "linear-gradient(90deg, transparent 0%, #FBBF24 50%, transparent 100%)",
@@ -184,32 +276,58 @@ export default function AboutSection() {
                   }}
                 />
 
-                <div className="relative z-10 flex flex-col gap-3">
-                  <div
-                    className="shrink-0 text-[#FBBF24]"
-                    style={{ filter: "drop-shadow(0 0 8px rgba(251, 191, 36, 0.75))" }}
-                  >
-                    <svg viewBox="0 0 48 48" fill="none" className="h-9 w-9 sm:h-10 sm:w-10">
-                      <path
-                        d="M5 24C9.5 15.5 16 12 24 12C32 12 38.5 15.5 43 24C38.5 32.5 32 36 24 36C16 36 9.5 32.5 5 24Z"
-                        stroke="currentColor"
-                        strokeWidth="2.8"
-                        strokeLinejoin="round"
-                      />
-                      <circle cx="24" cy="24" r="6.5" stroke="currentColor" strokeWidth="2.8" />
-                      <circle cx="24" cy="24" r="2.2" fill="currentColor" />
-                    </svg>
-                  </div>
+                {/* Mobile Watermark Letter V */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none md:hidden absolute -top-2 right-3 text-6xl font-black text-[#FBBF24]/20 select-none leading-none transition-transform duration-300 group-hover:scale-110"
+                >
+                  V
+                </span>
 
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug">
+                <div className="relative z-10 flex flex-col gap-2 sm:gap-2.5">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className="shrink-0 text-[#FBBF24] transition-transform duration-300 group-hover:scale-110"
+                      style={{
+                        filter: "drop-shadow(0 0 8px rgba(251, 191, 36, 0.75))",
+                      }}
+                    >
+                      <svg
+                        viewBox="0 0 48 48"
+                        fill="none"
+                        className="h-9 w-9 sm:h-10 sm:w-10"
+                      >
+                        <path
+                          d="M5 24C9.5 15.5 16 12 24 12C32 12 38.5 15.5 43 24C38.5 32.5 32 36 24 36C16 36 9.5 32.5 5 24Z"
+                          stroke="currentColor"
+                          strokeWidth="2.8"
+                          strokeLinejoin="round"
+                        />
+                        <circle
+                          cx="24"
+                          cy="24"
+                          r="6.5"
+                          stroke="currentColor"
+                          strokeWidth="2.8"
+                        />
+                        <circle cx="24" cy="24" r="2.2" fill="currentColor" />
+                      </svg>
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className="h-6 w-[1.5px] bg-[#FBBF24]/45 shrink-0"
+                    />
+
+                    <h3 className="text-base sm:text-xl font-extrabold text-white tracking-tight leading-snug">
                       Our Vision
                     </h3>
-                    <p className="mt-1 text-xs sm:text-[13px] leading-[1.5] text-[#E2DFDA]">
-                      To be a leading mobile-first creative studio that empowers stories,
-                      brands, and founders across the region.
-                    </p>
                   </div>
+
+                  <p className="text-[11.5px] sm:text-[13.5px] leading-[1.48] text-[#E2DFDA]">
+                    To be a leading mobile-first creative studio that empowers
+                    stories, brands, and founders across the region.
+                  </p>
                 </div>
               </div>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ChevronLeft,
@@ -74,6 +74,8 @@ const REEL_ITEMS: ReelItem[] = [
 ];
 
 export default function Portfolio() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [slideDir, setSlideDir] = useState<"next" | "prev">("next");
   const [selectedReel, setSelectedReel] = useState<ReelItem | null>(null);
@@ -81,6 +83,27 @@ export default function Portfolio() {
   const [isPaused, setIsPaused] = useState(false);
 
   const total = REEL_ITEMS.length;
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const handlePrev = () => {
     setSlideDir("prev");
@@ -125,6 +148,7 @@ export default function Portfolio() {
 
   return (
     <section
+      ref={sectionRef}
       id="portfolio"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -160,6 +184,16 @@ export default function Portfolio() {
             box-shadow: 0 0 0 11px rgba(40, 232, 208, 0);
           }
         }
+        @keyframes portfolioSectionReveal {
+          0% {
+            opacity: 0;
+            transform: translateY(18px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
         .animate-reel-next {
           animation: reelSlideRight 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
@@ -168,6 +202,9 @@ export default function Portfolio() {
         }
         .animate-reel-play {
           animation: reelPlayPulse 2.4s ease-in-out infinite;
+        }
+        .animate-portfolio-reveal {
+          animation: portfolioSectionReveal 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
       `}</style>
 
@@ -198,7 +235,11 @@ export default function Portfolio() {
         style={{ clipPath: "polygon(0 82%, 97.5% 0, 100% 0, 100% 100%, 0 100%)" }}
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+      <div
+        className={`relative z-10 mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 ${
+          isVisible ? "animate-portfolio-reveal" : "opacity-0"
+        }`}
+      >
         {/* Header Row */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 px-1 sm:px-0">
           <div>
@@ -218,7 +259,7 @@ export default function Portfolio() {
           <div className="hidden md:flex items-center">
             <a
               href="#consultation"
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#091315]/35 bg-[#F6F1E7]/75 px-5 py-2.5 text-xs lg:text-sm font-bold text-[#091315] hover:border-[#139A8B] hover:bg-[#091315] hover:text-[#F3E7D9] transition cursor-pointer"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#091315]/35 bg-[#F6F1E7]/75 px-5 py-2.5 text-xs lg:text-sm font-bold text-[#091315] hover:scale-[1.04] hover:border-[#139A8B] hover:bg-[#091315] hover:text-[#F3E7D9] transition-all duration-200 cursor-pointer"
             >
               <span>Book Your Shoot</span>
               <ArrowRight className="h-4 w-4 stroke-[2]" />
@@ -236,7 +277,7 @@ export default function Portfolio() {
             type="button"
             onClick={handlePrev}
             aria-label="Previous reel"
-            className="flex h-8 w-8 sm:h-10 sm:w-10 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-full border border-[#091315]/40 bg-[#F6F1E7]/85 text-[#091315] hover:border-[#139A8B] hover:bg-[#091315] hover:text-white active:scale-95 transition cursor-pointer"
+            className="flex h-8 w-8 sm:h-10 sm:w-10 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-full border border-[#091315]/40 bg-[#F6F1E7]/85 text-[#091315] hover:scale-105 hover:border-[#139A8B] hover:bg-[#091315] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4 md:h-5 md:w-5 stroke-[2.2]" />
           </button>
@@ -261,16 +302,22 @@ export default function Portfolio() {
                   }
                   className={`group relative aspect-[9/16] rounded-[18px] sm:rounded-[26px] overflow-hidden bg-[#091315] text-left cursor-pointer transition-all duration-500 ${
                     isCenter
-                      ? `${animClass} w-[185px] sm:w-[245px] md:w-[270px] lg:w-[285px] shrink-0 z-20 scale-100 opacity-100 ring-2 ring-[#139A8B]/80 shadow-[0_20px_42px_rgba(9,19,21,0.3)]`
-                      : "block w-[58px] sm:w-[155px] md:w-[195px] lg:w-[210px] shrink-0 z-10 scale-[0.9] opacity-60 hover:opacity-85 shadow-[0_10px_22px_rgba(9,19,21,0.16)]"
+                      ? `${animClass} w-[185px] sm:w-[245px] md:w-[270px] lg:w-[285px] shrink-0 z-20 scale-100 opacity-100 ring-2 ring-[#139A8B]/80 shadow-[0_20px_42px_rgba(9,19,21,0.3)] hover:scale-[1.03] hover:shadow-[0_26px_52px_rgba(19,154,139,0.28)]`
+                      : "block w-[58px] sm:w-[155px] md:w-[195px] lg:w-[210px] shrink-0 z-10 scale-[0.9] opacity-60 hover:scale-[0.95] hover:opacity-90 shadow-[0_10px_22px_rgba(9,19,21,0.16)]"
                   }`}
                 >
+                  {/* Hover Light Sheen */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-20 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                  />
+
                   {/* Reel Placeholder Visual */}
                   <img
                     src={reel.image}
                     alt={reel.title}
                     className={`h-full w-full object-cover object-center transition-transform duration-700 ${
-                      isCenter ? "group-hover:scale-105" : ""
+                      isCenter ? "group-hover:scale-108" : "group-hover:scale-105"
                     }`}
                   />
 
@@ -305,7 +352,7 @@ export default function Portfolio() {
                       className={`flex items-center justify-center rounded-full border-[1.5px] border-white/90 bg-[#091315]/60 text-white backdrop-blur-[2px] transition-all duration-300 ${
                         isCenter
                           ? "animate-reel-play h-11 w-11 sm:h-14 sm:w-14 group-hover:scale-110 group-hover:border-[#28E8D0] group-hover:bg-[#091315]/85"
-                          : "h-7 w-7 sm:h-10 sm:w-10 opacity-75"
+                          : "h-7 w-7 sm:h-10 sm:w-10 opacity-75 group-hover:scale-105"
                       }`}
                     >
                       <Play className="h-3.5 w-3.5 sm:h-5 sm:w-5 fill-white translate-x-[1px]" />
@@ -342,7 +389,7 @@ export default function Portfolio() {
             type="button"
             onClick={handleNext}
             aria-label="Next reel"
-            className="flex h-8 w-8 sm:h-10 sm:w-10 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-full border border-[#091315]/40 bg-[#F6F1E7]/85 text-[#091315] hover:border-[#139A8B] hover:bg-[#091315] hover:text-white active:scale-95 transition cursor-pointer"
+            className="flex h-8 w-8 sm:h-10 sm:w-10 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-full border border-[#091315]/40 bg-[#F6F1E7]/85 text-[#091315] hover:scale-105 hover:border-[#139A8B] hover:bg-[#091315] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
           >
             <ChevronRight className="h-4 w-4 md:h-5 md:w-5 stroke-[2.2]" />
           </button>

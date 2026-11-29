@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Search, Layers, Camera, Rocket, BarChart3 } from "lucide-react";
+import { Search, Layers, Camera, Rocket, BarChart3, RotateCcw } from "lucide-react";
 
 interface ProcessStep {
   id: string;
@@ -124,7 +124,10 @@ export default function ProcessSection() {
 
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el) return;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setHasStarted(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -242,13 +245,17 @@ export default function ProcessSection() {
               </h2>
             </div>
 
-            <button
-              type="button"
-              onClick={handleReplay}
-              className="mt-1 rounded-full border border-[#091315]/25 bg-[#F6F1E7]/75 px-3.5 py-1.5 text-[11px] font-bold text-[#091315]/80 hover:border-[#0F766E] hover:text-[#0F766E] transition cursor-pointer shrink-0"
-            >
-              Replay Flow
-            </button>
+            {stage >= 9 && (
+              <button
+                type="button"
+                onClick={handleReplay}
+                aria-label="Replay process animation"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#091315]/20 bg-[#F6F1E7]/80 px-3 py-1.5 text-[11px] font-bold text-[#091315]/80 hover:border-[#14B8A6] hover:bg-[#091315] hover:text-white hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer shrink-0"
+              >
+                <RotateCcw className="h-3 w-3" />
+                <span className="hidden sm:inline">Replay</span>
+              </button>
+            )}
           </div>
 
           {/* Connected Step + Arrow Flow (Mobile Untouched, Right Column Aligned on Desktop) */}
@@ -277,35 +284,43 @@ export default function ProcessSection() {
                   {!isRight ? (
                     /* Left Step: [Logo] [| Name + Desc] [Inline Arrow ->] */
                     <div className="flex items-center gap-2 sm:gap-4 lg:gap-5">
-                      <div
-                        className="relative flex h-12 w-12 sm:h-16 sm:w-16 lg:h-[70px] lg:w-[70px] shrink-0 items-center justify-center rounded-[14px] sm:rounded-[18px] overflow-hidden shadow-[0_10px_22px_rgba(9,19,21,0.24)]"
-                        style={{
-                          background:
-                            "radial-gradient(circle at 25% 88%, rgba(29, 185, 165, 0.28) 0%, transparent 62%), linear-gradient(145deg, #0E2326 0%, #071113 65%, #050C0E 100%)",
-                          border: isAmber
-                            ? "1.5px solid rgba(234, 179, 8, 0.6)"
-                            : "1px solid rgba(40, 232, 208, 0.24)",
-                        }}
-                      >
-                        <IconComponent
-                          className={`h-5 w-5 sm:h-7 sm:w-7 stroke-[1.9] ${
-                            isAmber ? "text-[#EAB308]" : "text-[#F3EFEA]"
-                          }`}
-                        />
-                      </div>
+                      <div className="group flex items-center gap-2 sm:gap-4 lg:gap-5 rounded-2xl p-1.5 -m-1.5 transition-all duration-300 md:hover:scale-[1.03] hover:bg-white/35">
+                        <div
+                          className="relative flex h-12 w-12 sm:h-16 sm:w-16 lg:h-[70px] lg:w-[70px] shrink-0 items-center justify-center rounded-[14px] sm:rounded-[18px] overflow-hidden shadow-[0_10px_22px_rgba(9,19,21,0.24)] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_14px_28px_rgba(20,184,166,0.3)]"
+                          style={{
+                            background:
+                              "radial-gradient(circle at 25% 88%, rgba(29, 185, 165, 0.28) 0%, transparent 62%), linear-gradient(145deg, #0E2326 0%, #071113 65%, #050C0E 100%)",
+                            border: isAmber
+                              ? "1.5px solid rgba(234, 179, 8, 0.6)"
+                              : "1px solid rgba(40, 232, 208, 0.24)",
+                          }}
+                        >
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                          />
+                          <IconComponent
+                            className={`relative z-10 h-5 w-5 sm:h-7 sm:w-7 stroke-[1.9] transition-transform duration-300 group-hover:scale-110 ${
+                              isAmber ? "text-[#EAB308]" : "text-[#F3EFEA]"
+                            }`}
+                          />
+                        </div>
 
-                      <div className="flex items-stretch gap-2 sm:gap-3 text-left">
-                        <span
-                          aria-hidden="true"
-                          className="w-[3px] rounded-full bg-[#14B8A6] shrink-0"
-                        />
-                        <div>
-                          <h3 className="text-sm sm:text-xl lg:text-[22px] font-black tracking-tight text-[#091315] leading-tight">
-                            {step.title}
-                          </h3>
-                          <p className="mt-0.5 text-[11px] sm:text-sm leading-[1.35] text-[#091315]/80 font-medium max-w-[132px] sm:max-w-[230px]">
-                            {step.description}
-                          </p>
+                        <div className="flex items-stretch gap-2 sm:gap-3 text-left">
+                          <span
+                            aria-hidden="true"
+                            className={`w-[3px] rounded-full shrink-0 transition-transform duration-300 group-hover:scale-y-110 ${
+                              isAmber ? "bg-[#EAB308]" : "bg-[#14B8A6]"
+                            }`}
+                          />
+                          <div>
+                            <h3 className="text-sm sm:text-xl lg:text-[22px] font-black tracking-tight text-[#091315] leading-tight transition-colors duration-200 group-hover:text-[#0F766E]">
+                              {step.title}
+                            </h3>
+                            <p className="mt-0.5 text-[11px] sm:text-sm leading-[1.35] text-[#091315]/80 font-medium max-w-[132px] sm:max-w-[230px]">
+                              {step.description}
+                            </p>
+                          </div>
                         </div>
                       </div>
 
@@ -331,35 +346,41 @@ export default function ProcessSection() {
                         </div>
                       )}
 
-                      <div
-                        className="relative flex h-12 w-12 sm:h-16 sm:w-16 lg:h-[70px] lg:w-[70px] shrink-0 items-center justify-center rounded-[14px] sm:rounded-[18px] overflow-hidden shadow-[0_10px_22px_rgba(9,19,21,0.24)]"
-                        style={{
-                          background:
-                            "radial-gradient(circle at 25% 88%, rgba(29, 185, 165, 0.28) 0%, transparent 62%), linear-gradient(145deg, #0E2326 0%, #071113 65%, #050C0E 100%)",
-                          border: isAmber
-                            ? "1.5px solid rgba(234, 179, 8, 0.6)"
-                            : "1px solid rgba(40, 232, 208, 0.24)",
-                        }}
-                      >
-                        <IconComponent
-                          className={`h-5 w-5 sm:h-7 sm:w-7 stroke-[1.9] ${
-                            isAmber ? "text-[#EAB308]" : "text-[#F3EFEA]"
-                          }`}
-                        />
-                      </div>
+                      <div className="group flex items-center gap-2 sm:gap-4 lg:gap-5 rounded-2xl p-1.5 -m-1.5 transition-all duration-300 md:hover:scale-[1.03] hover:bg-white/35">
+                        <div
+                          className="relative flex h-12 w-12 sm:h-16 sm:w-16 lg:h-[70px] lg:w-[70px] shrink-0 items-center justify-center rounded-[14px] sm:rounded-[18px] overflow-hidden shadow-[0_10px_22px_rgba(9,19,21,0.24)] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_14px_28px_rgba(20,184,166,0.3)]"
+                          style={{
+                            background:
+                              "radial-gradient(circle at 25% 88%, rgba(29, 185, 165, 0.28) 0%, transparent 62%), linear-gradient(145deg, #0E2326 0%, #071113 65%, #050C0E 100%)",
+                            border: isAmber
+                              ? "1.5px solid rgba(234, 179, 8, 0.6)"
+                              : "1px solid rgba(40, 232, 208, 0.24)",
+                          }}
+                        >
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                          />
+                          <IconComponent
+                            className={`relative z-10 h-5 w-5 sm:h-7 sm:w-7 stroke-[1.9] transition-transform duration-300 group-hover:scale-110 ${
+                              isAmber ? "text-[#EAB308]" : "text-[#F3EFEA]"
+                            }`}
+                          />
+                        </div>
 
-                      <div className="flex items-stretch gap-2 sm:gap-3 text-left sm:w-[235px] lg:w-[255px] shrink-0">
-                        <span
-                          aria-hidden="true"
-                          className="w-[3px] rounded-full bg-[#14B8A6] shrink-0"
-                        />
-                        <div>
-                          <h3 className="text-sm sm:text-xl lg:text-[22px] font-black tracking-tight text-[#091315] leading-tight">
-                            {step.title}
-                          </h3>
-                          <p className="mt-0.5 text-[11px] sm:text-sm leading-[1.35] text-[#091315]/80 font-medium max-w-[132px] sm:max-w-[230px]">
-                            {step.description}
-                          </p>
+                        <div className="flex items-stretch gap-2 sm:gap-3 text-left sm:w-[235px] lg:w-[255px] shrink-0">
+                          <span
+                            aria-hidden="true"
+                            className="w-[3px] rounded-full bg-[#14B8A6] shrink-0 transition-transform duration-300 group-hover:scale-y-110"
+                          />
+                          <div>
+                            <h3 className="text-sm sm:text-xl lg:text-[22px] font-black tracking-tight text-[#091315] leading-tight transition-colors duration-200 group-hover:text-[#0F766E]">
+                              {step.title}
+                            </h3>
+                            <p className="mt-0.5 text-[11px] sm:text-sm leading-[1.35] text-[#091315]/80 font-medium max-w-[132px] sm:max-w-[230px]">
+                              {step.description}
+                            </p>
+                          </div>
                         </div>
                       </div>
                     </div>

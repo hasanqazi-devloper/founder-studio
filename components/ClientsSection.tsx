@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface ClientBrand {
   id: string;
@@ -13,11 +13,11 @@ const CLIENT_BRANDS: ClientBrand[] = [
     id: "cheema-properties",
     name: "Cheema Properties",
     renderMark: () => (
-      <div className="flex items-center gap-3.5 text-[#F3E7D9]">
+      <div className="flex items-center gap-3.5 text-[#F3E7D9] transition-transform duration-300 group-hover:scale-105">
         <svg
           viewBox="0 0 36 36"
           fill="none"
-          className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 text-[#28E8D0]"
+          className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 text-[#28E8D0] transition-transform duration-300 group-hover:scale-110"
         >
           <path
             d="M18 4L31 11.5V24.5L18 32L5 24.5V11.5L18 4Z"
@@ -55,11 +55,11 @@ const CLIENT_BRANDS: ClientBrand[] = [
     id: "harmain-foods",
     name: "Harmain Foods",
     renderMark: () => (
-      <div className="flex items-center gap-3.5 text-[#F3E7D9]">
+      <div className="flex items-center gap-3.5 text-[#F3E7D9] transition-transform duration-300 group-hover:scale-105">
         <svg
           viewBox="0 0 36 36"
           fill="none"
-          className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 text-[#28E8D0]"
+          className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 text-[#28E8D0] transition-transform duration-300 group-hover:scale-110"
         >
           <path
             d="M18 28V9M18 14C14 14 11 11 10 8C13.5 8.5 16.5 10.5 18 14ZM18 14C22 14 25 11 26 8C22.5 8.5 19.5 10.5 18 14ZM18 20C13 20 9.5 17.5 8 15C12 15 15.5 16.8 18 20ZM18 20C23 20 26.5 17.5 28 15C24 15 20.5 16.8 18 20ZM18 25C14.5 25 12 23.2 10.5 21.5C13.5 21.5 16 22.8 18 25ZM18 25C21.5 25 24 23.2 25.5 21.5C22.5 21.5 20 22.8 18 25Z"
@@ -84,7 +84,7 @@ const CLIENT_BRANDS: ClientBrand[] = [
     id: "hairganic",
     name: "Hairganic",
     renderMark: () => (
-      <div className="inline-flex items-start text-white">
+      <div className="inline-flex items-start text-white transition-transform duration-300 group-hover:scale-105">
         <span className="text-xl sm:text-2xl font-bold tracking-tight">
           Hairganic
         </span>
@@ -96,7 +96,7 @@ const CLIENT_BRANDS: ClientBrand[] = [
     id: "roxispice",
     name: "ROXISPICE",
     renderMark: () => (
-      <div className="inline-flex items-start text-white">
+      <div className="inline-flex items-start text-white transition-transform duration-300 group-hover:scale-105">
         <span className="text-lg sm:text-2xl font-extrabold tracking-[0.14em] uppercase">
           ROXISPICE
         </span>
@@ -108,7 +108,7 @@ const CLIENT_BRANDS: ClientBrand[] = [
     id: "gobis",
     name: "GOBI'S",
     renderMark: () => (
-      <div className="inline-flex items-start text-white">
+      <div className="inline-flex items-start text-white transition-transform duration-300 group-hover:scale-105">
         <span className="text-xl sm:text-2xl font-black tracking-[0.06em] uppercase">
           GOBI&apos;S
         </span>
@@ -119,14 +119,38 @@ const CLIENT_BRANDS: ClientBrand[] = [
 ];
 
 export default function ClientsSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [headerVisible, setHeaderVisible] = useState(false);
   const repeatedBrands = [...CLIENT_BRANDS, ...CLIENT_BRANDS, ...CLIENT_BRANDS];
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setHeaderVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setHeaderVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="clients"
       className="relative w-full bg-[#091315] text-[#F3E7D9] py-10 sm:py-14 lg:py-16 overflow-hidden"
     >
-      {/* Seamless Continuous Logo Slider Keyframes */}
+      {/* Seamless Continuous Logo Slider & Reveal Keyframes */}
       <style jsx>{`
         @keyframes clientLogoMarquee {
           0% {
@@ -136,6 +160,16 @@ export default function ClientsSection() {
             transform: translateX(-33.3333%);
           }
         }
+        @keyframes clientHeaderReveal {
+          0% {
+            opacity: 0;
+            transform: translateY(14px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
         .client-marquee-track {
           display: flex;
           width: max-content;
@@ -143,6 +177,9 @@ export default function ClientsSection() {
         }
         .client-marquee-wrapper:hover .client-marquee-track {
           animation-play-state: paused;
+        }
+        .animate-client-header {
+          animation: clientHeaderReveal 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
       `}</style>
 
@@ -169,7 +206,11 @@ export default function ClientsSection() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Centered Eyebrow + Main Heading */}
-        <div className="text-center">
+        <div
+          className={`text-center ${
+            headerVisible ? "animate-client-header" : "opacity-0"
+          }`}
+        >
           <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/85 mb-2">
             <span className="h-[2px] w-4 bg-[#1DB9A5]" />
             <span>OUR CLIENTS</span>
@@ -194,14 +235,18 @@ export default function ClientsSection() {
             className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-12 bg-gradient-to-l from-[#091315]/55 to-transparent"
           />
 
-          <div className="client-marquee-track items-center">
+          <div className="client-marquee-track items-center py-1">
             {repeatedBrands.map((brand, idx) => (
               <div
                 key={`${brand.id}-${idx}`}
                 className="flex items-center shrink-0"
               >
-                <div className="flex items-center justify-center px-6 sm:px-9 lg:px-11 py-2 rounded-2xl border border-white/[0.07] bg-white/[0.03] hover:border-[#28E8D0]/45 hover:bg-white/[0.06] transition-all duration-300">
-                  {brand.renderMark()}
+                <div className="group relative flex items-center justify-center px-6 sm:px-9 lg:px-11 py-2.5 rounded-2xl border border-white/[0.07] bg-white/[0.03] overflow-hidden hover:scale-[1.06] hover:border-[#28E8D0]/55 hover:bg-white/[0.07] hover:shadow-[0_10px_28px_rgba(40,232,208,0.16)] transition-all duration-300">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#28E8D0]/10 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                  />
+                  <div className="relative z-10">{brand.renderMark()}</div>
                 </div>
 
                 <span
