@@ -245,17 +245,7 @@ export default function ProcessSection() {
               </h2>
             </div>
 
-            {stage >= 9 && (
-              <button
-                type="button"
-                onClick={handleReplay}
-                aria-label="Replay process animation"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#091315]/20 bg-[#F6F1E7]/80 px-3 py-1.5 text-[11px] font-bold text-[#091315]/80 hover:border-[#14B8A6] hover:bg-[#091315] hover:text-white hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer shrink-0"
-              >
-                <RotateCcw className="h-3 w-3" />
-                <span className="hidden sm:inline">Replay</span>
-              </button>
-            )}
+         
           </div>
 
           {/* Connected Step + Arrow Flow (Mobile Untouched, Right Column Aligned on Desktop) */}
