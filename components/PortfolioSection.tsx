@@ -152,7 +152,7 @@ export default function Portfolio() {
       id="portfolio"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full bg-[#F2EDE4] text-[#091315] py-9 sm:py-12 lg:py-14 overflow-hidden"
+      className="relative w-full bg-[#F2EDE4] text-[#091315] py-5 sm:py-6 lg:py-7 overflow-hidden"
     >
       <style jsx>{`
         @keyframes reelSlideRight {
@@ -187,7 +187,7 @@ export default function Portfolio() {
         @keyframes portfolioSectionReveal {
           0% {
             opacity: 0;
-            transform: translateY(18px);
+            transform: translateY(16px);
           }
           100% {
             opacity: 1;
@@ -204,7 +204,7 @@ export default function Portfolio() {
           animation: reelPlayPulse 2.4s ease-in-out infinite;
         }
         .animate-portfolio-reveal {
-          animation: portfolioSectionReveal 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          animation: portfolioSectionReveal 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
       `}</style>
 
@@ -213,26 +213,16 @@ export default function Portfolio() {
         src="/light-bg.png"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center scale-125 sm:scale-100 origin-center select-none"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center scale-110 sm:scale-100 origin-center select-none"
       />
 
-      {/* Subtle Softening Overlay */}
+      {/* Seamless Warm Cream Overlay */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 20% 25%, rgba(242, 237, 228, 0.35) 0%, transparent 50%), linear-gradient(180deg, rgba(245, 241, 233, 0.35) 0%, rgba(235, 228, 216, 0.45) 100%)",
+            "radial-gradient(circle at 20% 25%, rgba(242, 237, 228, 0.28) 0%, transparent 50%), linear-gradient(180deg, rgba(242, 237, 228, 0.28) 0%, rgba(242, 237, 228, 0.36) 100%)",
         }}
-      />
-
-      {/* Sharp Angled Geometric Top & Bottom Cuts */}
-      <div
-        className="pointer-events-none absolute top-0 left-0 right-0 h-4 bg-[#091315]"
-        style={{ clipPath: "polygon(0 0, 100% 0, 100% 18%, 2.5% 100%, 0 100%)" }}
-      />
-      <div
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-4 bg-[#091315]"
-        style={{ clipPath: "polygon(0 82%, 97.5% 0, 100% 0, 100% 100%, 0 100%)" }}
       />
 
       <div
@@ -241,9 +231,9 @@ export default function Portfolio() {
         }`}
       >
         {/* Header Row */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 px-1 sm:px-0">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 px-1 sm:px-0">
           <div>
-            <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#091315]/85 mb-1.5">
+            <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#091315]/85 mb-1">
               <span className="h-[2px] w-4 bg-[#139A8B]" />
               <span>OUR REELS &amp; PORTFOLIO</span>
             </div>
@@ -269,7 +259,7 @@ export default function Portfolio() {
 
         {/* ==================== 9:16 VERTICAL REEL SHOWCASE (SIDES ON MOBILE & DESKTOP) ==================== */}
         <div
-          className="mt-6 md:mt-8 flex items-center justify-center gap-1.5 sm:gap-4 md:gap-6"
+          className="mt-3.5 md:mt-4 flex items-center justify-center gap-1.5 sm:gap-4 md:gap-6"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -282,7 +272,7 @@ export default function Portfolio() {
             <ChevronLeft className="h-4 w-4 md:h-5 md:w-5 stroke-[2.2]" />
           </button>
 
-          <div className="flex flex-1 max-w-4xl items-center justify-center gap-1.5 sm:gap-4 md:gap-6 py-2 overflow-hidden">
+          <div className="flex flex-1 max-w-4xl items-center justify-center gap-1.5 sm:gap-4 md:gap-6 overflow-hidden">
             {visibleReels.map(({ reel, position }) => {
               const isCenter = position === "center";
               const animClass =
@@ -302,17 +292,15 @@ export default function Portfolio() {
                   }
                   className={`group relative aspect-[9/16] rounded-[18px] sm:rounded-[26px] overflow-hidden bg-[#091315] text-left cursor-pointer transition-all duration-500 ${
                     isCenter
-                      ? `${animClass} w-[185px] sm:w-[245px] md:w-[270px] lg:w-[285px] shrink-0 z-20 scale-100 opacity-100 ring-2 ring-[#139A8B]/80 shadow-[0_20px_42px_rgba(9,19,21,0.3)] hover:scale-[1.03] hover:shadow-[0_26px_52px_rgba(19,154,139,0.28)]`
-                      : "block w-[58px] sm:w-[155px] md:w-[195px] lg:w-[210px] shrink-0 z-10 scale-[0.9] opacity-60 hover:scale-[0.95] hover:opacity-90 shadow-[0_10px_22px_rgba(9,19,21,0.16)]"
+                      ? `${animClass} w-[185px] sm:w-[245px] md:w-[270px] lg:w-[285px] shrink-0 z-20 scale-100 opacity-100 ring-2 ring-[#139A8B]/80 shadow-[0_14px_30px_rgba(9,19,21,0.22)] hover:scale-[1.03]`
+                      : "block w-[58px] sm:w-[155px] md:w-[195px] lg:w-[210px] shrink-0 z-10 scale-[0.9] opacity-60 hover:scale-[0.95] hover:opacity-90"
                   }`}
                 >
-                  {/* Hover Light Sheen */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 z-20 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full"
                   />
 
-                  {/* Reel Placeholder Visual */}
                   <img
                     src={reel.image}
                     alt={reel.title}
@@ -321,7 +309,6 @@ export default function Portfolio() {
                     }`}
                   />
 
-                  {/* Reel Frame Overlay */}
                   <div
                     className="pointer-events-none absolute inset-0"
                     style={{
@@ -330,7 +317,6 @@ export default function Portfolio() {
                     }}
                   />
 
-                  {/* Top Reel Format & Duration Badges (Hidden on Narrow Mobile Side Cards) */}
                   <div
                     className={`relative z-10 items-center justify-between gap-2 p-2.5 sm:p-3.5 ${
                       isCenter ? "flex" : "hidden sm:flex"
@@ -346,7 +332,6 @@ export default function Portfolio() {
                     </span>
                   </div>
 
-                  {/* Center Play Button */}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span
                       className={`flex items-center justify-center rounded-full border-[1.5px] border-white/90 bg-[#091315]/60 text-white backdrop-blur-[2px] transition-all duration-300 ${
@@ -359,10 +344,11 @@ export default function Portfolio() {
                     </span>
                   </div>
 
-                  {/* Bottom Reel Placeholder Info (Shown on Center + sm+ Side Cards) */}
                   <div
                     className={`relative z-10 mt-auto flex flex-col justify-end p-3 sm:p-4 ${
-                      isCenter ? "h-[calc(100%-44px)]" : "hidden sm:flex h-[calc(100%-44px)]"
+                      isCenter
+                        ? "h-[calc(100%-44px)]"
+                        : "hidden sm:flex h-[calc(100%-44px)]"
                     }`}
                   >
                     <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-[#28E8D0] truncate">
@@ -396,7 +382,7 @@ export default function Portfolio() {
         </div>
 
         {/* Pagination Dots */}
-        <div className="mt-4 sm:mt-6 flex items-center justify-center gap-2">
+        <div className="mt-3 flex items-center justify-center gap-2">
           {REEL_ITEMS.map((reel, idx) => {
             const isActive = idx === activeIndex;
             return (

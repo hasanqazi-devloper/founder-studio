@@ -148,9 +148,8 @@ export default function ClientsSection() {
     <section
       ref={sectionRef}
       id="clients"
-      className="relative w-full bg-[#091315] text-[#F3E7D9] py-10 sm:py-14 lg:py-16 overflow-hidden"
+      className="relative w-full bg-[#091315] text-[#F3E7D9] py-6 sm:py-8 lg:py-9 overflow-hidden"
     >
-      {/* Seamless Continuous Logo Slider & Reveal Keyframes */}
       <style jsx>{`
         @keyframes clientLogoMarquee {
           0% {
@@ -183,35 +182,30 @@ export default function ClientsSection() {
         }
       `}</style>
 
-      {/* Full-Bleed Dark Studio Background Image (Mobile Zoomed, Desktop Full Fit) */}
+      {/* Full-Bleed Dark Studio Background Image */}
       <img
         src="/dark-bg.png"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center scale-125 sm:scale-100 origin-center select-none"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center scale-110 sm:scale-100 origin-center select-none"
       />
 
-      {/* Dark Atmospheric Overlay */}
+      {/* Seamless Dark Studio Atmospheric Overlay */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 25%, rgba(29,185,165,0.14) 0%, transparent 52%), radial-gradient(circle at 15% 85%, rgba(245,158,11,0.08) 0%, transparent 45%), linear-gradient(180deg, rgba(7,17,19,0.58) 0%, rgba(9,19,21,0.78) 100%)",
+            "radial-gradient(circle at 50% 25%, rgba(29,185,165,0.14) 0%, transparent 52%), radial-gradient(circle at 15% 85%, rgba(245,158,11,0.08) 0%, transparent 45%), linear-gradient(180deg, rgba(9,19,21,0.52) 0%, rgba(9,19,21,0.68) 100%)",
         }}
       />
 
-      {/* Subtle Top & Bottom Accent Lines */}
-      <div className="pointer-events-none hidden sm:block absolute top-0 left-[8%] right-[6%] h-[1.5px] bg-gradient-to-r from-transparent via-[#28E8D0]/65 to-transparent" />
-      <div className="pointer-events-none hidden sm:block absolute bottom-0 left-[12%] right-[12%] h-[1.5px] bg-gradient-to-r from-amber-500/35 via-[#1DB9A5]/25 to-transparent" />
-
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Centered Eyebrow + Main Heading */}
         <div
           className={`text-center ${
             headerVisible ? "animate-client-header" : "opacity-0"
           }`}
         >
-          <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/85 mb-2">
+          <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/85 mb-1.5">
             <span className="h-[2px] w-4 bg-[#1DB9A5]" />
             <span>OUR CLIENTS</span>
             <span className="h-[2px] w-4 bg-[#1DB9A5]" />
@@ -223,9 +217,7 @@ export default function ClientsSection() {
           </h2>
         </div>
 
-        {/* Continuous Smooth Moving Logo Slider */}
-        <div className="client-marquee-wrapper relative mt-8 sm:mt-10 overflow-hidden">
-          {/* Soft Left & Right Edge Fade Masks (No Heavy Black Shadow) */}
+        <div className="client-marquee-wrapper relative mt-5 sm:mt-6 overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 sm:w-12 bg-gradient-to-r from-[#091315]/55 to-transparent"
@@ -235,7 +227,7 @@ export default function ClientsSection() {
             className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-12 bg-gradient-to-l from-[#091315]/55 to-transparent"
           />
 
-          <div className="client-marquee-track items-center py-1">
+          <div className="client-marquee-track items-center py-0.5">
             {repeatedBrands.map((brand, idx) => (
               <div
                 key={`${brand.id}-${idx}`}

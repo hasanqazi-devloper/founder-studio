@@ -31,7 +31,7 @@ export default function AboutSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative w-full bg-[#091315] py-3 sm:py-5 overflow-hidden"
+      className="relative w-full bg-[#091315] py-0 overflow-hidden"
     >
       <style jsx>{`
         @keyframes aboutCardEnter {
@@ -54,21 +54,9 @@ export default function AboutSection() {
 
       {/* Full-Width Wrapper */}
       <div className="relative w-full">
-        {/* Top-Right Glowing Amber Bar Peeking Behind Top Cutout */}
-        <div
-          className="pointer-events-none hidden sm:block absolute -top-[6px] right-[12%] z-0 h-4 w-44 bg-gradient-to-r from-amber-500 via-orange-400 to-amber-300 shadow-[0_0_20px_rgba(245,158,11,0.7)]"
-          style={{ clipPath: "polygon(8% 0, 100% 0, 92% 100%, 0% 100%)" }}
-        />
-
-        {/* Bottom-Left Glowing Amber Triangle Peeking Under Bottom-Left Edge */}
-        <div
-          className="pointer-events-none hidden sm:block absolute -bottom-[8px] left-0 z-0 h-12 w-28 bg-gradient-to-tr from-amber-600 via-amber-400 to-amber-200 shadow-[0_0_16px_rgba(245,158,11,0.6)]"
-          style={{ clipPath: "polygon(0 18%, 100% 100%, 0 100%)" }}
-        />
-
         {/* Full-Width Angled Light Plaster Board */}
         <div
-          className="relative z-10 w-full bg-[#DAD7D0] text-[#11191B] py-7 sm:py-9 lg:py-11 shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden"
+          className="relative z-10 w-full bg-[#DAD7D0] text-[#11191B] py-6 sm:py-8 lg:py-9 overflow-hidden"
           style={{
             clipPath:
               "polygon(54px 0%, calc(100% - 28px) 0%, 100% 28px, 100% calc(100% - 46px), calc(100% - 56px) 100%, 0% 100%, 0% 46px)",
@@ -79,7 +67,7 @@ export default function AboutSection() {
             src="/light-bg.png"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center scale-125 sm:scale-100 origin-center select-none"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center scale-110 sm:scale-100 origin-center select-none"
           />
 
           {/* Base Concrete/Paper Lighting & Edge Vignette */}
@@ -93,13 +81,13 @@ export default function AboutSection() {
 
           {/* Top-Left Diagonal Bevel Fold Shadow */}
           <div
-            className="pointer-events-none hidden sm:block absolute top-0 left-0 h-32 w-32 bg-gradient-to-br from-black/25 via-black/5 to-transparent"
+            className="pointer-events-none hidden sm:block absolute top-0 left-0 h-28 w-28 bg-gradient-to-br from-black/22 via-black/5 to-transparent"
             style={{ clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
           />
 
           {/* Top-Right Folded Corner Flap & Shadow */}
           <div
-            className="pointer-events-none hidden sm:block absolute top-0 right-0 h-40 w-52 bg-gradient-to-bl from-black/22 via-white/30 to-transparent"
+            className="pointer-events-none hidden sm:block absolute top-0 right-0 h-36 w-48 bg-gradient-to-bl from-black/20 via-white/30 to-transparent"
             style={{ clipPath: "polygon(32% 0, 100% 0, 100% 100%, 58% 68%)" }}
           />
 
@@ -169,7 +157,6 @@ export default function AboutSection() {
                   boxShadow: "0 14px 30px rgba(0, 0, 0, 0.42)",
                 }}
               >
-                {/* Hover Light Sheen */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#52FFEE]/10 to-transparent transition-transform duration-700 group-hover:translate-x-full"
@@ -184,7 +171,6 @@ export default function AboutSection() {
                   }}
                 />
 
-                {/* Mobile Watermark Letter M */}
                 <span
                   aria-hidden="true"
                   className="pointer-events-none md:hidden absolute -top-2 right-3 text-6xl font-black text-[#26F0D6]/20 select-none leading-none transition-transform duration-300 group-hover:scale-110"
@@ -261,7 +247,6 @@ export default function AboutSection() {
                   boxShadow: "0 14px 30px rgba(0, 0, 0, 0.42)",
                 }}
               >
-                {/* Hover Light Sheen */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#FBBF24]/10 to-transparent transition-transform duration-700 group-hover:translate-x-full"
@@ -276,7 +261,6 @@ export default function AboutSection() {
                   }}
                 />
 
-                {/* Mobile Watermark Letter V */}
                 <span
                   aria-hidden="true"
                   className="pointer-events-none md:hidden absolute -top-2 right-3 text-6xl font-black text-[#FBBF24]/20 select-none leading-none transition-transform duration-300 group-hover:scale-110"
