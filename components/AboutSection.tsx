@@ -128,16 +128,20 @@ export default function AboutSection() {
               </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black tracking-tight leading-[1.06] text-[#11191B]">
-                The Creative Partner
+                Every Founder Has a Story.
                 <span className="block mt-0.5">
-                  for <span className="text-[#129E8E]">Growing Brands.</span>
+                  It&apos;s Time to{" "}
+                  <span className="text-[#129E8E]">Tell Yours.</span>
                 </span>
               </h2>
 
               <p className="mt-3 max-w-[600px] text-sm sm:text-[15.5px] lg:text-[16.5px] leading-[1.55] text-[#1D2426] font-medium">
-                Studio Founders is an iPhone-first creative production studio
-                helping camera-shy founders and growing brands turn everyday
-                stories into high-impact content and real results.
+                Founder Studio is a Mobile-first creative studio built on one
+                belief: every founder has a story worth telling. The journey,
+                the struggles, the ideas, and the value behind every business
+                deserve to be seen and heard. We help founders overcome their
+                fear of camera and create content, share their stories in their
+                own voices, and show the world what they have to offer.
               </p>
             </div>
 
@@ -227,8 +231,8 @@ export default function AboutSection() {
                   </div>
 
                   <p className="text-[11.5px] sm:text-[13.5px] leading-[1.48] text-[#D7E2E1]">
-                    To create impactful, high-quality iPhone content and creative
-                    solutions that help brands grow.
+                    Empower every founder to tell their own stories, share their
+                    journeys, and connect with the world through content.
                   </p>
                 </div>
               </div>
@@ -309,8 +313,9 @@ export default function AboutSection() {
                   </div>
 
                   <p className="text-[11.5px] sm:text-[13.5px] leading-[1.48] text-[#E2DFDA]">
-                    To be a leading mobile-first creative studio that empowers
-                    stories, brands, and founders across the region.
+                    A world where every founder has the confidence, tools, and
+                    platform to tell their story, build their brand, and let the
+                    world see what they&apos;re capable of.
                   </p>
                 </div>
               </div>

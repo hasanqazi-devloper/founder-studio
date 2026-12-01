@@ -13,7 +13,7 @@ const QUICK_LINKS = [
 
 const SUPPORT_LINKS = [
   { label: "Pricing", href: "#pricing" },
-  { label: "FAQs", href: "#faq" },
+  { label: "Process", href: "#process" },
   { label: "Contact", href: "#consultation" },
 ];
 
@@ -157,9 +157,14 @@ export default function Footer() {
               />
             </a>
 
-            <p className="mt-3 text-xs sm:text-[13px] leading-[1.55] text-[#F3E7D9]/70 max-w-[240px]">
-              A Creative Production &amp; Marketing Studio for Founders and
-              Growing Brands.
+            <p className="mt-3 text-xs sm:text-[13px] leading-[1.55] text-[#F3E7D9]/75 max-w-[260px]">
+              Founder-led Mobile Content Creation Studio — Build. Create. Scale.
+              Helping founders tell their stories through mobile production,
+              storytelling, and studio solutions.
+            </p>
+
+            <p className="mt-2 text-[11px] font-bold tracking-wider uppercase text-[#28E8D0]">
+              APNA STUDIO. APNI STORY. APNA BRAND.
             </p>
           </div>
 

@@ -27,12 +27,12 @@ interface ServiceItem {
 const SERVICES: ServiceItem[] = [
   {
     id: "content-strategy-ideation",
-    num: "01",
+    num: "00",
     title: "Content Strategy & Ideation",
     subtitle:
-      "Clear content pillars, viral angles, and growth roadmap tailored to your brand.",
-    tag: "STRATEGY & CONCEPTS",
-    deliverable: "Pillars • Hooks • Content Plan",
+      "Before we hit record, we understand your business, audience, goals, and brand personality. We define content pillars, discover relevant topics, and choose the right formats to build a consistent content direction. — PEHLE SOCHTE HAIN. PHIR STORY LIKHTE HAIN.",
+    tag: "CONTENT STRATEGY & IDEATION",
+    deliverable: "Content Pillars • Topic Ideation • Audience Research",
     icon: Compass,
     image: "/contant-writing.png",
     desktopPos: "40% center",
@@ -42,12 +42,12 @@ const SERVICES: ServiceItem[] = [
   },
   {
     id: "script-writing-storytelling",
-    num: "02",
-    title: "Script Writing & Storytelling",
+    num: "01",
+    title: "Scripting & Storytelling",
     subtitle:
-      "Sharp openings, natural founder voice, and narrative flow that keeps viewers watching.",
-    tag: "STORY & SCRIPTING",
-    deliverable: "Scripts • Angles • Shot Plan",
+      "We write your scripts with attention-grabbing hooks and clear storylines that communicate your message and connect with your audience. — IDEA AAPKA STORY HUM SET KARTE HAIN.",
+    tag: "SCRIPTING & STORYTELLING",
+    deliverable: "Scripts • Hooks • Storytelling • Shot Planning",
     icon: PenTool,
     image: "/contant-writing.png",
     desktopPos: "42% center",
@@ -57,11 +57,12 @@ const SERVICES: ServiceItem[] = [
   },
   {
     id: "shooting",
-    num: "03",
+    num: "02",
     title: "Shooting",
-    subtitle: "Guided on-set iPhone filming with clean lighting and framing.",
-    tag: "4K / ProRes iPhone Rig",
-    deliverable: "Multi-Angle • Guided Direction",
+    subtitle:
+      "Camera-shy or camera-ready, we've got you. Our team guides you through professional mobile-based filming, lighting, framing, and on-set direction to capture your story with confidence. — CAMERA SE DARR KIS BAAT KA?",
+    tag: "SHOOTING",
+    deliverable: "iPhone Filming • Lighting • Multi-Angle Shots • On-Set Direction",
     icon: Camera,
     image: "/iphone-shooting.png",
     desktopPos: "38% center",
@@ -71,11 +72,12 @@ const SERVICES: ServiceItem[] = [
   },
   {
     id: "video-editing",
-    num: "04",
-    title: "Video Editing",
-    subtitle: "Tight pacing, clean sound, and polished cuts ready to publish.",
-    tag: "POST & RETENTION CUT",
-    deliverable: "Reels • Ads • Brand Cuts",
+    num: "03",
+    title: "Editing",
+    subtitle:
+      "We transform raw footage into polished, engaging videos with sharp cuts, clean audio, captions, and thoughtful pacing, ready for your audience to watch. — RAW FOOTAGE SE READY-TO-POST TAK.",
+    tag: "EDITING",
+    deliverable: "Video Editing • Captions • Sound Design • Reels & Brand Videos",
     icon: Scissors,
     image: "/photoshot.png",
     desktopPos: "38% center",
@@ -172,12 +174,12 @@ export default function Services() {
           <div>
             <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/85 mb-1">
               <span className="h-[2px] w-4 bg-[#1DB9A5]" />
-              <span>OUR SERVICES</span>
+              <span>WHAT WE DO</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#F3E7D9]">
-              Four Focused Pillars.{" "}
-              <span className="text-[#1DB9A5]">Zero Friction.</span>
+              From Content Ideas to{" "}
+              <span className="text-[#1DB9A5]">Stories That Get Seen.</span>
             </h2>
           </div>
         </div>

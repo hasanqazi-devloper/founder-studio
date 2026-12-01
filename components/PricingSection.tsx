@@ -3,6 +3,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 
+const WHATSAPP_NUMBER = "923239869805";
+
+function getWhatsAppStudioHref(planName: string, planPrice: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    `Hi Founder Studio, I would like to build my studio with ${planName} (${planPrice}).`
+  )}`;
+}
+
 interface PricingPlan {
   id: string;
   name: string;
@@ -15,42 +23,51 @@ interface PricingPlan {
 
 const PRICING_PLANS: PricingPlan[] = [
   {
-    id: "basic",
-    name: "Basic",
-    tagline: "Essential content for individuals & small brands.",
-    price: "PKR 49,000",
-    period: "/month",
+    id: "standard",
+    name: "STANDARD PACKAGE",
+    tagline:
+      "Your First Step Towards Better Content. Everything you need to get your own content studio up and running. (Was PKR 75,000)",
+    price: "PKR 60,000",
+    period: "FLAT 20% OFF",
     features: [
-      "8 Short-Form Videos",
-      "Basic Editing & Color",
-      "1 Shoot / Month",
+      "1 x Key Light",
+      "1 x Fill Light",
+      "1 x Ambient Light",
+      "1 x Rim Light",
+      "4 x Light Stands",
+      "1 x Three-in-One Tripod Stand",
     ],
   },
   {
-    id: "growth",
-    name: "Growth",
-    tagline: "A complete package for businesses ready to scale.",
-    price: "PKR 99,000",
-    period: "/month",
+    id: "premium",
+    name: "PREMIUM PACKAGE",
+    tagline:
+      "More Setup. More Creative Freedom. An upgraded studio setup for creators who want more flexibility and control over their content. (Was PKR 120,000)",
+    price: "PKR 96,000",
+    period: "FLAT 20% OFF",
     popular: true,
     features: [
-      "16 Videos / Month",
-      "Multi-Platform Formats",
-      "2 Shoots / Month",
-      "Content Strategy",
+      "1 x Key Light",
+      "1 x Fill Light",
+      "1 x Ambient Light",
+      "1 x Rim Light",
+      "1 x Torch Light",
+      "5 x Light Stands / Accessories",
+      "1 x Three-in-One Tripod Stand",
     ],
   },
   {
-    id: "pro",
-    name: "Pro",
-    tagline: "End-to-end production & marketing for serious growth.",
-    price: "PKR 199,000",
-    period: "/month",
+    id: "bonuses",
+    name: "PKR 30,000 FREE BONUSES",
+    tagline:
+      "AND WE'RE ADDING MORE VALUE! SETUP HUM KARENGE. AUR CONTENT AAP BANAYENGE!",
+    price: "PKR 30,000",
+    period: "WORTH OF FREE BONUSES",
     features: [
-      "30+ Videos / Month",
-      "Full Production (Video + Photo)",
-      "Marketing Campaign Support",
-      "Dedicated Creative Team",
+      "01-FREE STUDIO SETUP — We'll set up your content studio in your own space. (Worth PKR 15,000)",
+      "02-FREE STUDIO CONSULTATION — Get professional guidance on studio setup, lighting, and positioning. (Worth PKR 15,000)",
+      "Your ideas deserve more than just a camera roll. Give them a space to come to life.",
+      "APNA STUDIO. APNI STORY. APNA BRAND.",
     ],
   },
 ];
@@ -59,7 +76,7 @@ export default function PricingSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [openMobilePlan, setOpenMobilePlan] = useState<string | null>(
-    "growth"
+    "premium"
   );
 
   useEffect(() => {
@@ -134,20 +151,27 @@ export default function PricingSection() {
         <div>
           <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/85 mb-2">
             <span className="h-[2px] w-4 bg-[#28E8D0]" />
-            <span>PRICING</span>
+            <span>KREATIV BY FOUNDERSTUDIO — CHOOSE YOUR SETUP</span>
           </div>
 
           <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12] text-white">
-            Flexible Plans for{" "}
-            <span className="text-[#28E8D0]">Every Need.</span>
+            Apna Studio Hoga, Toh Content Banana{" "}
+            <span className="text-[#28E8D0]">Aur Bhi Aasaan Hoga!</span>
           </h2>
+
+          <p className="mt-2.5 max-w-2xl text-xs sm:text-sm text-[#F3E7D9]/75 leading-relaxed">
+            KREATIV helps you build a professional content studio at your own
+            space. Get the equipment, the setup, and the guidance you need to
+            start creating content consistently.
+          </p>
         </div>
 
         {/* ==================== MOBILE ACCORDION PILLS (Below md) ==================== */}
-        <div className="mt-6 flex flex-col gap-3 md:hidden">
+        <div className="mt-6 flex flex-col gap-3.5 md:hidden">
           {PRICING_PLANS.map((plan, idx) => {
             const isOpen = openMobilePlan === plan.id;
             const isPopular = Boolean(plan.popular);
+            const whatsappHref = getWhatsAppStudioHref(plan.name, plan.price);
 
             return (
               <div
@@ -172,10 +196,10 @@ export default function PricingSection() {
                   type="button"
                   onClick={() => toggleMobilePlan(plan.id)}
                   aria-expanded={isOpen}
-                  className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer"
+                  className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left cursor-pointer"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="text-lg font-extrabold text-white tracking-tight">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="text-base font-extrabold text-white tracking-tight truncate">
                       {plan.name}
                     </span>
 
@@ -194,41 +218,43 @@ export default function PricingSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-1 border-t border-white/10">
-                    <p className="text-xs leading-relaxed text-[#F3E7D9]/70">
+                  <div className="px-5 pb-5 pt-3 border-t border-white/10">
+                    <p className="text-xs leading-[1.55] text-[#F3E7D9]/75">
                       {plan.tagline}
                     </p>
 
-                    <div className="mt-3 flex items-baseline gap-1.5">
+                    <div className="mt-3.5 flex flex-wrap items-baseline gap-2">
                       <span className="text-2xl font-extrabold text-white tracking-tight">
                         {plan.price}
                       </span>
-                      <span className="text-xs font-medium text-[#F3E7D9]/60">
+                      <span className="text-xs font-semibold text-[#28E8D0]">
                         {plan.period}
                       </span>
                     </div>
 
-                    <ul className="mt-4 space-y-2">
+                    <ul className="mt-4 space-y-2.5">
                       {plan.features.map((feat) => (
                         <li
                           key={feat}
-                          className="flex items-center gap-2.5 text-xs text-[#F3E7D9]/90"
+                          className="flex items-start gap-2.5 text-xs leading-[1.45] text-[#F3E7D9]/90"
                         >
-                          <Check className="h-3.5 w-3.5 shrink-0 text-[#28E8D0] stroke-[2.5]" />
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#28E8D0] stroke-[2.5]" />
                           <span>{feat}</span>
                         </li>
                       ))}
                     </ul>
 
                     <a
-                      href="#contact"
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={`mt-5 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition-all duration-200 active:scale-[0.98] ${
                         isPopular
                           ? "bg-gradient-to-r from-[#22D3EE] to-[#28E8D0] text-[#051214] shadow-[0_0_20px_rgba(40,232,208,0.45)]"
                           : "border border-white/15 bg-white/[0.05] text-white hover:border-[#28E8D0]/50"
                       }`}
                     >
-                      <span>Choose Plan</span>
+                      <span>BUILD MY STUDIO</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </a>
                   </div>
@@ -239,9 +265,10 @@ export default function PricingSection() {
         </div>
 
         {/* ==================== DESKTOP 3-COLUMN CARDS (md and up) ==================== */}
-        <div className="hidden md:grid md:grid-cols-3 gap-5 lg:gap-7 mt-10 lg:mt-12 items-stretch">
+        <div className="hidden md:grid md:grid-cols-3 gap-5 lg:gap-6 mt-10 lg:mt-11 items-stretch">
           {PRICING_PLANS.map((plan, idx) => {
             const isPopular = Boolean(plan.popular);
+            const whatsappHref = getWhatsAppStudioHref(plan.name, plan.price);
 
             return (
               <div
@@ -258,7 +285,7 @@ export default function PricingSection() {
                     ? "0 0 32px rgba(40, 232, 208, 0.18), 0 18px 40px rgba(0, 0, 0, 0.5)"
                     : "0 14px 32px rgba(0, 0, 0, 0.4)",
                 }}
-                className={`group relative flex flex-col justify-between rounded-[22px] p-6 lg:p-7 overflow-hidden transition-all duration-300 hover:scale-[1.03] hover:border-[#28E8D0]/75 hover:shadow-[0_22px_48px_rgba(40,232,208,0.2)] ${
+                className={`group relative flex flex-col justify-between rounded-[22px] p-5 lg:p-6 overflow-hidden transition-all duration-300 hover:scale-[1.03] hover:border-[#28E8D0]/75 hover:shadow-[0_22px_48px_rgba(40,232,208,0.2)] ${
                   isVisible ? "animate-pricing-card" : "opacity-0"
                 }`}
               >
@@ -276,30 +303,30 @@ export default function PricingSection() {
                 )}
 
                 <div className="relative z-10">
-                  <h3 className="text-xl lg:text-2xl font-extrabold text-white tracking-tight transition-colors duration-200 group-hover:text-[#28E8D0]">
+                  <h3 className="text-lg lg:text-xl font-extrabold text-white tracking-tight leading-snug transition-colors duration-200 group-hover:text-[#28E8D0]">
                     {plan.name}
                   </h3>
 
-                  <p className="mt-1.5 text-xs lg:text-[13px] leading-[1.45] text-[#F3E7D9]/65 min-h-[38px]">
+                  <p className="mt-2 text-xs leading-[1.52] text-[#F3E7D9]/70 min-h-[60px]">
                     {plan.tagline}
                   </p>
 
-                  <div className="mt-5 flex items-baseline gap-1.5">
-                    <span className="text-2xl lg:text-[28px] font-black text-white tracking-tight transition-transform duration-300 group-hover:scale-[1.03]">
+                  <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span className="text-2xl lg:text-[26px] font-black text-white tracking-tight transition-transform duration-300 group-hover:scale-[1.03]">
                       {plan.price}
                     </span>
-                    <span className="text-xs font-medium text-[#F3E7D9]/55">
+                    <span className="text-[11px] font-bold tracking-wider uppercase text-[#28E8D0]">
                       {plan.period}
                     </span>
                   </div>
 
-                  <ul className="mt-5 space-y-2.5">
+                  <ul className="mt-4 space-y-2">
                     {plan.features.map((feat) => (
                       <li
                         key={feat}
-                        className="flex items-center gap-2.5 text-xs lg:text-[13px] text-[#F3E7D9]/88"
+                        className="flex items-start gap-2.5 text-xs leading-[1.45] text-[#F3E7D9]/88"
                       >
-                        <Check className="h-4 w-4 shrink-0 text-[#28E8D0] stroke-[2.5]" />
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#28E8D0] stroke-[2.5]" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -307,14 +334,16 @@ export default function PricingSection() {
                 </div>
 
                 <a
-                  href="#contact"
-                  className={`relative z-10 mt-7 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 px-4 text-xs lg:text-[13px] font-bold transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer ${
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`relative z-10 mt-6 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 px-4 text-xs lg:text-[13px] font-bold transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer ${
                     isPopular
                       ? "bg-gradient-to-r from-[#22D3EE] to-[#28E8D0] text-[#051214] shadow-[0_0_24px_rgba(40,232,208,0.5)] hover:brightness-105"
                       : "border border-white/15 bg-white/[0.04] text-white hover:border-[#28E8D0]/55 hover:bg-white/[0.08]"
                   }`}
                 >
-                  <span>Choose Plan</span>
+                  <span>BUILD MY STUDIO</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </a>
               </div>

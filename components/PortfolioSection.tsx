@@ -25,51 +25,51 @@ interface ReelItem {
 const REEL_ITEMS: ReelItem[] = [
   {
     id: "modern-estate",
-    title: "Architectural Villa Walkthrough",
-    client: "Apex Realty Group",
-    category: "9:16 Reel • Shot on iPhone",
+    title: "Founder Story — Made to Make an Impact",
+    client: "Founder Studio",
+    category: "9:16 Reel • Mobile Production",
     duration: "0:42",
-    spec: "4K 60fps • Log",
+    spec: "4K 60fps • Studio Cut",
     image:
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
     summary:
-      "Golden-hour vertical camera movement and pacing crafted for real estate reels and founder property tours.",
+      "Helping founders overcome camera fear and share their journey, struggles, and value in their own voice.",
   },
   {
     id: "artisan-burger",
-    title: "Signature Smash Hook Reel",
-    client: "Buns & Ember Kitchen",
-    category: "9:16 Reel • Paid & Organic",
+    title: "Stories That Get Seen",
+    client: "Founder Studio",
+    category: "9:16 Reel • Hooks & Story",
     duration: "0:28",
-    spec: "4K 60fps • Macro",
+    spec: "4K 60fps • Mobile Rig",
     image:
       "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80",
     summary:
-      "Fast-cut vertical food hooks and crisp studio texture shot on iPhone Pro for high-retention social feeds.",
+      "Attention-grabbing hooks and clear storylines crafted to connect with your audience and get found.",
   },
   {
     id: "founder-podcast",
-    title: "Founder Authority Clip",
-    client: "Tariq Mahmood",
+    title: "In Your Own Voice",
+    client: "Founder Studio",
     category: "9:16 Reel • Founder Story",
     duration: "0:54",
-    spec: "4K 30fps • Studio Mic",
+    spec: "4K 30fps • Guided Shoot",
     image:
       "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=80",
     summary:
-      "Natural, camera-shy founder delivery turned into a clean vertical clip with clear hook and story flow.",
+      "Camera-shy or camera-ready, guided mobile filming and on-set direction to capture your story with confidence.",
   },
   {
     id: "studio-lookbook",
-    title: "Behind The Lens Reel",
-    client: "Kora Living",
-    category: "9:16 Reel • Brand Lookbook",
+    title: "From Idea to Ready-to-Post",
+    client: "Founder Studio",
+    category: "9:16 Reel • Brand Story",
     duration: "0:35",
-    spec: "4K 60fps • Gimbal",
+    spec: "4K 60fps • Edited Cut",
     image:
       "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80",
     summary:
-      "Vertical interior storytelling highlighting warm light, room flow, and brand identity.",
+      "Polished edits with sharp cuts, clean audio, captions, and pacing built to make a real impact.",
   },
 ];
 
@@ -235,13 +235,13 @@ export default function Portfolio() {
           <div>
             <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#091315]/85 mb-1">
               <span className="h-[2px] w-4 bg-[#139A8B]" />
-              <span>OUR REELS &amp; PORTFOLIO</span>
+              <span>FOUNDER STORIES</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight leading-[1.06] text-[#091315]">
-              Vertical Stories
+              Founder Stories
               <br />
-              Built <span className="text-[#139A8B]">to Stop Scroll.</span>
+              Made <span className="text-[#139A8B]">to Make an Impact.</span>
             </h2>
           </div>
 

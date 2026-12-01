@@ -17,6 +17,7 @@ interface AnimatedStatValueProps {
   startAnimation: boolean;
   duration?: number;
   className?: string;
+  textValue?: string;
 }
 
 function AnimatedStatValue({
@@ -25,11 +26,17 @@ function AnimatedStatValue({
   startAnimation,
   duration = 1500,
   className = "",
+  textValue,
 }: AnimatedStatValueProps) {
   const [count, setCount] = useState(0);
   const [settled, setSettled] = useState(false);
 
   useEffect(() => {
+    if (textValue) {
+      setSettled(true);
+      return;
+    }
+
     if (!startAnimation) {
       setCount(0);
       setSettled(false);
@@ -59,7 +66,15 @@ function AnimatedStatValue({
 
     frameId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frameId);
-  }, [startAnimation, target, duration]);
+  }, [startAnimation, target, duration, textValue]);
+
+  if (textValue) {
+    return (
+      <span className={`inline-block transition-transform duration-300 ${className}`}>
+        {textValue}
+      </span>
+    );
+  }
 
   return (
     <span
@@ -86,15 +101,33 @@ export default function Hero() {
   }, []);
 
   const desktopStats = [
-    { icon: Clapperboard, target: 120, suffix: "+", label: "Projects Delivered" },
-    { icon: Users, target: 50, suffix: "+", label: "Happy Clients" },
-    { icon: Trophy, target: 3, suffix: "+", label: "Years of Excellence" },
+    {
+      icon: Clapperboard,
+      target: 3,
+      suffix: "M+",
+      label: "Views Generated",
+      textValue: undefined,
+    },
+    {
+      icon: Users,
+      target: 0,
+      suffix: "",
+      label: "Leads Generated for Clients",
+      textValue: "Leads",
+    },
+    {
+      icon: Trophy,
+      target: 0,
+      suffix: "",
+      label: "Working with brands you love.",
+      textValue: "Brands",
+    },
   ];
 
   const mobileStats = [
-    { target: 120, suffix: "+", label: "Projects" },
-    { target: 50, suffix: "+", label: "Clients" },
-    { target: 3, suffix: "+", label: "Years" },
+    { target: 3, suffix: "M+", label: "Views Generated", textValue: undefined },
+    { target: 0, suffix: "", label: "For Clients", textValue: "Leads" },
+    { target: 0, suffix: "", label: "Brands You Love", textValue: "Brands" },
   ];
 
   return (
@@ -238,7 +271,7 @@ export default function Hero() {
             <div className="lg:col-span-7 space-y-3 sm:space-y-4 max-w-xl">
               <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#F3E7D9]/90">
                 <span className="h-2 w-2 rounded-full bg-[#E50914] animate-pulse" />
-                <span>CREATIVE IPHONE PRODUCTION STUDIO</span>
+                <span>FOUNDER-LED MOBILE CONTENT CREATION STUDIO</span>
               </div>
 
               <h1 className="text-[38px] sm:text-5xl lg:text-[62px] font-extrabold tracking-tight leading-[1.03] text-[#F3E7D9] drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
@@ -269,18 +302,22 @@ export default function Hero() {
               </h1>
 
               <p className="text-sm sm:text-base lg:text-[17px] leading-[1.52] text-[#F3E7D9]/85 font-normal max-w-[340px] sm:max-w-md drop-shadow-[0_1px_8px_rgba(0,0,0,0.65)]">
-                From idea to final production — we create high-impact iPhone
-                content, stories and studio setups for camera-shy founders and
-                growing brands.
+                We help founders and entrepreneurs tell their stories through
+                professional Mobile production, creative storytelling, and studio
+                solutions. From your first video to your next big campaign,
+                we&apos;re here to make it happen.{" "}
+                <span className="font-semibold text-[#F3E7D9]">
+                  Because, You Deserve To Be Found!
+                </span>
               </p>
 
               <div className="flex flex-row items-center gap-2.5 sm:gap-3.5 pt-1">
                 <a
-                  href="#consultation"
+                  href="/creativeStudio"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F3E7D9] md:bg-gradient-to-r md:from-[#24d8c1] md:to-[#1DB9A5] px-4 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-[#091315] hover:brightness-105 active:scale-[0.99] transition shadow-[0_6px_24px_rgba(0,0,0,0.45)] md:shadow-[0_0_28px_rgba(29,185,165,0.35)] whitespace-nowrap"
                 >
                   <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4 md:hidden text-[#091315]" />
-                  <span>Book Consultation</span>
+                  <span>BOOK YOUR SHOOT NOW</span>
                   <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 md:hidden text-[#091315]" />
                   <ArrowRight className="hidden md:inline-block h-4 w-4 text-[#091315]" />
                 </a>
@@ -323,6 +360,7 @@ export default function Hero() {
                     suffix={item.suffix}
                     startAnimation={statsVisible}
                     duration={1400 + idx * 200}
+                    textValue={item.textValue}
                   />
                 </div>
                 <div className="mt-1 text-xs font-medium text-[#F3E7D9]/85 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
@@ -348,6 +386,7 @@ export default function Hero() {
                       suffix={item.suffix}
                       startAnimation={statsVisible}
                       duration={1500 + idx * 220}
+                      textValue={item.textValue}
                     />
                   </div>
                   <div className="mt-0.5 text-xs font-medium text-[#F3E7D9]/75">

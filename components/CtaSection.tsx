@@ -5,8 +5,11 @@ import { ArrowRight, Calendar, MessageCircle } from "lucide-react";
 
 const WHATSAPP_DISPLAY = "+92 323 9869805";
 const WHATSAPP_NUMBER = "923239869805";
-const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  "Hi Studio Founders, I would like to book a call regarding my project."
+const SHOOT_WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  "Hi Founder Studio, I would like to book my shoot."
+)}`;
+const STUDIO_WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  "Hi Founder Studio, I would like to build my own content studio with KREATIV."
 )}`;
 
 export default function ConsultationCta() {
@@ -130,9 +133,9 @@ export default function ConsultationCta() {
           />
 
           {/* Banner Content Layout */}
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             {/* Left Side: Cyan Calendar Icon + Vertical Divider + Text */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
               {/* Glowing Cyan Calendar Badge */}
               <div
                 className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl border border-[#28E8D0]/35 bg-[#07191C]/90 text-[#28E8D0] transition-transform duration-300 group-hover:scale-105"
@@ -152,23 +155,29 @@ export default function ConsultationCta() {
               {/* Vertical Divider (Desktop/Tablet) */}
               <span
                 aria-hidden="true"
-                className="hidden sm:block h-16 w-[1px] bg-white/15 shrink-0"
+                className="hidden sm:block h-20 w-[1px] bg-white/15 shrink-0"
               />
 
               {/* Heading + Subtext + WhatsApp */}
-              <div className="max-w-xl">
-                <h2 className="text-xl sm:text-2xl lg:text-[30px] font-extrabold tracking-tight leading-[1.15] text-white">
-                  Let&apos;s Create Something{" "}
-                  <span className="text-[#28E8D0]">Extraordinary</span> Together.
+              <div className="max-w-2xl">
+                <h2 className="text-xl sm:text-2xl lg:text-[28px] font-extrabold tracking-tight leading-[1.18] text-white">
+                  Your brand has a story worth sharing.{" "}
+                  <span className="text-[#28E8D0]">You deserve to be found.</span>
                 </h2>
 
-                <p className="mt-2 text-xs sm:text-[13.5px] leading-[1.5] text-[#F3E7D9]/75 max-w-[440px]">
-                  Book a free consultation call and let&apos;s discuss your goals,
-                  ideas and next big project.
+                <p className="mt-2 text-xs sm:text-[13.5px] leading-[1.55] text-[#F3E7D9]/80">
+                  Whether you want to create professional videos, shoot at our
+                  studio or build a content studio of your own, we&apos;re ready
+                  to help.
+                </p>
+
+                <p className="mt-1.5 text-xs font-bold tracking-wide text-[#28E8D0]">
+                  BAS AB SOCHNA BAND KARO. SHOOT BOOK KARO! LET&apos;S MAKE
+                  YOUR NEXT VIDEO HAPPEN.
                 </p>
 
                 <a
-                  href={WHATSAPP_HREF}
+                  href={SHOOT_WHATSAPP_HREF}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#28E8D0]/30 bg-[#07191C]/80 px-3.5 py-1.5 text-xs font-semibold text-[#28E8D0] hover:border-[#28E8D0] hover:bg-[#1DB9A5]/15 hover:scale-[1.03] transition"
@@ -179,16 +188,29 @@ export default function ConsultationCta() {
               </div>
             </div>
 
-            {/* Right Side: Direct WhatsApp CTA Button */}
-            <div className="relative z-10 shrink-0">
+            {/* Right Side: Direct WhatsApp CTA Buttons */}
+            <div className="relative z-10 flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
               <a
-                href={WHATSAPP_HREF}
+                href={SHOOT_WHATSAPP_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#22D3EE] via-[#28E8D0] to-[#2DD4BF] px-6 py-3 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-extrabold text-[#051214] shadow-[0_0_26px_rgba(40,232,208,0.55)] hover:scale-[1.04] hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
               >
-                <span>Book a Call</span>
+                <span>BOOK YOUR SHOOT</span>
                 <ArrowRight className="h-4 w-4 stroke-[2.4]" />
+              </a>
+
+              <a
+                href="/creativeStudio"
+                onClick={() => {
+                  if (typeof window !== "undefined") {
+                    window.open(STUDIO_WHATSAPP_HREF, "_blank", "noopener,noreferrer");
+                  }
+                }}
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#28E8D0]/45 bg-[#07191C]/85 px-6 py-2.5 sm:px-7 sm:py-3 text-xs font-extrabold text-white hover:border-[#28E8D0] hover:bg-[#1DB9A5]/15 hover:scale-[1.03] active:scale-[0.99] transition cursor-pointer"
+              >
+                <span>BUILD YOUR OWN STUDIO</span>
+                <ArrowRight className="h-3.5 w-3.5 stroke-[2.2]" />
               </a>
             </div>
           </div>

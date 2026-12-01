@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Search, Layers, Camera, Rocket, BarChart3, RotateCcw } from "lucide-react";
+import { Search, Layers, Camera, Rocket, BarChart3 } from "lucide-react";
 
 interface ProcessStep {
   id: string;
@@ -15,40 +15,45 @@ interface ProcessStep {
 const PROCESS_STEPS: ProcessStep[] = [
   {
     id: "discover",
-    title: "Discover",
-    description: "Understand your goals and audience.",
+    title: "01. DISCOVER",
+    description:
+      "We understand your brand, goals, and the kind of content you want to create.",
     icon: Search,
     accent: "white",
     align: "left",
   },
   {
-    id: "strategize",
-    title: "Strategize",
-    description: "Build a creative plan that works.",
+    id: "ideate",
+    title: "02. IDEATE",
+    description:
+      "We develop creative concepts and scripts that communicate your message.",
     icon: Layers,
     accent: "white",
     align: "right",
   },
   {
-    id: "create",
-    title: "Create",
-    description: "Produce high-quality content and assets.",
+    id: "produce",
+    title: "03. PRODUCE",
+    description:
+      "We take care of the shooting, lighting, and production.",
     icon: Camera,
     accent: "white",
     align: "left",
   },
   {
-    id: "deliver",
-    title: "Deliver",
-    description: "Launch and distribute.",
+    id: "edit",
+    title: "04. EDIT",
+    description:
+      "We turn raw footage into polished, engaging videos.",
     icon: Rocket,
     accent: "white",
     align: "right",
   },
   {
-    id: "grow",
-    title: "Grow",
-    description: "Measure, optimize and scale results.",
+    id: "deliver",
+    title: "05. DELIVER",
+    description:
+      "Your videos are ready to publish.",
     icon: BarChart3,
     accent: "amber",
     align: "left",
@@ -111,14 +116,14 @@ export default function ProcessSection() {
   const [hasStarted, setHasStarted] = useState(false);
 
   // Timeline stages:
-  // 1: Step 1 (Discover)
-  // 2: Arrow 1 -> Step 2 (Strategize)
+  // 1: Step 1 (01. DISCOVER)
+  // 2: Arrow 1 -> Step 2 (02. IDEATE)
   // 3: Step 2 revealed
-  // 4: Arrow 2 -> Step 3 (Create)
+  // 4: Arrow 2 -> Step 3 (03. PRODUCE)
   // 5: Step 3 revealed
-  // 6: Arrow 3 -> Step 4 (Deliver)
+  // 6: Arrow 3 -> Step 4 (04. EDIT)
   // 7: Step 4 revealed
-  // 8: Arrow 4 -> Step 5 (Grow)
+  // 8: Arrow 4 -> Step 5 (05. DELIVER)
   // 9: Step 5 revealed
   const [stage, setStage] = useState(0);
 
@@ -164,22 +169,6 @@ export default function ProcessSection() {
 
     return () => ids.forEach(clearTimeout);
   }, [hasStarted]);
-
-  const handleReplay = () => {
-    setStage(0);
-    const schedule = [
-      { s: 1, delay: 80 },
-      { s: 2, delay: 550 },
-      { s: 3, delay: 1150 },
-      { s: 4, delay: 1550 },
-      { s: 5, delay: 2150 },
-      { s: 6, delay: 2550 },
-      { s: 7, delay: 3150 },
-      { s: 8, delay: 3550 },
-      { s: 9, delay: 4150 },
-    ];
-    schedule.forEach((item) => setTimeout(() => setStage(item.s), item.delay));
-  };
 
   const isStepVisible = (stepIndex: number) => {
     if (stepIndex === 0) return stage >= 1;
@@ -237,15 +226,13 @@ export default function ProcessSection() {
             <div>
               <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#091315]/80 mb-1.5">
                 <span className="h-[2px] w-4 bg-[#1DB9A5]" />
-                <span>OUR PROCESS</span>
+                <span>OUR PROCESS — FROM IDEA TO UPLOAD. WE&apos;VE GOT YOU.</span>
               </div>
 
               <h2 className="text-2xl sm:text-4xl lg:text-[44px] font-black tracking-tight leading-[1.08] text-[#091315]">
-                A Simple &amp; Proven Process.
+                From Idea to Upload. We&apos;ve Got You.
               </h2>
             </div>
-
-         
           </div>
 
           {/* Connected Step + Arrow Flow (Mobile Untouched, Right Column Aligned on Desktop) */}
