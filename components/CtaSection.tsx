@@ -9,7 +9,7 @@ const SHOOT_WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICo
   "Hi Founder Studio, I would like to book my shoot."
 )}`;
 const STUDIO_WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  "Hi Founder Studio, I would like to build my own content studio with KREATIV."
+  "Hi Founder Studio, I would like to build my own content studio."
 )}`;
 
 export default function ConsultationCta() {
@@ -113,7 +113,7 @@ export default function ConsultationCta() {
             }}
           />
 
-          {/* Top-Right Amber Studio Window Light Accent (Matching Reference Image) */}
+          {/* Top-Right Amber Studio Window Light Accent */}
           <div
             aria-hidden="true"
             className="pointer-events-none hidden sm:block absolute -top-2 right-4 lg:right-8 h-24 w-28 lg:h-28 lg:w-32 opacity-80 transition-transform duration-500 group-hover:scale-105"
@@ -161,19 +161,17 @@ export default function ConsultationCta() {
               {/* Heading + Subtext + WhatsApp */}
               <div className="max-w-2xl">
                 <h2 className="text-xl sm:text-2xl lg:text-[28px] font-extrabold tracking-tight leading-[1.18] text-white">
-                  Your brand has a story worth sharing.{" "}
-                  <span className="text-[#28E8D0]">You deserve to be found.</span>
+                  You deserve to be found.{" "}
+                  <span className="text-[#28E8D0]">We&apos;re ready to help.</span>
                 </h2>
 
                 <p className="mt-2 text-xs sm:text-[13.5px] leading-[1.55] text-[#F3E7D9]/80">
-                  Whether you want to create professional videos, shoot at our
-                  studio or build a content studio of your own, we&apos;re ready
-                  to help.
+                  Whether you want to shoot at our studio or build a content
+                  studio of your own, we&apos;re ready to help.
                 </p>
 
-                <p className="mt-1.5 text-xs font-bold tracking-wide text-[#28E8D0]">
-                  BAS AB SOCHNA BAND KARO. SHOOT BOOK KARO! LET&apos;S MAKE
-                  YOUR NEXT VIDEO HAPPEN.
+                <p className="mt-1.5 text-xs font-extrabold tracking-wider uppercase text-[#28E8D0]">
+                  BAS AB SOCHNA BAND KARO.
                 </p>
 
                 <a
@@ -201,12 +199,16 @@ export default function ConsultationCta() {
               </a>
 
               <a
-                href="/creativeStudio"
-                onClick={() => {
-                  if (typeof window !== "undefined") {
-                    window.open(STUDIO_WHATSAPP_HREF, "_blank", "noopener,noreferrer");
-                  }
-                }}
+                href="/kreative"
+                // onClick={() => {
+                //   if (typeof window !== "undefined") {
+                //     window.open(
+                //       STUDIO_WHATSAPP_HREF,
+                //       "_blank",
+                //       "noopener,noreferrer"
+                //     );
+                //   }
+                // }}
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#28E8D0]/45 bg-[#07191C]/85 px-6 py-2.5 sm:px-7 sm:py-3 text-xs font-extrabold text-white hover:border-[#28E8D0] hover:bg-[#1DB9A5]/15 hover:scale-[1.03] active:scale-[0.99] transition cursor-pointer"
               >
                 <span>BUILD YOUR OWN STUDIO</span>

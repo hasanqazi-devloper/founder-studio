@@ -136,12 +136,9 @@ export default function AboutSection() {
               </h2>
 
               <p className="mt-3 max-w-[600px] text-sm sm:text-[15.5px] lg:text-[16.5px] leading-[1.55] text-[#1D2426] font-medium">
-                Founder Studio is a Mobile-first creative studio built on one
-                belief: every founder has a story worth telling. The journey,
-                the struggles, the ideas, and the value behind every business
-                deserve to be seen and heard. We help founders overcome their
-                fear of camera and create content, share their stories in their
-                own voices, and show the world what they have to offer.
+                Your journey, struggles, ideas, and the value behind your
+                business deserve to be found. We help founders overcome their
+                fear of the camera and show the world what they have to offer.
               </p>
             </div>
 
@@ -231,8 +228,8 @@ export default function AboutSection() {
                   </div>
 
                   <p className="text-[11.5px] sm:text-[13.5px] leading-[1.48] text-[#D7E2E1]">
-                    Empower every founder to tell their own stories, share their
-                    journeys, and connect with the world through content.
+                    To make every founder tell their stories and connect with
+                    their audience through content.
                   </p>
                 </div>
               </div>
@@ -313,9 +310,8 @@ export default function AboutSection() {
                   </div>
 
                   <p className="text-[11.5px] sm:text-[13.5px] leading-[1.48] text-[#E2DFDA]">
-                    A world where every founder has the confidence, tools, and
-                    platform to tell their story, build their brand, and let the
-                    world see what they&apos;re capable of.
+                    A world where every founder has the confidence and tools to
+                    show what they&apos;re capable of.
                   </p>
                 </div>
               </div>

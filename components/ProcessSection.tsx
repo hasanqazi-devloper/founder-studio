@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Search, Layers, Camera, Rocket, BarChart3 } from "lucide-react";
+import { Search, PenTool, Camera, Rocket, BarChart3 } from "lucide-react";
 
 interface ProcessStep {
   id: string;
@@ -16,26 +16,23 @@ const PROCESS_STEPS: ProcessStep[] = [
   {
     id: "discover",
     title: "01. DISCOVER",
-    description:
-      "We understand your brand, goals, and the kind of content you want to create.",
+    description: "We understand the content you want to create.",
     icon: Search,
     accent: "white",
     align: "left",
   },
   {
-    id: "ideate",
-    title: "02. IDEATE",
-    description:
-      "We develop creative concepts and scripts that communicate your message.",
-    icon: Layers,
+    id: "scripting",
+    title: "02. Scripting",
+    description: "We write scripts that communicate your story.",
+    icon: PenTool,
     accent: "white",
     align: "right",
   },
   {
     id: "produce",
     title: "03. PRODUCE",
-    description:
-      "We take care of the shooting, lighting, and production.",
+    description: "Lights, camera, action, TA-DA!",
     icon: Camera,
     accent: "white",
     align: "left",
@@ -43,8 +40,7 @@ const PROCESS_STEPS: ProcessStep[] = [
   {
     id: "edit",
     title: "04. EDIT",
-    description:
-      "We turn raw footage into polished, engaging videos.",
+    description: "We turn raw footage into polished, engaging videos.",
     icon: Rocket,
     accent: "white",
     align: "right",
@@ -52,8 +48,7 @@ const PROCESS_STEPS: ProcessStep[] = [
   {
     id: "deliver",
     title: "05. DELIVER",
-    description:
-      "Your videos are ready to publish.",
+    description: "Your videos are ready to publish.",
     icon: BarChart3,
     accent: "amber",
     align: "left",
@@ -117,7 +112,7 @@ export default function ProcessSection() {
 
   // Timeline stages:
   // 1: Step 1 (01. DISCOVER)
-  // 2: Arrow 1 -> Step 2 (02. IDEATE)
+  // 2: Arrow 1 -> Step 2 (02. Scripting)
   // 3: Step 2 revealed
   // 4: Arrow 2 -> Step 3 (03. PRODUCE)
   // 5: Step 3 revealed
@@ -226,11 +221,11 @@ export default function ProcessSection() {
             <div>
               <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#091315]/80 mb-1.5">
                 <span className="h-[2px] w-4 bg-[#1DB9A5]" />
-                <span>OUR PROCESS — FROM IDEA TO UPLOAD. WE&apos;VE GOT YOU.</span>
+                <span>HERE&apos;S HOW</span>
               </div>
 
               <h2 className="text-2xl sm:text-4xl lg:text-[44px] font-black tracking-tight leading-[1.08] text-[#091315]">
-                From Idea to Upload. We&apos;ve Got You.
+                Here&apos;s how:
               </h2>
             </div>
           </div>

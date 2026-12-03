@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
-  Compass,
   PenTool,
   Camera,
   Scissors,
@@ -14,7 +13,6 @@ interface ServiceItem {
   num: string;
   title: string;
   subtitle: string;
-  tag: string;
   deliverable: string;
   icon: React.ComponentType<{ className?: string }>;
   image: string;
@@ -26,64 +24,43 @@ interface ServiceItem {
 
 const SERVICES: ServiceItem[] = [
   {
-    id: "content-strategy-ideation",
-    num: "00",
-    title: "Content Strategy & Ideation",
-    subtitle:
-      "Before we hit record, we understand your business, audience, goals, and brand personality. We define content pillars, discover relevant topics, and choose the right formats to build a consistent content direction. — PEHLE SOCHTE HAIN. PHIR STORY LIKHTE HAIN.",
-    tag: "CONTENT STRATEGY & IDEATION",
-    deliverable: "Content Pillars • Topic Ideation • Audience Research",
-    icon: Compass,
+    id: "scripting",
+    num: "01",
+    title: "Scripting",
+    subtitle: "Gather your stories with you in weekly 1:1s and write scripts.",
+    deliverable: "Weekly 1:1s • Story Gathering • Scriptwriting",
+    icon: PenTool,
     image: "/contant-writing.png",
     desktopPos: "40% center",
     mobilePos: "55% center",
     accent: "teal",
-    spanClass: "col-span-7 sm:col-span-7",
-  },
-  {
-    id: "script-writing-storytelling",
-    num: "01",
-    title: "Scripting & Storytelling",
-    subtitle:
-      "We write your scripts with attention-grabbing hooks and clear storylines that communicate your message and connect with your audience. — IDEA AAPKA STORY HUM SET KARTE HAIN.",
-    tag: "SCRIPTING & STORYTELLING",
-    deliverable: "Scripts • Hooks • Storytelling • Shot Planning",
-    icon: PenTool,
-    image: "/contant-writing.png",
-    desktopPos: "42% center",
-    mobilePos: "50% center",
-    accent: "teal",
-    spanClass: "col-span-5 sm:col-span-5",
+    spanClass: "col-span-6 sm:col-span-4",
   },
   {
     id: "shooting",
     num: "02",
-    title: "Shooting",
-    subtitle:
-      "Camera-shy or camera-ready, we've got you. Our team guides you through professional mobile-based filming, lighting, framing, and on-set direction to capture your story with confidence. — CAMERA SE DARR KIS BAAT KA?",
-    tag: "SHOOTING",
-    deliverable: "iPhone Filming • Lighting • Multi-Angle Shots • On-Set Direction",
+    title: "02. SHOOTING",
+    subtitle: "Lights, camera, action... and Ta-Da! We shoot your content.",
+    deliverable: "Lights, Camera, Action • On-Set Shoot",
     icon: Camera,
     image: "/iphone-shooting.png",
     desktopPos: "38% center",
     mobilePos: "50% center",
     accent: "teal",
-    spanClass: "col-span-5 sm:col-span-5",
+    spanClass: "col-span-6 sm:col-span-4",
   },
   {
     id: "video-editing",
     num: "03",
-    title: "Editing",
-    subtitle:
-      "We transform raw footage into polished, engaging videos with sharp cuts, clean audio, captions, and thoughtful pacing, ready for your audience to watch. — RAW FOOTAGE SE READY-TO-POST TAK.",
-    tag: "EDITING",
-    deliverable: "Video Editing • Captions • Sound Design • Reels & Brand Videos",
+    title: "03. VIDEO EDITING",
+    subtitle: "You get videos ready to post.",
+    deliverable: "Ready-to-Post Videos • Post-Production",
     icon: Scissors,
     image: "/photoshot.png",
     desktopPos: "38% center",
     mobilePos: "50% center",
     accent: "amber",
-    spanClass: "col-span-7 sm:col-span-7",
+    spanClass: "col-span-12 sm:col-span-4",
   },
 ];
 
@@ -178,8 +155,8 @@ export default function Services() {
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#F3E7D9]">
-              From Content Ideas to{" "}
-              <span className="text-[#1DB9A5]">Stories That Get Seen.</span>
+              Make your{" "}
+              <span className="text-[#1DB9A5]">Stories Go Viral</span>
             </h2>
           </div>
         </div>

@@ -4,17 +4,28 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   Play,
   ArrowRight,
+  DollarSign,
   Clock,
-  Sliders,
-  TrendingUp,
-  EyeOff,
-  Camera,
+  HelpCircle,
+  Brain,
+  Smartphone,
+  Home,
   Sparkles,
+  Rocket,
   Check,
+  Gift,
   Plus,
   Minus,
   X,
 } from "lucide-react";
+
+const WHATSAPP_NUMBER = "923239869805";
+
+function getWhatsAppBuildHref(contextLabel: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    `Hi KREATIV by Founderstudio, I want to build my studio (${contextLabel}).`
+  )}`;
+}
 
 interface ProblemItem {
   num: string;
@@ -29,169 +40,238 @@ interface SolutionStep {
   title: string;
   desc: string;
   image: string;
+  icon: React.ComponentType<{ className?: string }>;
   accent: "teal" | "amber";
 }
 
-interface PackageTier {
+interface StudioPackage {
   id: string;
   badge?: string;
   name: string;
   tagline: string;
-  priceLabel: string;
-  periodLabel: string;
+  originalPrice: string;
+  eventPrice: string;
+  discount: string;
   features: string[];
   ctaText: string;
-  ctaHref: string;
   featured?: boolean;
+}
+
+interface BonusItem {
+  code: string;
+  title: string;
+  desc: string;
+  valueLabel: string;
+  accent: "teal" | "amber";
 }
 
 interface FaqItem {
   id: string;
+  num: string;
   question: string;
-  answer: string;
+  answer: React.ReactNode;
 }
 
 const PROBLEMS: ProblemItem[] = [
   {
     num: "01",
-    title: "Too Much Time",
-    desc: "Planning, filming, and coordinating takes hours away from running your business.",
-    icon: Clock,
+    title: "EXPENSIVE GEAR",
+    desc: "You think great content needs expensive cameras.",
+    icon: DollarSign,
     variant: "light",
   },
   {
     num: "02",
-    title: "Technical Complexity",
-    desc: "Heavy rigs, lighting setups, and confusing editing tools slow everything down.",
-    icon: Sliders,
+    title: "NO TIME",
+    desc: "You believe content takes hours every week.",
+    icon: Clock,
     variant: "teal",
   },
   {
     num: "03",
-    title: "Inconsistent Results",
-    desc: "Posting randomly without a clear story hook leads to uneven reach and traction.",
-    icon: TrendingUp,
+    title: "SELF-DOUBT",
+    desc: "You think your stories aren't worth sharing.",
+    icon: HelpCircle,
     variant: "amber",
   },
   {
     num: "04",
-    title: "Camera-Shy Hesitation",
-    desc: "Feeling awkward on camera stops founders from sharing their real authority.",
-    icon: EyeOff,
+    title: "OVERTHINKING",
+    desc: "You keep waiting for the perfect take.",
+    icon: Brain,
     variant: "light",
   },
 ];
 
 const SOLUTION_STEPS: SolutionStep[] = [
   {
-    num: "1",
-    title: "Content Strategy & Ideation",
-    desc: "Turn brand goals into clear pillars, sharp hooks, and a focused content direction.",
-    image: "/contant-writing.png",
+    num: "01",
+    title: "CAMERA IN HAND",
+    desc: "Your phone is all you need to start.",
+    image: "/iphone-shooting.png",
+    icon: Smartphone,
     accent: "teal",
   },
   {
-    num: "2",
-    title: "Script Writing & Storytelling",
-    desc: "Craft natural, founder-friendly scripts and story beats that hold viewer attention.",
-    image: "/contant-writing.png",
+    num: "02",
+    title: "STUDIO AT YOUR PLACE",
+    desc: "We set up your studio, so you save time.",
+    image: "/photoshot.png",
+    icon: Home,
     accent: "amber",
   },
   {
-    num: "3",
-    title: "Guided iPhone Shooting",
-    desc: "Filming with clean lighting, pro framing, and step-by-step on-set direction.",
-    image: "/iphone-shooting.png",
+    num: "03",
+    title: "YOUR STORY MATTERS",
+    desc: "Your audience wants to hear you.",
+    image: "/contant-writing.png",
+    icon: Sparkles,
     accent: "teal",
   },
   {
-    num: "4",
-    title: "Retention Video Editing",
-    desc: "Deliver crisp pacing, clean audio, and vertical cuts built to stop the scroll.",
-    image: "/photoshot.png",
+    num: "04",
+    title: "START BEFORE READY",
+    desc: "Stop waiting. Start creating today.",
+    image: "/Cinematic Smartphone Filming Rig Studio.png",
+    icon: Rocket,
     accent: "amber",
   },
 ];
 
-const PACKAGES: PackageTier[] = [
+const PACKAGES: StudioPackage[] = [
   {
-    id: "starter-ladder",
-    name: "Foundation Sprint",
-    tagline: "Entry step to test your message, hooks, and iPhone studio workflow.",
-    priceLabel: "Step 01",
-    periodLabel: "Entry Tier",
+    id: "standard-studio",
+    name: "STANDARD STUDIO",
+    tagline: "Everything you need to set up your own content studio.",
+    originalPrice: "PKR 75,000",
+    eventPrice: "PKR 59,999 only",
+    discount: "FLAT 20% OFF",
     features: [
-      "Content angles & hook roadmap",
-      "Guided iPhone shoot session",
-      "Polished short-form edits ready to post",
+      "1x Key Light",
+      "1x Fill Light",
+      "1x Ambient Light",
+      "1x Rim Light",
+      "4x Light Stands",
+      "1x Three-in-One Tripod Stand",
     ],
-    ctaText: "Start Foundation",
-    ctaHref: "#consultation",
+    ctaText: "CHOOSE YOUR SETUP",
     featured: false,
   },
   {
-    id: "growth-ladder",
+    id: "premium-studio",
     badge: "MOST POPULAR",
-    name: "Founder Engine",
-    tagline: "Full-cycle scripting, shooting, and retention editing to scale consistently.",
-    priceLabel: "Step 02",
-    periodLabel: "Growth Tier",
+    name: "PREMIUM STUDIO",
+    tagline:
+      "An upgraded studio setup for founders who want more flexibility and control over their content.",
+    originalPrice: "PKR 120,000",
+    eventPrice: "PKR 95,999 only",
+    discount: "FLAT 20% OFF",
     features: [
-      "Weekly scripting & storytelling direction",
-      "Multi-angle 4K iPhone studio production",
-      "High-retention reels, ads & brand cuts",
-      "Priority turnaround & ongoing optimization",
+      "1x Key Light",
+      "1x Fill Light",
+      "1x Ambient Light",
+      "1x Rim Light",
+      "1x Torch Light",
+      "5x Light Stands / Accessories",
+      "1x Three-in-One Tripod Stand",
     ],
-    ctaText: "Claim Founder Engine",
-    ctaHref: "#consultation",
+    ctaText: "CHOOSE YOUR SETUP",
     featured: true,
+  },
+];
+
+const BONUSES: BonusItem[] = [
+  {
+    code: "BONUS 01",
+    title: "FREE STUDIO SETUP",
+    desc: "Set up your studio in your own space.",
+    valueLabel: "Value: PKR 15,000 FREE",
+    accent: "teal",
+  },
+  {
+    code: "BONUS 02",
+    title: "FREE STUDIO CONSULTATION",
+    desc: "Expert guidance on studio setup, lighting, audio, and creating your ideal shooting environment.",
+    valueLabel: "Value: PKR 15,000 - FREE",
+    accent: "amber",
   },
 ];
 
 const FAQS: FaqItem[] = [
   {
-    id: "faq-1",
-    question: "Do I need to be comfortable on camera?",
+    id: "faq-01",
+    num: "01",
+    question: "Who is this for?",
     answer:
-      "Not at all. We guide you line-by-line on set with natural pacing and clear prompts so you sound confident and authentic without memorizing stiff scripts.",
+      "It's for founders who understand the long-term value of content and are ready to invest in building their personal brand.",
   },
   {
-    id: "faq-2",
-    question: "Why shoot on iPhone instead of a bulky cinema rig?",
+    id: "faq-02",
+    num: "02",
+    question: "What is the minimum commitment period?",
     answer:
-      "Modern iPhone Pro workflows deliver crisp 4K footage with fast setup, natural mobility, and native social look—ideal for high-retention founder content and reels.",
+      "We require a minimum commitment of 3 months (90 days). This gives us time to understand your brand, build a content strategy and work towards meaningful growth.",
   },
   {
-    id: "faq-3",
-    question: "What is included in your end-to-end process?",
-    answer:
-      "Strategy and ideation, script writing and storytelling, guided shooting, and retention-focused video editing so you don't have to juggle disconnected freelancers.",
+    id: "faq-03",
+    num: "03",
+    question: "What are your payment terms?",
+    answer: (
+      <div className="space-y-1.5">
+        <p>We follow an advance payment model with two flexible options:</p>
+        <p>
+          <span className="font-bold text-[#091315]">Option 1:</span> 100%
+          payment at the beginning of each month.
+        </p>
+        <p>
+          <span className="font-bold text-[#091315]">Option 2:</span> 50% at
+          the beginning of the month and the remaining 50% midway through the
+          month.
+        </p>
+      </div>
+    ),
   },
   {
-    id: "faq-4",
-    question: "How does the Value Ladder work for growing brands?",
-    answer:
-      "You can start with a focused entry sprint to validate your angles and style, then step up into a consistent monthly production engine as your content compounds.",
+    id: "faq-04",
+    num: "04",
+    question: "Do you guarantee results?",
+    answer: (
+      <div className="space-y-1.5">
+        <p>
+          We&apos;ve helped founders achieve 3M+ impressions, secure brand
+          deals, and grow their audiences. However, social media growth depends
+          on several factors, so we don&apos;t guarantee specific numbers or
+          outcomes.
+        </p>
+        <p>
+          What we do guarantee is a structured process to help you build your
+          personal brand.
+        </p>
+      </div>
+    ),
   },
   {
-    id: "faq-5",
-    question: "How quickly do we get final edited videos?",
+    id: "faq-05",
+    num: "05",
+    question: "Do I need a dedicated studio room?",
     answer:
-      "Once filming wraps, edits follow a structured production queue with clean sound, pacing, and platform-ready formatting so you can publish consistently.",
+      "Not necessarily. A suitable corner or small space at your home or office can work perfectly.",
   },
   {
-    id: "faq-6",
-    question: "How do we book a shoot or get started?",
+    id: "faq-06",
+    num: "06",
+    question: "What if I don't know how to use the equipment?",
     answer:
-      "Click any Book a Shoot or Get Started button on this page to jump straight to consultation and lock in your production slot.",
+      "We'll guide you through the setup and help you understand how to use your equipment.",
   },
 ];
 
 export default function FunnelPage() {
   const pageRef = useRef<HTMLDivElement | null>(null);
   const [vslOpen, setVslOpen] = useState(false);
-  const [selectedPackage, setSelectedPackage] = useState<string>("growth-ladder");
-  const [openFaqId, setOpenFaqId] = useState<string | null>("faq-1");
+  const [selectedPackage, setSelectedPackage] =
+    useState<string>("premium-studio");
+  const [openFaqId, setOpenFaqId] = useState<string | null>("faq-01");
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -210,7 +290,7 @@ export default function FunnelPage() {
       ref={pageRef}
       className="w-full bg-[#091315] text-[#F3E7D9] selection:bg-[#28E8D0]/30 selection:text-white"
     >
-      {/* ==================== 1. OFFER & VSL HERO (DARK STUDIO) ==================== */}
+      {/* ==================== 1. KREATIV HERO & VSL (DARK STUDIO) ==================== */}
       <section
         id="offer"
         className="relative w-full bg-[#091315] text-[#F3E7D9] pt-8 pb-8 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-11 overflow-hidden"
@@ -234,6 +314,22 @@ export default function FunnelPage() {
         />
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
+          {/* Large Brand Logo Lockup */}
+          <div className="flex flex-col items-center justify-center mb-5 sm:mb-6">
+            <div className="inline-flex items-center justify-center gap-3 sm:gap-4 rounded-2xl border border-[#28E8D0]/30 bg-[#071113]/80 px-5 py-2.5 sm:px-7 sm:py-3 shadow-[0_0_32px_rgba(40,232,208,0.16)] backdrop-blur-xs">
+              <span className="h-[2px] w-6 sm:w-8 bg-gradient-to-r from-transparent to-[#28E8D0]" />
+              <div className="flex items-baseline gap-2.5">
+                <span className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-[0.14em] uppercase text-[#28E8D0] leading-none drop-shadow-[0_0_18px_rgba(40,232,208,0.35)]">
+                  KREATIV
+                </span>
+                <span className="text-xs sm:text-sm font-semibold tracking-[0.16em] lowercase text-[#F3E7D9]/80 leading-none">
+                  by founderstudio
+                </span>
+              </div>
+              <span className="h-[2px] w-6 sm:w-8 bg-gradient-to-l from-transparent to-amber-400" />
+            </div>
+          </div>
+
           {/* Centered Headline + Left/Right Floating Accents */}
           <div className="relative flex items-center justify-center">
             {/* Left Accent */}
@@ -241,22 +337,26 @@ export default function FunnelPage() {
               aria-hidden="true"
               className="pointer-events-none hidden md:flex absolute left-2 lg:left-6 top-1/2 -translate-y-1/2 h-16 w-16 lg:h-20 lg:w-20 items-center justify-center rounded-2xl border border-[#28E8D0]/35 bg-[#071113]/85 text-[#28E8D0] shadow-[0_0_28px_rgba(40,232,208,0.22)] -rotate-6"
             >
-              <Camera className="h-7 w-7 lg:h-8 lg:w-8" />
+              <Smartphone className="h-7 w-7 lg:h-8 lg:w-8" />
             </div>
 
             {/* Center Title Stack */}
-            <div className="max-w-2xl">
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.08] text-white">
-                Create Studio-Quality
+            <div className="max-w-3xl">
+              <h1 className="text-2xl sm:text-4xl lg:text-[48px] font-black tracking-tight leading-[1.1] text-white">
+                APNA STUDIO HOGA, TOH CONTENT BANANA{" "}
                 <span className="block mt-1 text-[#28E8D0]">
-                  Videos with Us.
+                  AUR BHI AASAAN HOGA!
                 </span>
               </h1>
 
-              <p className="mt-3 mx-auto max-w-lg text-xs sm:text-sm lg:text-[15px] text-[#F3E7D9]/80 font-medium leading-relaxed">
-                We help founders and growing brands turn ideas into
-                high-retention iPhone content — from strategy and scripting to
-                guided shooting and clean editing.
+              <p className="mt-3 mx-auto max-w-2xl text-xs sm:text-sm lg:text-[15px] text-[#F3E7D9]/85 font-semibold leading-relaxed">
+                If you want to build your content studio at your own place, we&apos;ve
+                got you!
+              </p>
+
+              <p className="mt-1.5 mx-auto max-w-2xl text-xs sm:text-sm text-[#F3E7D9]/75 font-normal leading-relaxed">
+                Providing the equipment, the setup, and the guidance you need to start
+                creating content consistently.
               </p>
             </div>
 
@@ -265,7 +365,7 @@ export default function FunnelPage() {
               aria-hidden="true"
               className="pointer-events-none hidden md:flex absolute right-2 lg:right-6 top-1/2 -translate-y-1/2 h-16 w-16 lg:h-20 lg:w-20 items-center justify-center rounded-2xl border border-amber-400/40 bg-[#071113]/85 text-amber-400 shadow-[0_0_28px_rgba(245,158,11,0.22)] rotate-6"
             >
-              <Sparkles className="h-7 w-7 lg:h-8 lg:w-8" />
+              <Home className="h-7 w-7 lg:h-8 lg:w-8" />
             </div>
           </div>
 
@@ -287,12 +387,12 @@ export default function FunnelPage() {
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") setVslOpen(true);
               }}
-              aria-label="Play Video Sales Letter"
+              aria-label="Play KREATIV by founderstudio Video"
               className="group relative aspect-video w-full rounded-[14px] sm:rounded-[22px] bg-[#071113] overflow-hidden cursor-pointer flex items-center justify-center"
             >
               <img
                 src="/Cinematic Smartphone Filming Rig Studio.png"
-                alt="Studio Founders VSL Preview"
+                alt="KREATIV by founderstudio Preview"
                 className="h-full w-full object-cover object-center opacity-75 transition-transform duration-700 group-hover:scale-105"
               />
 
@@ -323,14 +423,14 @@ export default function FunnelPage() {
               href="#packages"
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#28E8D0] to-[#1DB9A5] px-7 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#091315] shadow-[0_0_24px_rgba(40,232,208,0.3)] hover:brightness-105 hover:scale-[1.03] active:scale-[0.99] transition-all duration-200 cursor-pointer"
             >
-              <span>Book Your Free Consultation</span>
+              <span>CHOOSE YOUR SETUP</span>
               <ArrowRight className="h-4 w-4 stroke-[2.3]" />
             </a>
           </div>
         </div>
       </section>
 
-      {/* ==================== 2. PROBLEM (DARK STUDIO — FLUSH) ==================== */}
+      {/* ==================== 2. SECTION 2 — WHY DO FOUNDERS STRUGGLE WITH CONTENT? (DARK STUDIO) ==================== */}
       <section
         id="problem"
         className="relative w-full bg-[#091315] text-[#F3E7D9] py-7 sm:py-9 lg:py-10 overflow-hidden"
@@ -354,13 +454,13 @@ export default function FunnelPage() {
           <div className="text-center max-w-2xl mx-auto">
             <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/80 mb-1.5">
               <span className="h-[2px] w-4 bg-[#28E8D0]" />
-              <span>THE PROBLEM</span>
+              <span>Section 2</span>
               <span className="h-[2px] w-4 bg-[#28E8D0]" />
             </div>
 
             <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.1] text-white">
-              Why Founders Struggle{" "}
-              <span className="text-[#28E8D0]">with Content?</span>
+              WHY DO FOUNDERS STRUGGLE{" "}
+              <span className="text-[#28E8D0]">WITH CONTENT?</span>
             </h2>
           </div>
 
@@ -374,50 +474,45 @@ export default function FunnelPage() {
               return (
                 <div
                   key={item.num}
-                  className={`group flex items-center gap-3.5 sm:gap-4 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 transition-all duration-300 hover:scale-[1.015] ${
-                    isLight
+                  className={`group flex items-center gap-3.5 sm:gap-4 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 transition-all duration-300 hover:scale-[1.015] ${isLight
                       ? "bg-[#F2EDE4] text-[#091315] shadow-[0_10px_25px_rgba(0,0,0,0.28)]"
                       : isTeal
-                      ? "border border-[#28E8D0]/45 bg-gradient-to-r from-[#0B2629] via-[#091D20] to-[#139A8B]/30 text-white"
-                      : "border border-amber-400/50 bg-gradient-to-r from-[#24190B] via-[#1A140C] to-[#F59E0B]/25 text-white"
-                  }`}
+                        ? "border border-[#28E8D0]/45 bg-gradient-to-r from-[#0B2629] via-[#091D20] to-[#139A8B]/30 text-white"
+                        : "border border-amber-400/50 bg-gradient-to-r from-[#24190B] via-[#1A140C] to-[#F59E0B]/25 text-white"
+                    }`}
                 >
                   <span
-                    className={`flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full text-xs sm:text-sm font-black ${
-                      isLight
+                    className={`flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full text-xs sm:text-sm font-black ${isLight
                         ? "bg-[#139A8B] text-white"
                         : isTeal
-                        ? "bg-[#28E8D0] text-[#091315]"
-                        : "bg-amber-400 text-[#091315]"
-                    }`}
+                          ? "bg-[#28E8D0] text-[#091315]"
+                          : "bg-amber-400 text-[#091315]"
+                      }`}
                   >
                     {item.num}
                   </span>
 
                   <div
-                    className={`flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl ${
-                      isLight
+                    className={`flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl ${isLight
                         ? "bg-[#091315]/10 text-[#091315]"
                         : isTeal
-                        ? "bg-white/10 text-[#28E8D0]"
-                        : "bg-white/10 text-amber-300"
-                    }`}
+                          ? "bg-white/10 text-[#28E8D0]"
+                          : "bg-white/10 text-amber-300"
+                      }`}
                   >
                     <Icon className="h-5 w-5" />
                   </div>
 
                   <div className="min-w-0">
                     <h3
-                      className={`text-sm sm:text-base font-extrabold leading-snug ${
-                        isLight ? "text-[#091315]" : "text-white"
-                      }`}
+                      className={`text-sm sm:text-base font-extrabold leading-snug ${isLight ? "text-[#091315]" : "text-white"
+                        }`}
                     >
                       {item.title}
                     </h3>
                     <p
-                      className={`mt-0.5 text-xs sm:text-[13px] leading-snug ${
-                        isLight ? "text-[#091315]/75" : "text-[#F3E7D9]/80"
-                      }`}
+                      className={`mt-0.5 text-xs sm:text-[13px] leading-snug ${isLight ? "text-[#091315]/75" : "text-[#F3E7D9]/80"
+                        }`}
                     >
                       {item.desc}
                     </p>
@@ -432,14 +527,14 @@ export default function FunnelPage() {
               href="#solution"
               className="inline-flex items-center gap-2 rounded-full bg-[#28E8D0] px-6 py-2.5 text-xs sm:text-sm font-extrabold text-[#091315] hover:bg-[#3df2db] transition cursor-pointer"
             >
-              <span>See The Solution</span>
+              <span>The Solution</span>
               <ArrowRight className="h-4 w-4 stroke-[2.2]" />
             </a>
           </div>
         </div>
       </section>
 
-      {/* ==================== 3. SOLUTION (WARM CREAM PLASTER — FLUSH) ==================== */}
+      {/* ==================== 3. SECTION 3 — THE SOLUTION (WARM CREAM PLASTER) ==================== */}
       <section
         id="solution"
         className="relative w-full bg-[#F2EDE4] text-[#091315] py-7 sm:py-9 lg:py-10 overflow-hidden"
@@ -463,19 +558,19 @@ export default function FunnelPage() {
           <div className="text-center max-w-2xl mx-auto">
             <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#091315]/80 mb-1.5">
               <span className="h-[2px] w-4 bg-[#139A8B]" />
-              <span>THE SOLUTION</span>
+              <span>Section 3</span>
               <span className="h-[2px] w-4 bg-[#139A8B]" />
             </div>
 
             <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-black tracking-tight leading-[1.1] text-[#091315]">
-              Our Production System.{" "}
-              <span className="text-[#139A8B]">Made Simple.</span>
+              The <span className="text-[#139A8B]">Solution</span>
             </h2>
           </div>
 
-          {/* 4 Step Cards with Visual Frame */}
+          {/* 4 Solution Cards */}
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {SOLUTION_STEPS.map((step) => {
+              const StepIcon = step.icon;
               const isAmber = step.accent === "amber";
               return (
                 <div
@@ -484,16 +579,21 @@ export default function FunnelPage() {
                 >
                   <div className="flex items-start gap-3 sm:gap-3.5 flex-1 min-w-0">
                     <span
-                      className={`mt-0.5 flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full text-xs sm:text-sm font-black text-white ${
-                        isAmber ? "bg-amber-500" : "bg-[#139A8B]"
-                      }`}
+                      className={`mt-0.5 flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full text-xs sm:text-sm font-black text-white ${isAmber ? "bg-amber-500" : "bg-[#139A8B]"
+                        }`}
                     >
                       {step.num}
                     </span>
                     <div className="min-w-0">
-                      <h3 className="text-sm sm:text-base font-extrabold text-[#091315] leading-snug">
-                        {step.title}
-                      </h3>
+                      <div className="flex items-center gap-1.5">
+                        <StepIcon
+                          className={`h-4 w-4 shrink-0 ${isAmber ? "text-amber-600" : "text-[#139A8B]"
+                            }`}
+                        />
+                        <h3 className="text-sm sm:text-base font-extrabold text-[#091315] leading-snug">
+                          {step.title}
+                        </h3>
+                      </div>
                       <p className="mt-1 text-xs leading-relaxed text-[#091315]/75">
                         {step.desc}
                       </p>
@@ -514,7 +614,7 @@ export default function FunnelPage() {
         </div>
       </section>
 
-      {/* ==================== 4. PACKAGES — VALUE LADDER (DARK STUDIO — FLUSH) ==================== */}
+      {/* ==================== 4. SECTION 4 — PACKAGES & BONUSES (DARK STUDIO) ==================== */}
       <section
         id="packages"
         className="relative w-full bg-[#091315] text-[#F3E7D9] py-7 sm:py-9 lg:py-10 overflow-hidden"
@@ -538,33 +638,35 @@ export default function FunnelPage() {
           <div className="text-center max-w-2xl mx-auto">
             <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/80 mb-1.5">
               <span className="h-[2px] w-4 bg-[#28E8D0]" />
-              <span>VALUE LADDER</span>
+              <span>Section 4</span>
               <span className="h-[2px] w-4 bg-[#28E8D0]" />
             </div>
 
             <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.1] text-white">
-              Choose Your{" "}
-              <span className="text-[#28E8D0]">Growth Step.</span>
+              Packages —{" "}
+              <span className="text-[#28E8D0]">Choose Your Setup</span>
             </h2>
           </div>
 
-          {/* 2-Column Value Ladder Cards */}
+          {/* 2-Column Studio Package Cards */}
           <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-stretch">
             {PACKAGES.map((pkg) => {
               const isSelected = selectedPackage === pkg.id;
               const isFeatured = Boolean(pkg.featured);
+              const waHref = getWhatsAppBuildHref(
+                `${pkg.name} (${pkg.eventPrice})`
+              );
 
               return (
                 <div
                   key={pkg.id}
                   onClick={() => setSelectedPackage(pkg.id)}
-                  className={`relative flex flex-col justify-between rounded-2xl sm:rounded-3xl p-5 sm:p-7 transition-all duration-300 cursor-pointer ${
-                    isFeatured
+                  className={`relative flex flex-col justify-between rounded-2xl sm:rounded-3xl p-5 sm:p-7 transition-all duration-300 cursor-pointer ${isFeatured
                       ? "border-2 border-amber-400/90 bg-[#071113]/95 shadow-[0_0_32px_rgba(245,158,11,0.2)]"
                       : isSelected
-                      ? "border border-[#28E8D0] bg-[#071113]/90 shadow-[0_0_24px_rgba(40,232,208,0.18)]"
-                      : "border border-white/15 bg-[#071113]/85 hover:border-[#28E8D0]/50"
-                  }`}
+                        ? "border border-[#28E8D0] bg-[#071113]/90 shadow-[0_0_24px_rgba(40,232,208,0.18)]"
+                        : "border border-white/15 bg-[#071113]/85 hover:border-[#28E8D0]/50"
+                    }`}
                 >
                   {pkg.badge && (
                     <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 px-3.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-[#091315] shadow-md whitespace-nowrap">
@@ -573,47 +675,64 @@ export default function FunnelPage() {
                   )}
 
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#28E8D0]">
-                        {pkg.periodLabel}
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span className="rounded-full bg-[#28E8D0]/15 border border-[#28E8D0]/40 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#28E8D0]">
+                        {pkg.discount}
                       </span>
-                      <span className="text-xs font-bold text-[#F3E7D9]/70">
-                        {pkg.priceLabel}
+                      <span className="text-xs font-semibold text-[#F3E7D9]/65 line-through">
+                        Original Price: {pkg.originalPrice}
                       </span>
                     </div>
 
-                    <h3 className="mt-2 text-2xl font-extrabold text-white">
+                    <h3 className="mt-3 text-2xl font-extrabold text-white">
                       {pkg.name}
                     </h3>
                     <p className="mt-1.5 text-xs sm:text-sm text-[#F3E7D9]/75 leading-relaxed">
                       {pkg.tagline}
                     </p>
 
-                    <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-4">
-                      {pkg.features.map((feat) => (
-                        <li
-                          key={feat}
-                          className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F3E7D9]/90"
-                        >
-                          <Check
-                            className={`mt-0.5 h-4 w-4 shrink-0 ${
-                              isFeatured ? "text-amber-400" : "text-[#28E8D0]"
-                            }`}
-                          />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 flex items-baseline justify-between gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#F3E7D9]/65">
+                        EVENT PRICE
+                      </span>
+                      <span
+                        className={`text-xl sm:text-2xl font-black tracking-tight ${isFeatured ? "text-amber-400" : "text-[#28E8D0]"
+                          }`}
+                      >
+                        {pkg.eventPrice}
+                      </span>
+                    </div>
+
+                    <div className="mt-4 border-t border-white/10 pt-4">
+                      <div className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F3E7D9]/75 mb-2.5">
+                        Equipment included
+                      </div>
+                      <ul className="space-y-2">
+                        {pkg.features.map((feat) => (
+                          <li
+                            key={feat}
+                            className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F3E7D9]/90"
+                          >
+                            <Check
+                              className={`mt-0.5 h-4 w-4 shrink-0 ${isFeatured ? "text-amber-400" : "text-[#28E8D0]"
+                                }`}
+                            />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
 
                   <div className="mt-6 pt-2">
                     <a
-                      href={pkg.ctaHref}
-                      className={`flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs sm:text-sm font-extrabold transition cursor-pointer ${
-                        isFeatured
+                      href={waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider transition cursor-pointer ${isFeatured
                           ? "bg-gradient-to-r from-amber-400 to-amber-500 text-[#091315] hover:brightness-105"
                           : "border border-[#28E8D0]/60 bg-[#28E8D0]/15 text-[#28E8D0] hover:bg-[#28E8D0] hover:text-[#091315]"
-                      }`}
+                        }`}
                     >
                       <span>{pkg.ctaText}</span>
                       <ArrowRight className="h-4 w-4" />
@@ -623,10 +742,65 @@ export default function FunnelPage() {
               );
             })}
           </div>
+
+          {/* YOUR BONUSES ARE ON US! Block */}
+          <div
+            id="bonuses"
+            className="mt-8 rounded-2xl sm:rounded-3xl border border-[#28E8D0]/35 bg-[#071113]/90 p-5 sm:p-7 shadow-[0_14px_34px_rgba(0,0,0,0.4)]"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-white/10">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#28E8D0]/15 text-[#28E8D0]">
+                  <Gift className="h-5 w-5" />
+                </span>
+                <h3 className="text-lg sm:text-2xl font-black tracking-tight text-white">
+                  YOUR BONUSES ARE ON US!
+                </h3>
+              </div>
+
+              <span className="inline-flex items-center self-start sm:self-auto rounded-full bg-amber-400/15 border border-amber-400/40 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                TOTAL BONUS VALUE: PKR 30,000
+              </span>
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+              {BONUSES.map((bonus) => {
+                const isAmber = bonus.accent === "amber";
+                return (
+                  <div
+                    key={bonus.code}
+                    className="rounded-xl border border-white/10 bg-white/[0.03] p-4 flex flex-col justify-between gap-2.5"
+                  >
+                    <div>
+                      <div className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#28E8D0]">
+                        {bonus.code}
+                      </div>
+                      <h4 className="mt-1 text-sm sm:text-base font-extrabold text-white">
+                        {bonus.title}
+                      </h4>
+                      <p className="mt-1 text-xs text-[#F3E7D9]/75 leading-relaxed">
+                        {bonus.desc}
+                      </p>
+                    </div>
+                    <div
+                      className={`text-xs font-extrabold ${isAmber ? "text-amber-400" : "text-[#28E8D0]"
+                        }`}
+                    >
+                      {bonus.valueLabel}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <p className="mt-5 text-center text-xs sm:text-sm font-black uppercase tracking-[0.14em] text-[#28E8D0]">
+              SETUP HUM KARENGE. AUR CONTENT AAP BANAYENGE!
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* ==================== 5. FAQs (WARM CREAM PLASTER — FLUSH) ==================== */}
+      {/* ==================== 5. FAQS (WARM CREAM PLASTER) ==================== */}
       <section
         id="faqs"
         className="relative w-full bg-[#F2EDE4] text-[#091315] py-7 sm:py-9 lg:py-10 overflow-hidden"
@@ -650,13 +824,13 @@ export default function FunnelPage() {
           <div className="text-center max-w-2xl mx-auto">
             <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#091315]/80 mb-1.5">
               <span className="h-[2px] w-4 bg-[#139A8B]" />
-              <span>FAQs</span>
+              <span>FAQS</span>
               <span className="h-[2px] w-4 bg-[#139A8B]" />
             </div>
 
             <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-black tracking-tight leading-[1.1] text-[#091315]">
-              Got Questions?{" "}
-              <span className="text-[#139A8B]">We&apos;ve Got Answers.</span>
+              Frequently Asked{" "}
+              <span className="text-[#139A8B]">Questions.</span>
             </h2>
           </div>
 
@@ -675,7 +849,12 @@ export default function FunnelPage() {
                     aria-expanded={isOpen}
                     className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-xs sm:text-sm font-extrabold text-[#091315] hover:bg-[#091315]/[0.03] transition cursor-pointer"
                   >
-                    <span>{faq.question}</span>
+                    <span className="flex items-center gap-2.5">
+                      <span className="text-[#139A8B] font-black">
+                        {faq.num}.
+                      </span>
+                      <span>{faq.question}</span>
+                    </span>
                     {isOpen ? (
                       <Minus className="h-4 w-4 shrink-0 text-[#139A8B]" />
                     ) : (
@@ -684,7 +863,7 @@ export default function FunnelPage() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-4 pb-3.5 pt-0.5 text-xs sm:text-[13px] leading-relaxed text-[#091315]/80 border-t border-[#091315]/10">
+                    <div className="px-4 pb-3.5 pt-2 text-xs sm:text-[13px] leading-relaxed text-[#091315]/80 border-t border-[#091315]/10">
                       {faq.answer}
                     </div>
                   )}
@@ -696,19 +875,19 @@ export default function FunnelPage() {
           <div className="mt-6 flex justify-center">
             <a
               href="#consultation"
-              className="inline-flex items-center gap-2 rounded-full bg-[#139A8B] px-6 py-2.5 text-xs sm:text-sm font-extrabold text-white hover:bg-[#108275] transition cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#139A8B] px-6 py-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white hover:bg-[#108275] transition cursor-pointer"
             >
-              <span>Book Your Shoot</span>
+              <span>BUILD MY STUDIO</span>
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
         </div>
       </section>
 
-      {/* ==================== 6. FINAL CTA BAND (DARK STUDIO — ABOVE FOOTER) ==================== */}
+      {/* ==================== 6. READY TO BUILD YOUR OWN STUDIO? (DARK STUDIO) ==================== */}
       <section
         id="consultation"
-        className="relative w-full bg-[#091315] text-[#F3E7D9] py-7 sm:py-8 overflow-hidden"
+        className="relative w-full bg-[#091315] text-[#F3E7D9] py-7 sm:py-9 overflow-hidden"
       >
         <img
           src="/dark-bg.png"
@@ -728,20 +907,25 @@ export default function FunnelPage() {
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
-              Let&apos;s Create Something{" "}
-              <span className="text-[#28E8D0]">Extraordinary</span> Together.
+              READY TO BUILD YOUR{" "}
+              <span className="text-[#28E8D0]">OWN STUDIO?</span>
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-[#F3E7D9]/75">
-              Book a shoot today and start producing high-impact iPhone content
-              with clarity.
+              Your stories deserve more than just a camera roll. Give them a
+              space to come to life.
+            </p>
+            <p className="mt-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em] text-amber-400">
+              APNA STUDIO. APNI STORY. APNA BRAND.
             </p>
           </div>
 
           <a
-            href="#offer"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#28E8D0] px-6 py-3 text-xs sm:text-sm font-extrabold text-[#091315] shadow-[0_0_24px_rgba(40,232,208,0.28)] hover:bg-[#3df2db] transition cursor-pointer"
+            href={getWhatsAppBuildHref("READY TO BUILD YOUR OWN STUDIO?")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#28E8D0] px-6 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#091315] shadow-[0_0_24px_rgba(40,232,208,0.28)] hover:bg-[#3df2db] transition cursor-pointer"
           >
-            <span>Book a Shoot</span>
+            <span>BUILD MY STUDIO</span>
             <ArrowRight className="h-4 w-4 stroke-[2.3]" />
           </a>
         </div>
@@ -759,7 +943,7 @@ export default function FunnelPage() {
           >
             <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
               <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#28E8D0]">
-                Studio Founders — Video Sales Letter
+                KREATIV by founderstudio — Video Preview
               </div>
               <button
                 type="button"

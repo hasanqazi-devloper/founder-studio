@@ -5,9 +5,9 @@ import { ArrowRight, Check, ChevronDown } from "lucide-react";
 
 const WHATSAPP_NUMBER = "923239869805";
 
-function getWhatsAppStudioHref(planName: string, planPrice: string) {
+function getWhatsAppStudioHref(planName: string, actionLabel: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hi Founder Studio, I would like to build my studio with ${planName} (${planPrice}).`
+    `Hi Founder Studio, I want to ${actionLabel.toLowerCase()} — ${planName}.`
   )}`;
 }
 
@@ -17,57 +17,57 @@ interface PricingPlan {
   tagline: string;
   price: string;
   period: string;
+  ctaLabel: string;
   popular?: boolean;
   features: string[];
 }
 
 const PRICING_PLANS: PricingPlan[] = [
   {
-    id: "standard",
-    name: "STANDARD PACKAGE",
+    id: "shoot-at-studio",
+    name: "SHOOT AT OUR STUDIO",
     tagline:
-      "Your First Step Towards Better Content. Everything you need to get your own content studio up and running. (Was PKR 75,000)",
-    price: "PKR 60,000",
-    period: "FLAT 20% OFF",
+      "You deserve to be found. Whether you want to shoot at our studio or build a content studio of your own, we're ready to help.",
+    price: "BAS AB SOCHNA BAND KARO.",
+    period: "BOOK YOUR SHOOT",
+    ctaLabel: "BOOK YOUR SHOOT",
     features: [
-      "1 x Key Light",
-      "1 x Fill Light",
-      "1 x Ambient Light",
-      "1 x Rim Light",
-      "4 x Light Stands",
-      "1 x Three-in-One Tripod Stand",
+      "Gather your stories with you in weekly 1:1s and write scripts.",
+      "Lights, camera, action... and Ta-Da! We shoot your content.",
+      "You get videos ready to post.",
+      "From your first video to your next big campaign, we'll make it happen.",
     ],
   },
   {
-    id: "premium",
-    name: "PREMIUM PACKAGE",
+    id: "build-your-studio",
+    name: "BUILD YOUR OWN STUDIO",
     tagline:
-      "More Setup. More Creative Freedom. An upgraded studio setup for creators who want more flexibility and control over their content. (Was PKR 120,000)",
-    price: "PKR 96,000",
-    period: "FLAT 20% OFF",
+      "Whether you want to shoot at our studio or build a content studio of your own, we're ready to help.",
+    price: "BAS AB SOCHNA BAND KARO.",
+    period: "BUILD YOUR OWN STUDIO",
+    ctaLabel: "BUILD YOUR OWN STUDIO",
     popular: true,
     features: [
-      "1 x Key Light",
-      "1 x Fill Light",
-      "1 x Ambient Light",
-      "1 x Rim Light",
-      "1 x Torch Light",
-      "5 x Light Stands / Accessories",
-      "1 x Three-in-One Tripod Stand",
+      "01. DISCOVER — We understand the content you want to create.",
+      "02. Scripting — We write scripts that communicate your story.",
+      "03. PRODUCE — Lights, camera, action, TA-DA!",
+      "04. EDIT — We turn raw footage into polished, engaging videos.",
+      "05. DELIVER — Your videos are ready to publish.",
     ],
   },
   {
-    id: "bonuses",
-    name: "PKR 30,000 FREE BONUSES",
+    id: "founder-led-growth",
+    name: "FOUNDER-LED CAMPAIGN",
     tagline:
-      "AND WE'RE ADDING MORE VALUE! SETUP HUM KARENGE. AUR CONTENT AAP BANAYENGE!",
-    price: "PKR 30,000",
-    period: "WORTH OF FREE BONUSES",
+      "We help founders tell their stories through founder-led content and overcome their fear of the camera.",
+    price: "3M+ VIEWS",
+    period: "STORIES YOU LOVE",
+    ctaLabel: "BOOK YOUR SHOOT",
     features: [
-      "01-FREE STUDIO SETUP — We'll set up your content studio in your own space. (Worth PKR 15,000)",
-      "02-FREE STUDIO CONSULTATION — Get professional guidance on studio setup, lighting, and positioning. (Worth PKR 15,000)",
-      "Your ideas deserve more than just a camera roll. Give them a space to come to life.",
-      "APNA STUDIO. APNI STORY. APNA BRAND.",
+      "Your journey, struggles, ideas, and the value behind your business deserve to be found.",
+      "Show the world what you have to offer in your own story.",
+      "Leads generated for clients through consistent founder-led content.",
+      "Built for founders who want to build, create, and scale.",
     ],
   },
 ];
@@ -76,7 +76,7 @@ export default function PricingSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [openMobilePlan, setOpenMobilePlan] = useState<string | null>(
-    "premium"
+    "build-your-studio"
   );
 
   useEffect(() => {
@@ -151,18 +151,17 @@ export default function PricingSection() {
         <div>
           <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/85 mb-2">
             <span className="h-[2px] w-4 bg-[#28E8D0]" />
-            <span>KREATIV BY FOUNDERSTUDIO — CHOOSE YOUR SETUP</span>
+            <span>BAS AB SOCHNA BAND KARO.</span>
           </div>
 
           <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12] text-white">
-            Apna Studio Hoga, Toh Content Banana{" "}
-            <span className="text-[#28E8D0]">Aur Bhi Aasaan Hoga!</span>
+            You deserve to be found.{" "}
+            <span className="text-[#28E8D0]">We&apos;re ready to help.</span>
           </h2>
 
           <p className="mt-2.5 max-w-2xl text-xs sm:text-sm text-[#F3E7D9]/75 leading-relaxed">
-            KREATIV helps you build a professional content studio at your own
-            space. Get the equipment, the setup, and the guidance you need to
-            start creating content consistently.
+            Whether you want to shoot at our studio or build a content studio of
+            your own, we&apos;re ready to help.
           </p>
         </div>
 
@@ -171,7 +170,10 @@ export default function PricingSection() {
           {PRICING_PLANS.map((plan, idx) => {
             const isOpen = openMobilePlan === plan.id;
             const isPopular = Boolean(plan.popular);
-            const whatsappHref = getWhatsAppStudioHref(plan.name, plan.price);
+            const whatsappHref = getWhatsAppStudioHref(
+              plan.name,
+              plan.ctaLabel
+            );
 
             return (
               <div
@@ -224,7 +226,7 @@ export default function PricingSection() {
                     </p>
 
                     <div className="mt-3.5 flex flex-wrap items-baseline gap-2">
-                      <span className="text-2xl font-extrabold text-white tracking-tight">
+                      <span className="text-lg font-extrabold text-white tracking-tight">
                         {plan.price}
                       </span>
                       <span className="text-xs font-semibold text-[#28E8D0]">
@@ -254,7 +256,7 @@ export default function PricingSection() {
                           : "border border-white/15 bg-white/[0.05] text-white hover:border-[#28E8D0]/50"
                       }`}
                     >
-                      <span>BUILD MY STUDIO</span>
+                      <span>{plan.ctaLabel}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </a>
                   </div>
@@ -268,7 +270,10 @@ export default function PricingSection() {
         <div className="hidden md:grid md:grid-cols-3 gap-5 lg:gap-6 mt-10 lg:mt-11 items-stretch">
           {PRICING_PLANS.map((plan, idx) => {
             const isPopular = Boolean(plan.popular);
-            const whatsappHref = getWhatsAppStudioHref(plan.name, plan.price);
+            const whatsappHref = getWhatsAppStudioHref(
+              plan.name,
+              plan.ctaLabel
+            );
 
             return (
               <div
@@ -312,7 +317,7 @@ export default function PricingSection() {
                   </p>
 
                   <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <span className="text-2xl lg:text-[26px] font-black text-white tracking-tight transition-transform duration-300 group-hover:scale-[1.03]">
+                    <span className="text-lg lg:text-xl font-black text-white tracking-tight transition-transform duration-300 group-hover:scale-[1.03]">
                       {plan.price}
                     </span>
                     <span className="text-[11px] font-bold tracking-wider uppercase text-[#28E8D0]">
@@ -343,7 +348,7 @@ export default function PricingSection() {
                       : "border border-white/15 bg-white/[0.04] text-white hover:border-[#28E8D0]/55 hover:bg-white/[0.08]"
                   }`}
                 >
-                  <span>BUILD MY STUDIO</span>
+                  <span>{plan.ctaLabel}</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </a>
               </div>

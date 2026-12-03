@@ -26,50 +26,50 @@ const REEL_ITEMS: ReelItem[] = [
   {
     id: "modern-estate",
     title: "Founder Story — Made to Make an Impact",
-    client: "Founder Studio",
-    category: "9:16 Reel • Mobile Production",
+    client: "Collaborated with • Founder Studio",
+    category: "9:16 Reel • Founder Story",
     duration: "0:42",
-    spec: "4K 60fps • Studio Cut",
+    spec: "We make the Show",
     image:
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
     summary:
-      "Helping founders overcome camera fear and share their journey, struggles, and value in their own voice.",
+      "Founder stories made to make an impact—helping founders tell their journey, struggles, ideas, and value.",
   },
   {
     id: "artisan-burger",
-    title: "Stories That Get Seen",
-    client: "Founder Studio",
-    category: "9:16 Reel • Hooks & Story",
+    title: "Stories You Love & Stories That Go Viral",
+    client: "Collaborated with • Founder Studio",
+    category: "9:16 Reel • Story & Script",
     duration: "0:28",
-    spec: "4K 60fps • Mobile Rig",
+    spec: "We make the Show",
     image:
       "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80",
     summary:
-      "Attention-grabbing hooks and clear storylines crafted to connect with your audience and get found.",
+      "Gathering stories in weekly 1:1s and writing scripts to help founders connect with their audience.",
   },
   {
     id: "founder-podcast",
-    title: "In Your Own Voice",
-    client: "Founder Studio",
-    category: "9:16 Reel • Founder Story",
+    title: "Lights, Camera, Action... and Ta-Da!",
+    client: "Collaborated with • Founder Studio",
+    category: "9:16 Reel • Shooting",
     duration: "0:54",
-    spec: "4K 30fps • Guided Shoot",
+    spec: "We make the Show",
     image:
       "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=80",
     summary:
-      "Camera-shy or camera-ready, guided mobile filming and on-set direction to capture your story with confidence.",
+      "Overcoming camera fear and shooting founder content with confidence so founders can show what they're capable of.",
   },
   {
     id: "studio-lookbook",
-    title: "From Idea to Ready-to-Post",
-    client: "Founder Studio",
-    category: "9:16 Reel • Brand Story",
+    title: "Videos Ready to Post",
+    client: "Collaborated with • Founder Studio",
+    category: "9:16 Reel • Video Editing",
     duration: "0:35",
-    spec: "4K 60fps • Edited Cut",
+    spec: "We make the Show",
     image:
       "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80",
     summary:
-      "Polished edits with sharp cuts, clean audio, captions, and pacing built to make a real impact.",
+      "Polished video editing so founders get ready-to-post videos that drive views and leads.",
   },
 ];
 
@@ -235,7 +235,7 @@ export default function Portfolio() {
           <div>
             <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#091315]/85 mb-1">
               <span className="h-[2px] w-4 bg-[#139A8B]" />
-              <span>FOUNDER STORIES</span>
+              <span>FOUNDER STORIES • STORIES YOU LOVE</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight leading-[1.06] text-[#091315]">

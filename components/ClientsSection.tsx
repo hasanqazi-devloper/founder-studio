@@ -207,13 +207,13 @@ export default function ClientsSection() {
         >
           <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/85 mb-1.5">
             <span className="h-[2px] w-4 bg-[#1DB9A5]" />
-            <span>WORKING WITH BRANDS YOU LOVE</span>
+            <span>COLLABORATED WITH • WE MAKE THE SHOW</span>
             <span className="h-[2px] w-4 bg-[#1DB9A5]" />
           </div>
 
           <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12] text-[#F3E7D9]">
-            Working with{" "}
-            <span className="text-[#1DB9A5]">brands you love.</span>
+            Collaborated with{" "}
+            <span className="text-[#1DB9A5]">We make the Show.</span>
           </h2>
         </div>
 

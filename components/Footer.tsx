@@ -159,13 +159,28 @@ export default function Footer() {
 
             <p className="mt-3 text-xs sm:text-[13px] leading-[1.55] text-[#F3E7D9]/75 max-w-[260px]">
               Founder-led Mobile Content Creation Studio — Build. Create. Scale.
-              Helping founders tell their stories through mobile production,
-              storytelling, and studio solutions.
+              We help founders tell their stories through founder-led content.
+              You deserve to be found.
             </p>
 
             <p className="mt-2 text-[11px] font-bold tracking-wider uppercase text-[#28E8D0]">
-              APNA STUDIO. APNI STORY. APNA BRAND.
+              BAS AB SOCHNA BAND KARO.
             </p>
+
+            <div className="mt-3.5 flex flex-wrap items-center gap-2">
+              <a
+                href="#consultation"
+                className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#22D3EE] to-[#28E8D0] px-3 py-1.5 text-[11px] font-bold text-[#051214] hover:brightness-105 transition"
+              >
+                BOOK YOUR SHOOT
+              </a>
+              <a
+                href="#pricing"
+                className="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-[11px] font-bold text-white hover:border-[#28E8D0]/60 hover:text-[#28E8D0] transition"
+              >
+                BUILD YOUR OWN STUDIO
+              </a>
+            </div>
           </div>
 
           {/* Column 2: Quick Links */}
