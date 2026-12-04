@@ -7,69 +7,86 @@ import {
   ChevronRight,
   Play,
   X,
-  Smartphone,
-  Film,
+  Sparkles,
+  AlertCircle,
+  CheckCircle2,
 } from "lucide-react";
 
-interface ReelItem {
+interface BeforeAfterPair {
   id: string;
-  title: string;
-  client: string;
-  category: string;
+  clientLabel: string;
   duration: string;
-  spec: string;
-  image: string;
-  summary: string;
+  before: {
+    tag: string;
+    title: string;
+    detail: string;
+    image: string;
+  };
+  after: {
+    tag: string;
+    title: string;
+    detail: string;
+    image: string;
+  };
 }
 
-const REEL_ITEMS: ReelItem[] = [
+const TRANSFORMATION_PAIRS: BeforeAfterPair[] = [
   {
-    id: "modern-estate",
-    title: "Founder Story — Made to Make an Impact",
-    client: "Collaborated with • Founder Studio",
-    category: "9:16 Reel • Founder Story",
+    id: "pair-1",
+    clientLabel: "Client 01 • Founder Story",
     duration: "0:42",
-    spec: "We make the Show",
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
-    summary:
-      "Founder stories made to make an impact—helping founders tell their journey, struggles, ideas, and value.",
+    before: {
+      tag: "BEFORE",
+      title: "Dull Light & Hesitant Take",
+      detail: "Flat room lighting, no hook structure, raw unframed clip.",
+      image:
+        "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80",
+    },
+    after: {
+      tag: "AFTER • KREATIV",
+      title: "Studio-Lit Story That Hooks",
+      detail: "Key & rim lighting, guided delivery, clean vertical cut.",
+      image:
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+    },
   },
   {
-    id: "artisan-burger",
-    title: "Stories You Love & Stories That Go Viral",
-    client: "Collaborated with • Founder Studio",
-    category: "9:16 Reel • Story & Script",
-    duration: "0:28",
-    spec: "We make the Show",
-    image:
-      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80",
-    summary:
-      "Gathering stories in weekly 1:1s and writing scripts to help founders connect with their audience.",
-  },
-  {
-    id: "founder-podcast",
-    title: "Lights, Camera, Action... and Ta-Da!",
-    client: "Collaborated with • Founder Studio",
-    category: "9:16 Reel • Shooting",
-    duration: "0:54",
-    spec: "We make the Show",
-    image:
-      "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=80",
-    summary:
-      "Overcoming camera fear and shooting founder content with confidence so founders can show what they're capable of.",
-  },
-  {
-    id: "studio-lookbook",
-    title: "Videos Ready to Post",
-    client: "Collaborated with • Founder Studio",
-    category: "9:16 Reel • Video Editing",
+    id: "pair-2",
+    clientLabel: "Client 02 • Product & Brand",
     duration: "0:35",
-    spec: "We make the Show",
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80",
-    summary:
-      "Polished video editing so founders get ready-to-post videos that drive views and leads.",
+    before: {
+      tag: "BEFORE",
+      title: "Shaky Angle & Flat Audio",
+      detail: "Handheld rush without proper framing or clear story flow.",
+      image:
+        "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=900&q=80",
+    },
+    after: {
+      tag: "AFTER • KREATIV",
+      title: "Crisp Rig & Ready-to-Post Cut",
+      detail: "Balanced studio setup, sharp framing, high-impact pacing.",
+      image:
+        "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=80",
+    },
+  },
+  {
+    id: "pair-3",
+    clientLabel: "Client 03 • Weekly Content",
+    duration: "0:48",
+    before: {
+      tag: "BEFORE",
+      title: "Waiting on 'Perfect' Moments",
+      detail: "Inconsistent posting and overthinking before hitting record.",
+      image:
+        "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80",
+    },
+    after: {
+      tag: "AFTER • KREATIV",
+      title: "Confident On-Camera Presence",
+      detail: "Structured script flow, clean studio look, consistent drops.",
+      image:
+        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80",
+    },
   },
 ];
 
@@ -78,11 +95,14 @@ export default function Portfolio() {
   const [isVisible, setIsVisible] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [slideDir, setSlideDir] = useState<"next" | "prev">("next");
-  const [selectedReel, setSelectedReel] = useState<ReelItem | null>(null);
+  const [selectedPair, setSelectedPair] = useState<BeforeAfterPair | null>(
+    null
+  );
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [isPaused, setIsPaused] = useState(false);
 
-  const total = REEL_ITEMS.length;
+  const total = TRANSFORMATION_PAIRS.length;
+  const currentPair = TRANSFORMATION_PAIRS[activeIndex];
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -116,13 +136,13 @@ export default function Portfolio() {
   };
 
   useEffect(() => {
-    if (isPaused || selectedReel) return;
+    if (isPaused || selectedPair) return;
     const timer = setInterval(() => {
       setSlideDir("next");
       setActiveIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
-    }, 4800);
+    }, 5200);
     return () => clearInterval(timer);
-  }, [isPaused, selectedReel, total]);
+  }, [isPaused, selectedPair, total]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStartX(e.touches[0].clientX);
@@ -136,15 +156,8 @@ export default function Portfolio() {
     setTouchStartX(null);
   };
 
-  const leftIndex = (activeIndex - 1 + total) % total;
-  const centerIndex = activeIndex;
-  const rightIndex = (activeIndex + 1) % total;
-
-  const visibleReels = [
-    { reel: REEL_ITEMS[leftIndex], position: "left" as const },
-    { reel: REEL_ITEMS[centerIndex], position: "center" as const },
-    { reel: REEL_ITEMS[rightIndex], position: "right" as const },
-  ];
+  const animClass =
+    slideDir === "next" ? "animate-pair-next" : "animate-pair-prev";
 
   return (
     <section
@@ -152,39 +165,30 @@ export default function Portfolio() {
       id="portfolio"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full bg-[#F2EDE4] text-[#091315] py-5 sm:py-6 lg:py-7 overflow-hidden"
+      className="relative w-full bg-[#F2EDE4] text-[#091315] py-7 sm:py-9 lg:py-11 overflow-hidden"
     >
       <style jsx>{`
-        @keyframes reelSlideRight {
+        @keyframes pairSlideRight {
           0% {
-            opacity: 0.45;
-            transform: translateX(24px) scale(0.96);
+            opacity: 0.4;
+            transform: translateX(26px) scale(0.98);
           }
           100% {
             opacity: 1;
             transform: translateX(0) scale(1);
           }
         }
-        @keyframes reelSlideLeft {
+        @keyframes pairSlideLeft {
           0% {
-            opacity: 0.45;
-            transform: translateX(-24px) scale(0.96);
+            opacity: 0.4;
+            transform: translateX(-26px) scale(0.98);
           }
           100% {
             opacity: 1;
             transform: translateX(0) scale(1);
           }
         }
-        @keyframes reelPlayPulse {
-          0%,
-          100% {
-            box-shadow: 0 0 0 0 rgba(40, 232, 208, 0.45);
-          }
-          50% {
-            box-shadow: 0 0 0 11px rgba(40, 232, 208, 0);
-          }
-        }
-        @keyframes portfolioSectionReveal {
+        @keyframes sectionFadeUp {
           0% {
             opacity: 0;
             transform: translateY(16px);
@@ -194,17 +198,14 @@ export default function Portfolio() {
             transform: translateY(0);
           }
         }
-        .animate-reel-next {
-          animation: reelSlideRight 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        .animate-pair-next {
+          animation: pairSlideRight 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-        .animate-reel-prev {
-          animation: reelSlideLeft 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        .animate-pair-prev {
+          animation: pairSlideLeft 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-        .animate-reel-play {
-          animation: reelPlayPulse 2.4s ease-in-out infinite;
-        }
-        .animate-portfolio-reveal {
-          animation: portfolioSectionReveal 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        .animate-section-up {
+          animation: sectionFadeUp 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
       `}</style>
 
@@ -221,27 +222,26 @@ export default function Portfolio() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 20% 25%, rgba(242, 237, 228, 0.28) 0%, transparent 50%), linear-gradient(180deg, rgba(242, 237, 228, 0.28) 0%, rgba(242, 237, 228, 0.36) 100%)",
+            "radial-gradient(circle at 20% 25%, rgba(242, 237, 228, 0.32) 0%, transparent 50%), linear-gradient(180deg, rgba(242, 237, 228, 0.32) 0%, rgba(242, 237, 228, 0.42) 100%)",
         }}
       />
 
       <div
-        className={`relative z-10 mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 ${
-          isVisible ? "animate-portfolio-reveal" : "opacity-0"
+        className={`relative z-10 mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 ${
+          isVisible ? "animate-section-up" : "opacity-0"
         }`}
       >
         {/* Header Row */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 px-1 sm:px-0">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 px-0.5 sm:px-0">
           <div>
             <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#091315]/85 mb-1">
               <span className="h-[2px] w-4 bg-[#139A8B]" />
-              <span>FOUNDER STORIES • STORIES YOU LOVE</span>
+              <span>BEFORE &amp; AFTER • FOUNDER STORIES</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight leading-[1.06] text-[#091315]">
-              Founder Stories
-              <br />
-              Made <span className="text-[#139A8B]">to Make an Impact.</span>
+            <h2 className="text-2xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight leading-[1.08] text-[#091315]">
+              How Their Shoot{" "}
+              <span className="text-[#139A8B]">Transformed.</span>
             </h2>
           </div>
 
@@ -249,7 +249,7 @@ export default function Portfolio() {
           <div className="hidden md:flex items-center">
             <a
               href="#consultation"
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#091315]/35 bg-[#F6F1E7]/75 px-5 py-2.5 text-xs lg:text-sm font-bold text-[#091315] hover:scale-[1.04] hover:border-[#139A8B] hover:bg-[#091315] hover:text-[#F3E7D9] transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#091315]/35 bg-[#F6F1E7]/85 px-5 py-2.5 text-xs lg:text-sm font-bold text-[#091315] hover:scale-[1.04] hover:border-[#139A8B] hover:bg-[#091315] hover:text-[#F3E7D9] transition-all duration-200 cursor-pointer"
             >
               <span>Book Your Shoot</span>
               <ArrowRight className="h-4 w-4 stroke-[2]" />
@@ -257,143 +257,164 @@ export default function Portfolio() {
           </div>
         </div>
 
-        {/* ==================== 9:16 VERTICAL REEL SHOWCASE (SIDES ON MOBILE & DESKTOP) ==================== */}
+        {/* ==================== 2-CARD BEFORE / AFTER SLIDER ==================== */}
         <div
-          className="mt-3.5 md:mt-4 flex items-center justify-center gap-1.5 sm:gap-4 md:gap-6"
+          className="mt-5 sm:mt-6 flex items-center gap-2 sm:gap-4"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
+          {/* Prev Button */}
           <button
             type="button"
             onClick={handlePrev}
-            aria-label="Previous reel"
-            className="flex h-8 w-8 sm:h-10 sm:w-10 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-full border border-[#091315]/40 bg-[#F6F1E7]/85 text-[#091315] hover:scale-105 hover:border-[#139A8B] hover:bg-[#091315] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
+            aria-label="Previous transformation pair"
+            className="flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-[#091315]/35 bg-[#F6F1E7]/90 text-[#091315] shadow-sm hover:scale-105 hover:border-[#139A8B] hover:bg-[#091315] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
           >
-            <ChevronLeft className="h-4 w-4 md:h-5 md:w-5 stroke-[2.2]" />
+            <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5 stroke-[2.2]" />
           </button>
 
-          <div className="flex flex-1 max-w-4xl items-center justify-center gap-1.5 sm:gap-4 md:gap-6 overflow-hidden">
-            {visibleReels.map(({ reel, position }) => {
-              const isCenter = position === "center";
-              const animClass =
-                slideDir === "next" ? "animate-reel-next" : "animate-reel-prev";
-
-              return (
-                <button
-                  key={`${position}-${reel.id}-${activeIndex}`}
-                  type="button"
-                  onClick={() => {
-                    if (position === "left") handlePrev();
-                    else if (position === "right") handleNext();
-                    else setSelectedReel(reel);
+          {/* 2 Cards Container (Desktop Side-by-Side, Mobile Stacked/Compact) */}
+          <div
+            key={`${currentPair.id}-${activeIndex}`}
+            className={`${animClass} grid flex-1 grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5`}
+          >
+            {/* CARD 1: BEFORE */}
+            <div
+              onClick={() => setSelectedPair(currentPair)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ")
+                  setSelectedPair(currentPair);
+              }}
+              className="group relative flex flex-col justify-between rounded-[22px] sm:rounded-[26px] border border-[#091315]/25 bg-[#11191B] text-[#F3E7D9] overflow-hidden shadow-[0_12px_28px_rgba(9,19,21,0.18)] transition-all duration-300 hover:border-[#091315]/50 cursor-pointer"
+            >
+              <div className="relative h-44 sm:h-56 lg:h-64 w-full overflow-hidden bg-[#091315]">
+                <img
+                  src={currentPair.before.image}
+                  alt={currentPair.before.title}
+                  className="h-full w-full object-cover object-center grayscale contrast-75 brightness-75 transition-transform duration-700 group-hover:scale-105"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(9,19,21,0.55) 0%, rgba(9,19,21,0.25) 50%, rgba(17,25,27,0.95) 100%)",
                   }}
-                  aria-label={
-                    isCenter ? `Preview ${reel.title}` : `Focus ${reel.title}`
-                  }
-                  className={`group relative aspect-[9/16] rounded-[18px] sm:rounded-[26px] overflow-hidden bg-[#091315] text-left cursor-pointer transition-all duration-500 ${
-                    isCenter
-                      ? `${animClass} w-[185px] sm:w-[245px] md:w-[270px] lg:w-[285px] shrink-0 z-20 scale-100 opacity-100 ring-2 ring-[#139A8B]/80 shadow-[0_14px_30px_rgba(9,19,21,0.22)] hover:scale-[1.03]`
-                      : "block w-[58px] sm:w-[155px] md:w-[195px] lg:w-[210px] shrink-0 z-10 scale-[0.9] opacity-60 hover:scale-[0.95] hover:opacity-90"
-                  }`}
-                >
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-20 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-                  />
+                />
 
-                  <img
-                    src={reel.image}
-                    alt={reel.title}
-                    className={`h-full w-full object-cover object-center transition-transform duration-700 ${
-                      isCenter ? "group-hover:scale-108" : "group-hover:scale-105"
-                    }`}
-                  />
+                {/* Top Badges */}
+                <div className="relative z-10 flex items-center justify-between gap-2 p-3.5 sm:p-4">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#091315]/80 px-3 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#F3E7D9]/80">
+                    <AlertCircle className="h-3 w-3 text-amber-400" />
+                    <span>{currentPair.before.tag}</span>
+                  </span>
 
-                  <div
-                    className="pointer-events-none absolute inset-0"
-                    style={{
-                      background:
-                        "linear-gradient(180deg, rgba(9,19,21,0.45) 0%, rgba(9,19,21,0.12) 38%, rgba(9,19,21,0.25) 62%, rgba(9,19,21,0.92) 100%)",
-                    }}
-                  />
+                  <span className="rounded-full bg-[#091315]/75 px-2.5 py-0.5 text-[10px] font-semibold text-[#F3E7D9]/70">
+                    {currentPair.clientLabel}
+                  </span>
+                </div>
+              </div>
 
-                  <div
-                    className={`relative z-10 items-center justify-between gap-2 p-2.5 sm:p-3.5 ${
-                      isCenter ? "flex" : "hidden sm:flex"
-                    }`}
-                  >
-                    <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-[#091315]/75 backdrop-blur-xs px-2 sm:px-2.5 py-0.5 text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-[#28E8D0]">
-                      <Film className="h-2.5 w-2.5" />
-                      <span>9:16 REEL</span>
-                    </span>
+              <div className="relative z-10 p-4 sm:p-5 pt-2 sm:pt-3">
+                <h3 className="text-base sm:text-lg lg:text-xl font-extrabold text-white/90 leading-snug">
+                  {currentPair.before.title}
+                </h3>
+                <p className="mt-1 text-xs sm:text-[13px] text-[#F3E7D9]/70 leading-relaxed">
+                  {currentPair.before.detail}
+                </p>
+              </div>
+            </div>
 
-                    <span className="rounded-full bg-[#091315]/75 backdrop-blur-xs px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold text-[#F3E7D9]/90">
-                      {reel.duration}
-                    </span>
-                  </div>
+            {/* CARD 2: AFTER */}
+            <div
+              onClick={() => setSelectedPair(currentPair)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ")
+                  setSelectedPair(currentPair);
+              }}
+              className="group relative flex flex-col justify-between rounded-[22px] sm:rounded-[26px] border-2 border-[#139A8B] bg-[#091315] text-[#F3E7D9] overflow-hidden shadow-[0_16px_36px_rgba(19,154,139,0.22)] transition-all duration-300 hover:scale-[1.01] hover:border-[#28E8D0] cursor-pointer"
+            >
+              {/* Subtle Sheen */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-20 -translate-x-full bg-gradient-to-r from-transparent via-[#28E8D0]/12 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+              />
 
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span
-                      className={`flex items-center justify-center rounded-full border-[1.5px] border-white/90 bg-[#091315]/60 text-white backdrop-blur-[2px] transition-all duration-300 ${
-                        isCenter
-                          ? "animate-reel-play h-11 w-11 sm:h-14 sm:w-14 group-hover:scale-110 group-hover:border-[#28E8D0] group-hover:bg-[#091315]/85"
-                          : "h-7 w-7 sm:h-10 sm:w-10 opacity-75 group-hover:scale-105"
-                      }`}
-                    >
-                      <Play className="h-3.5 w-3.5 sm:h-5 sm:w-5 fill-white translate-x-[1px]" />
-                    </span>
-                  </div>
+              <div className="relative h-44 sm:h-56 lg:h-64 w-full overflow-hidden bg-[#071113]">
+                <img
+                  src={currentPair.after.image}
+                  alt={currentPair.after.title}
+                  className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(9,19,21,0.45) 0%, rgba(9,19,21,0.12) 48%, rgba(9,19,21,0.94) 100%)",
+                  }}
+                />
 
-                  <div
-                    className={`relative z-10 mt-auto flex flex-col justify-end p-3 sm:p-4 ${
-                      isCenter
-                        ? "h-[calc(100%-44px)]"
-                        : "hidden sm:flex h-[calc(100%-44px)]"
-                    }`}
-                  >
-                    <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-[#28E8D0] truncate">
-                      {reel.client}
-                    </span>
-                    <h3 className="mt-0.5 text-xs sm:text-base font-extrabold text-white leading-snug line-clamp-2">
-                      {reel.title}
-                    </h3>
-                    <div className="mt-1.5 flex items-center justify-between text-[10px] text-[#F3E7D9]/70">
-                      <span>{reel.spec}</span>
-                      {isCenter && (
-                        <span className="font-semibold text-[#F3E7D9]">
-                          Preview Reel
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
+                {/* Top Badges */}
+                <div className="relative z-10 flex items-center justify-between gap-2 p-3.5 sm:p-4">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#28E8D0] px-3 py-1 text-[10px] sm:text-[11px] font-black uppercase tracking-[0.14em] text-[#091315] shadow-[0_0_16px_rgba(40,232,208,0.45)]">
+                    <Sparkles className="h-3 w-3" />
+                    <span>{currentPair.after.tag}</span>
+                  </span>
+
+                  <span className="rounded-full border border-[#28E8D0]/35 bg-[#091315]/80 px-2.5 py-0.5 text-[10px] font-bold text-[#28E8D0]">
+                    {currentPair.duration}
+                  </span>
+                </div>
+
+                {/* Center Play Pill */}
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <span className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-white/85 bg-[#091315]/65 text-white shadow-[0_0_22px_rgba(40,232,208,0.4)] transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#28E8D0] group-hover:text-[#091315]">
+                    <Play className="h-4 w-4 sm:h-5 sm:w-5 fill-current translate-x-[1px]" />
+                  </span>
+                </div>
+              </div>
+
+              <div className="relative z-10 p-4 sm:p-5 pt-2 sm:pt-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base sm:text-lg lg:text-xl font-extrabold text-white leading-snug">
+                    {currentPair.after.title}
+                  </h3>
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#28E8D0]" />
+                </div>
+                <p className="mt-1 text-xs sm:text-[13px] text-[#F3E7D9]/80 leading-relaxed">
+                  {currentPair.after.detail}
+                </p>
+              </div>
+            </div>
           </div>
 
+          {/* Next Button */}
           <button
             type="button"
             onClick={handleNext}
-            aria-label="Next reel"
-            className="flex h-8 w-8 sm:h-10 sm:w-10 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-full border border-[#091315]/40 bg-[#F6F1E7]/85 text-[#091315] hover:scale-105 hover:border-[#139A8B] hover:bg-[#091315] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
+            aria-label="Next transformation pair"
+            className="flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-[#091315]/35 bg-[#F6F1E7]/90 text-[#091315] shadow-sm hover:scale-105 hover:border-[#139A8B] hover:bg-[#091315] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
           >
-            <ChevronRight className="h-4 w-4 md:h-5 md:w-5 stroke-[2.2]" />
+            <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 stroke-[2.2]" />
           </button>
         </div>
 
         {/* Pagination Dots */}
-        <div className="mt-3 flex items-center justify-center gap-2">
-          {REEL_ITEMS.map((reel, idx) => {
+        <div className="mt-4 flex items-center justify-center gap-2">
+          {TRANSFORMATION_PAIRS.map((pair, idx) => {
             const isActive = idx === activeIndex;
             return (
               <button
-                key={reel.id}
+                key={pair.id}
                 type="button"
                 onClick={() => {
                   setSlideDir(idx >= activeIndex ? "next" : "prev");
                   setActiveIndex(idx);
                 }}
-                aria-label={`Go to ${reel.title}`}
+                aria-label={`View ${pair.clientLabel}`}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
                   isActive
                     ? "w-6 bg-[#139A8B]"
@@ -405,57 +426,73 @@ export default function Portfolio() {
         </div>
       </div>
 
-      {/* 9:16 Vertical Reel Preview Modal */}
-      {selectedReel && (
+      {/* Comparison Preview Modal */}
+      {selectedPair && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#091315]/85 backdrop-blur-sm p-4"
-          onClick={() => setSelectedReel(null)}
+          onClick={() => setSelectedPair(null)}
         >
           <div
-            className="relative w-full max-w-sm rounded-3xl border border-[#1DB9A5]/35 bg-[#091315] text-[#F3E7D9] overflow-hidden shadow-2xl"
+            className="relative w-full max-w-2xl rounded-3xl border border-[#1DB9A5]/40 bg-[#091315] text-[#F3E7D9] p-5 sm:p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-[9/14] w-full bg-black">
-              <img
-                src={selectedReel.image}
-                alt={selectedReel.title}
-                className="h-full w-full object-cover"
-              />
-              <div
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(9,19,21,0.35) 0%, rgba(9,19,21,0.15) 45%, rgba(9,19,21,0.95) 100%)",
-                }}
-              />
+            <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#28E8D0]">
+                  {selectedPair.clientLabel} • {selectedPair.duration}
+                </span>
+                <h3 className="text-lg sm:text-xl font-extrabold text-white">
+                  Before vs. After Transformation
+                </h3>
+              </div>
 
               <button
                 type="button"
-                onClick={() => setSelectedReel(null)}
-                aria-label="Close reel preview"
-                className="absolute top-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#091315]/80 text-white hover:text-[#28E8D0] transition cursor-pointer"
+                onClick={() => setSelectedPair(null)}
+                aria-label="Close comparison preview"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white hover:text-[#28E8D0] transition cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
+            </div>
 
-              <div className="relative z-10 flex h-full flex-col justify-end p-5">
-                <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#28E8D0]">
-                  <Smartphone className="h-3.5 w-3.5" />
-                  <span>{selectedReel.category}</span>
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="rounded-2xl border border-white/15 bg-white/[0.03] overflow-hidden">
+                <img
+                  src={selectedPair.before.image}
+                  alt={selectedPair.before.title}
+                  className="h-40 w-full object-cover grayscale contrast-75 brightness-75"
+                />
+                <div className="p-3.5">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">
+                    {selectedPair.before.tag}
+                  </span>
+                  <h4 className="mt-0.5 text-sm font-extrabold text-white">
+                    {selectedPair.before.title}
+                  </h4>
+                  <p className="mt-1 text-xs text-[#F3E7D9]/75">
+                    {selectedPair.before.detail}
+                  </p>
                 </div>
+              </div>
 
-                <h3 className="mt-1.5 text-xl font-extrabold text-white">
-                  {selectedReel.title}
-                </h3>
-
-                <p className="mt-1 text-xs font-semibold text-[#F3E7D9]/75">
-                  {selectedReel.client} • {selectedReel.duration} •{" "}
-                  {selectedReel.spec}
-                </p>
-
-                <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[#F3E7D9]/85">
-                  {selectedReel.summary}
-                </p>
+              <div className="rounded-2xl border border-[#28E8D0]/50 bg-[#07181B] overflow-hidden">
+                <img
+                  src={selectedPair.after.image}
+                  alt={selectedPair.after.title}
+                  className="h-40 w-full object-cover"
+                />
+                <div className="p-3.5">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#28E8D0]">
+                    {selectedPair.after.tag}
+                  </span>
+                  <h4 className="mt-0.5 text-sm font-extrabold text-white">
+                    {selectedPair.after.title}
+                  </h4>
+                  <p className="mt-1 text-xs text-[#F3E7D9]/80">
+                    {selectedPair.after.detail}
+                  </p>
+                </div>
               </div>
             </div>
           </div>

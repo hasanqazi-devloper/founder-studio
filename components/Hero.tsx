@@ -14,6 +14,7 @@ import {
 interface AnimatedStatValueProps {
   target: number;
   suffix?: string;
+  decimals?: number;
   startAnimation: boolean;
   duration?: number;
   className?: string;
@@ -23,6 +24,7 @@ interface AnimatedStatValueProps {
 function AnimatedStatValue({
   target,
   suffix = "+",
+  decimals = 0,
   startAnimation,
   duration = 1500,
   className = "",
@@ -45,6 +47,7 @@ function AnimatedStatValue({
 
     let frameId: number;
     let startTime: number | null = null;
+    const factor = Math.pow(10, decimals);
     setSettled(false);
 
     const step = (timestamp: number) => {
@@ -53,7 +56,10 @@ function AnimatedStatValue({
       const progress = Math.min(elapsed / duration, 1);
 
       const eased = 1 - Math.pow(1 - progress, 3);
-      const currentValue = Math.round(eased * target);
+      const currentValue =
+        decimals > 0
+          ? Math.round(eased * target * factor) / factor
+          : Math.round(eased * target);
       setCount(currentValue);
 
       if (progress < 1) {
@@ -66,7 +72,7 @@ function AnimatedStatValue({
 
     frameId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frameId);
-  }, [startAnimation, target, duration, textValue]);
+  }, [startAnimation, target, decimals, duration, textValue]);
 
   if (textValue) {
     return (
@@ -76,13 +82,16 @@ function AnimatedStatValue({
     );
   }
 
+  const formattedCount =
+    decimals > 0 ? count.toFixed(decimals) : count.toString();
+
   return (
     <span
       className={`inline-block tabular-nums transition-transform duration-300 ${
         settled ? "scale-100" : "scale-[1.04] text-[#28E8D0]"
       } ${className}`}
     >
-      {count}
+      {formattedCount}
       {suffix}
     </span>
   );
@@ -105,29 +114,50 @@ export default function Hero() {
       icon: Clapperboard,
       target: 3,
       suffix: "M+",
+      decimals: 0,
       label: "Views Generated",
       textValue: undefined,
     },
     {
       icon: Users,
-      target: 0,
-      suffix: "",
-      label: "Generated for Clients",
-      textValue: "Leads",
+      target: 1.6,
+      suffix: "M+",
+      decimals: 1,
+      label: "Interactions",
+      textValue: undefined,
     },
     {
       icon: Heart,
-      target: 0,
-      suffix: "",
-      label: "Stories you love",
-      textValue: "Stories",
+      target: 500,
+      suffix: "+",
+      decimals: 0,
+      label: "Videos Delivered",
+      textValue: undefined,
     },
   ];
 
   const mobileStats = [
-    { target: 3, suffix: "M+", label: "Views Generated", textValue: undefined },
-    { target: 0, suffix: "", label: "Generated for Clients", textValue: "Leads" },
-    { target: 0, suffix: "", label: "Stories you love", textValue: "Stories" },
+    {
+      target: 3,
+      suffix: "M+",
+      decimals: 0,
+      label: "Views Generated",
+      textValue: undefined,
+    },
+    {
+      target: 1.6,
+      suffix: "M+",
+      decimals: 1,
+      label: "Interactions",
+      textValue: undefined,
+    },
+    {
+      target: 500,
+      suffix: "+",
+      decimals: 0,
+      label: "Videos Delivered",
+      textValue: undefined,
+    },
   ];
 
   return (
@@ -357,6 +387,7 @@ export default function Hero() {
                   <AnimatedStatValue
                     target={item.target}
                     suffix={item.suffix}
+                    decimals={item.decimals}
                     startAnimation={statsVisible}
                     duration={1400 + idx * 200}
                     textValue={item.textValue}
@@ -383,6 +414,7 @@ export default function Hero() {
                     <AnimatedStatValue
                       target={item.target}
                       suffix={item.suffix}
+                      decimals={item.decimals}
                       startAnimation={statsVisible}
                       duration={1500 + idx * 220}
                       textValue={item.textValue}
