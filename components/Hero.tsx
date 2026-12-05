@@ -342,7 +342,7 @@ export default function Hero() {
 
               <div className="flex flex-row items-center gap-2.5 sm:gap-3.5 pt-1">
                 <a
-                  href="/kreative"
+                  href="#pricing"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F3E7D9] md:bg-gradient-to-r md:from-[#24d8c1] md:to-[#1DB9A5] px-4 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-[#091315] hover:brightness-105 active:scale-[0.99] transition shadow-[0_6px_24px_rgba(0,0,0,0.45)] md:shadow-[0_0_28px_rgba(29,185,165,0.35)] whitespace-nowrap"
                 >
                   <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4 md:hidden text-[#091315]" />
@@ -358,7 +358,7 @@ export default function Hero() {
                   <span className="flex h-5 w-5 items-center justify-center rounded-full border border-[#F3E7D9]/60 md:border-none md:bg-[#F3E7D9] text-[#F3E7D9] md:text-[#091315]">
                     <Play className="h-2.5 w-2.5 fill-current ml-0.5" />
                   </span>
-                  <span>Showreel</span>
+                  <span>Our Portfolio</span>
                 </a>
               </div>
             </div>

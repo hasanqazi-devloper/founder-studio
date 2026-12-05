@@ -7,7 +7,7 @@ const WHATSAPP_NUMBER = "923239869805";
 
 function getWhatsAppStudioHref(planName: string, actionLabel: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hi Founder Studio, I want to ${actionLabel.toLowerCase()} — ${planName}.`
+    `Hi Founder Studio, I want to ${actionLabel.toLowerCase()} — ${planName} (12 videos/month).`
   )}`;
 }
 
@@ -15,6 +15,7 @@ interface PricingPlan {
   id: string;
   name: string;
   tagline: string;
+  originalPrice: string;
   price: string;
   period: string;
   ctaLabel: string;
@@ -24,50 +25,49 @@ interface PricingPlan {
 
 const PRICING_PLANS: PricingPlan[] = [
   {
-    id: "shoot-at-studio",
+    id: "shoot-at-our-studio",
     name: "SHOOT AT OUR STUDIO",
-    tagline:
-      "You deserve to be found. Whether you want to shoot at our studio or build a content studio of your own, we're ready to help.",
-    price: "BAS AB SOCHNA BAND KARO.",
-    period: "BOOK YOUR SHOOT",
+    tagline: "Shoot at our fully-equipped studio • 12 videos/month",
+    originalPrice: "PKR 60,000",
+    price: "47,999 PKR.",
+    period: "12 VIDEOS / MONTH",
     ctaLabel: "BOOK YOUR SHOOT",
     features: [
-      "Gather your stories with you in weekly 1:1s and write scripts.",
-      "Lights, camera, action... and Ta-Da! We shoot your content.",
-      "You get videos ready to post.",
-      "From your first video to your next big campaign, we'll make it happen.",
+      "12 videos/month delivered ready to post",
+      "Shoot at our fully-equipped studio",
+      "Gather your stories with you in weekly 1:1s and write scripts",
+      "Lights, camera, action... and Ta-Da! We shoot & edit your content",
     ],
   },
   {
-    id: "build-your-studio",
-    name: "BUILD YOUR OWN STUDIO",
-    tagline:
-      "Whether you want to shoot at our studio or build a content studio of your own, we're ready to help.",
-    price: "BAS AB SOCHNA BAND KARO.",
-    period: "BUILD YOUR OWN STUDIO",
-    ctaLabel: "BUILD YOUR OWN STUDIO",
+    id: "office-with-our-equipment",
+    name: "AT YOUR OFFICE (WITH OUR EQUIPMENT)",
+    tagline: "We shoot at your office with our complete setup • 12 videos/month",
+    originalPrice: "PKR 50,000",
+    price: "39,999 PKR.",
+    period: "12 VIDEOS / MONTH",
+    ctaLabel: "BOOK YOUR SHOOT",
     popular: true,
     features: [
-      "01. DISCOVER — We understand the content you want to create.",
-      "02. Scripting — We write scripts that communicate your story.",
-      "03. PRODUCE — Lights, camera, action, TA-DA!",
-      "04. EDIT — We turn raw footage into polished, engaging videos.",
-      "05. DELIVER — Your videos are ready to publish.",
+      "12 videos/month delivered ready to post",
+      "We shoot at your office with our complete setup",
+      "Gather your stories with you in weekly 1:1s and write scripts",
+      "Lights, camera, action... and Ta-Da! We shoot & edit your content",
     ],
   },
   {
-    id: "founder-led-growth",
-    name: "FOUNDER-LED CAMPAIGN",
-    tagline:
-      "We help founders tell their stories through founder-led content and overcome their fear of the camera.",
-    price: "3M+ VIEWS",
-    period: "STORIES YOU LOVE",
+    id: "office-with-your-equipment",
+    name: "AT YOUR OFFICE (WITH YOUR EQUIPMENT)",
+    tagline: "We shoot at your office using your equipment • 12 videos/month",
+    originalPrice: "PKR 40,000",
+    price: "31,999 PKR.",
+    period: "12 VIDEOS / MONTH",
     ctaLabel: "BOOK YOUR SHOOT",
     features: [
-      "Your journey, struggles, ideas, and the value behind your business deserve to be found.",
-      "Show the world what you have to offer in your own story.",
-      "Leads generated for clients through consistent founder-led content.",
-      "Built for founders who want to build, create, and scale.",
+      "12 videos/month delivered ready to post",
+      "We shoot at your office using your equipment",
+      "Gather your stories with you in weekly 1:1s and write scripts",
+      "Lights, camera, action... and Ta-Da! We shoot & edit your content",
     ],
   },
 ];
@@ -76,7 +76,7 @@ export default function PricingSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [openMobilePlan, setOpenMobilePlan] = useState<string | null>(
-    "build-your-studio"
+    "office-with-our-equipment"
   );
 
   useEffect(() => {
@@ -151,17 +151,18 @@ export default function PricingSection() {
         <div>
           <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/85 mb-2">
             <span className="h-[2px] w-4 bg-[#28E8D0]" />
-            <span>BAS AB SOCHNA BAND KARO.</span>
+            <span>VIDEO CONTENT CREATION SERVICE PACKAGE • 12 VIDEOS/MONTH</span>
           </div>
 
           <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12] text-white">
-            You deserve to be found.{" "}
-            <span className="text-[#28E8D0]">We&apos;re ready to help.</span>
+            12 Videos/Month Packages.{" "}
+            <span className="text-[#28E8D0]">BAS AB SOCHNA BAND KARO.</span>
           </h2>
 
           <p className="mt-2.5 max-w-2xl text-xs sm:text-sm text-[#F3E7D9]/75 leading-relaxed">
-            Whether you want to shoot at our studio or build a content studio of
-            your own, we&apos;re ready to help.
+            You deserve to be found. Choose between shooting at our fully-equipped
+            studio or having us shoot at your office with our complete setup or
+            your equipment.
           </p>
         </div>
 
@@ -225,8 +226,11 @@ export default function PricingSection() {
                       {plan.tagline}
                     </p>
 
-                    <div className="mt-3.5 flex flex-wrap items-baseline gap-2">
-                      <span className="text-lg font-extrabold text-white tracking-tight">
+                    <div className="mt-3 flex flex-wrap items-baseline gap-2">
+                      <span className="text-xs line-through text-[#F3E7D9]/55">
+                        {plan.originalPrice}
+                      </span>
+                      <span className="text-xl font-black text-white tracking-tight">
                         {plan.price}
                       </span>
                       <span className="text-xs font-semibold text-[#28E8D0]">
@@ -312,17 +316,22 @@ export default function PricingSection() {
                     {plan.name}
                   </h3>
 
-                  <p className="mt-2 text-xs leading-[1.52] text-[#F3E7D9]/70 min-h-[60px]">
+                  <p className="mt-2 text-xs leading-[1.52] text-[#F3E7D9]/70 min-h-[48px]">
                     {plan.tagline}
                   </p>
 
-                  <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <span className="text-lg lg:text-xl font-black text-white tracking-tight transition-transform duration-300 group-hover:scale-[1.03]">
-                      {plan.price}
-                    </span>
-                    <span className="text-[11px] font-bold tracking-wider uppercase text-[#28E8D0]">
-                      {plan.period}
-                    </span>
+                  <div className="mt-4 pt-3 border-t border-white/10">
+                    <div className="text-xs line-through text-[#F3E7D9]/55">
+                      {plan.originalPrice}
+                    </div>
+                    <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <span className="text-2xl lg:text-[26px] font-black text-white tracking-tight transition-transform duration-300 group-hover:scale-[1.03]">
+                        {plan.price}
+                      </span>
+                      <span className="text-[11px] font-bold tracking-wider uppercase text-[#28E8D0]">
+                        {plan.period}
+                      </span>
+                    </div>
                   </div>
 
                   <ul className="mt-4 space-y-2">

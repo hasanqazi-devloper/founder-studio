@@ -78,6 +78,16 @@ export default function Navbar() {
 
         {/* Right CTA & Mobile-Only Hamburger Button */}
         <div className="flex items-center gap-2.5 sm:gap-3">
+          <Link
+            href="/kreative"
+            className="hidden sm:inline-flex items-baseline gap-1.5 rounded-full border border-[#28E8D0]/45 bg-[#0E1C1F]/90 px-4 py-2 text-xs font-bold text-[#F3E7D9] hover:border-[#28E8D0] hover:text-[#28E8D0] hover:scale-[1.04] active:scale-[0.98] transition-all duration-200 whitespace-nowrap"
+          >
+            <span>Kreative</span>
+            <span className="text-[10px] font-medium text-[#F3E7D9]/70">
+              by founderstudio
+            </span>
+          </Link>
+
           <a
             href={WHATSAPP_HREF}
             target="_blank"
@@ -113,12 +123,24 @@ export default function Navbar() {
               {item.label}
             </Link>
           ))}
+
+          <Link
+            href="/kreative"
+            onClick={() => setMenuOpen(false)}
+            className="mt-2 flex w-full items-baseline justify-center gap-1.5 rounded-full border border-[#28E8D0]/45 bg-[#0E1C1F] px-4 py-2.5 text-sm font-bold text-[#F3E7D9] hover:border-[#28E8D0] hover:text-[#28E8D0] transition-colors"
+          >
+            <span>Kreative</span>
+            <span className="text-[11px] font-medium text-[#F3E7D9]/70">
+              by founderstudio
+            </span>
+          </Link>
+
           <a
             href={WHATSAPP_HREF}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#1DB9A5] px-4 py-3 text-sm font-bold text-[#091315] hover:bg-[#24d1ba] transition-colors"
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#1DB9A5] px-4 py-3 text-sm font-bold text-[#091315] hover:bg-[#24d1ba] transition-colors"
           >
             <span>Book a Shoot</span>
             <ArrowUpRight className="h-4 w-4" />

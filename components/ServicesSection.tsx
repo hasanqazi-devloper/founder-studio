@@ -5,7 +5,6 @@ import {
   PenTool,
   Camera,
   Scissors,
-  ArrowUpRight,
 } from "lucide-react";
 
 interface ServiceItem {
@@ -235,20 +234,11 @@ export default function Services() {
                     </span>
                   </div>
 
-                  {/* Bottom Title + Arrow + Subtitle */}
+                  {/* Bottom Title + Subtitle */}
                   <div className="relative z-10">
-                    <div className="flex items-center justify-between gap-1.5">
-                      <h3 className="text-[13.5px] sm:text-xl lg:text-[22px] font-extrabold text-white leading-tight tracking-tight group-hover:text-[#28E8D0] transition-colors">
-                        {item.title}
-                      </h3>
-                      <ArrowUpRight
-                        className={`h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                          item.accent === "amber"
-                            ? "text-amber-400"
-                            : "text-[#28E8D0]"
-                        }`}
-                      />
-                    </div>
+                    <h3 className="text-[13.5px] sm:text-xl lg:text-[22px] font-extrabold text-white leading-tight tracking-tight group-hover:text-[#28E8D0] transition-colors">
+                      {item.title}
+                    </h3>
                     <p className="mt-1 sm:mt-1.5 text-[10px] sm:text-xs lg:text-sm leading-[1.32] sm:leading-[1.45] text-[#F3E7D9]/75 line-clamp-2 max-w-md">
                       {item.subtitle}
                     </p>

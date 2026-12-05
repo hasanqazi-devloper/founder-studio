@@ -2,126 +2,39 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
-interface ClientBrand {
+interface ClientLogoItem {
   id: string;
   name: string;
-  renderMark: () => React.ReactNode;
+  image: string;
 }
 
-const CLIENT_BRANDS: ClientBrand[] = [
+const CLIENT_LOGOS: ClientLogoItem[] = [
   {
-    id: "cheema-properties",
-    name: "Cheema Properties",
-    renderMark: () => (
-      <div className="flex items-center gap-3.5 text-[#F3E7D9] transition-transform duration-300 group-hover:scale-105">
-        <svg
-          viewBox="0 0 36 36"
-          fill="none"
-          className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 text-[#28E8D0] transition-transform duration-300 group-hover:scale-110"
-        >
-          <path
-            d="M18 4L31 11.5V24.5L18 32L5 24.5V11.5L18 4Z"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M12 25V16.5L18 12.5L24 16.5V25"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <rect
-            x="15.5"
-            y="19"
-            width="5"
-            height="6"
-            stroke="currentColor"
-            strokeWidth="1.8"
-          />
-        </svg>
-        <div className="text-left leading-[1.12]">
-          <div className="text-base sm:text-xl font-extrabold tracking-tight text-white">
-            Cheema
-          </div>
-          <div className="text-xs sm:text-sm font-medium text-[#F3E7D9]/75">
-            Properties
-          </div>
-        </div>
-      </div>
-    ),
+    id: "bb-associates",
+    name: "B&B Associates",
+    image: "/b&b.png",
   },
   {
-    id: "harmain-foods",
-    name: "Harmain Foods",
-    renderMark: () => (
-      <div className="flex items-center gap-3.5 text-[#F3E7D9] transition-transform duration-300 group-hover:scale-105">
-        <svg
-          viewBox="0 0 36 36"
-          fill="none"
-          className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 text-[#28E8D0] transition-transform duration-300 group-hover:scale-110"
-        >
-          <path
-            d="M18 28V9M18 14C14 14 11 11 10 8C13.5 8.5 16.5 10.5 18 14ZM18 14C22 14 25 11 26 8C22.5 8.5 19.5 10.5 18 14ZM18 20C13 20 9.5 17.5 8 15C12 15 15.5 16.8 18 20ZM18 20C23 20 26.5 17.5 28 15C24 15 20.5 16.8 18 20ZM18 25C14.5 25 12 23.2 10.5 21.5C13.5 21.5 16 22.8 18 25ZM18 25C21.5 25 24 23.2 25.5 21.5C22.5 21.5 20 22.8 18 25Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <div className="text-left leading-[1.12]">
-          <div className="text-base sm:text-xl font-extrabold tracking-tight text-white">
-            Harmain
-          </div>
-          <div className="text-xs sm:text-sm font-medium text-[#F3E7D9]/75">
-            Foods
-          </div>
-        </div>
-      </div>
-    ),
+    id: "ideas-marketing",
+    name: "Ideas Marketing",
+    image: "/ideas.png",
   },
   {
-    id: "hairganic",
-    name: "Hairganic",
-    renderMark: () => (
-      <div className="inline-flex items-start text-white transition-transform duration-300 group-hover:scale-105">
-        <span className="text-xl sm:text-2xl font-bold tracking-tight">
-          Hairganic
-        </span>
-        <span className="ml-0.5 text-xs font-bold text-[#28E8D0]">®</span>
-      </div>
-    ),
+    id: "linkedin-school",
+    name: "LinkedIn School",
+    image: "/linekdin-school.png",
   },
   {
-    id: "roxispice",
-    name: "ROXISPICE",
-    renderMark: () => (
-      <div className="inline-flex items-start text-white transition-transform duration-300 group-hover:scale-105">
-        <span className="text-lg sm:text-2xl font-extrabold tracking-[0.14em] uppercase">
-          ROXISPICE
-        </span>
-        <span className="ml-0.5 text-xs font-bold text-[#28E8D0]">®</span>
-      </div>
-    ),
-  },
-  {
-    id: "gobis",
-    name: "GOBI'S",
-    renderMark: () => (
-      <div className="inline-flex items-start text-white transition-transform duration-300 group-hover:scale-105">
-        <span className="text-xl sm:text-2xl font-black tracking-[0.06em] uppercase">
-          GOBI&apos;S
-        </span>
-        <span className="ml-0.5 text-xs font-bold text-[#28E8D0]">®</span>
-      </div>
-    ),
+    id: "dot-properties",
+    name: "dot.properties",
+    image: "/dot-property.png",
   },
 ];
 
 export default function ClientsSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [headerVisible, setHeaderVisible] = useState(false);
-  const repeatedBrands = [...CLIENT_BRANDS, ...CLIENT_BRANDS, ...CLIENT_BRANDS];
+  const repeatedLogos = [...CLIENT_LOGOS, ...CLIENT_LOGOS, ...CLIENT_LOGOS];
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -228,17 +141,17 @@ export default function ClientsSection() {
           />
 
           <div className="client-marquee-track items-center py-0.5">
-            {repeatedBrands.map((brand, idx) => (
+            {repeatedLogos.map((item, idx) => (
               <div
-                key={`${brand.id}-${idx}`}
+                key={`${item.id}-${idx}`}
                 className="flex items-center shrink-0"
               >
-                <div className="group relative flex items-center justify-center px-6 sm:px-9 lg:px-11 py-2.5 rounded-2xl border border-white/[0.07] bg-white/[0.03] overflow-hidden hover:scale-[1.06] hover:border-[#28E8D0]/55 hover:bg-white/[0.07] hover:shadow-[0_10px_28px_rgba(40,232,208,0.16)] transition-all duration-300">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#28E8D0]/10 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                <div className="group relative flex h-16 sm:h-20 w-36 sm:w-44 items-center justify-center px-4 py-2.5 rounded-2xl border border-white/15 bg-white/95 overflow-hidden hover:scale-[1.05] hover:border-[#28E8D0] hover:shadow-[0_10px_28px_rgba(40,232,208,0.2)] transition-all duration-300">
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                   />
-                  <div className="relative z-10">{brand.renderMark()}</div>
                 </div>
 
                 <span
