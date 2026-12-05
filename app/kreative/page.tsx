@@ -27,6 +27,10 @@ function getWhatsAppBuildHref(contextLabel: string) {
   )}`;
 }
 
+function publicAsset(filename: string) {
+  return encodeURI(`/${filename}`);
+}
+
 interface ProblemItem {
   title: string;
   desc: string;
@@ -75,28 +79,28 @@ const PROBLEMS: ProblemItem[] = [
   {
     title: "EXPENSIVE GEAR",
     desc: "You think great content needs expensive cameras.",
-    image: "/Cinematic iPhone Filming Rig in Teal Smoke.png",
+    image: publicAsset("Cinematic Camera Rig in Teal and Amber.png"),
     icon: DollarSign,
     variant: "light",
   },
   {
     title: "NO TIME",
     desc: "You believe content takes hours every week.",
-    image: "/iphone-shooting.png",
+    image: publicAsset("Timeless Teal and Amber Desk Still Life.png"),
     icon: Clock,
     variant: "teal",
   },
   {
     title: "SELF-DOUBT",
     desc: "You think your stories aren't worth sharing.",
-    image: "/contant-writing.png",
+    image: publicAsset("Thoughtful Podcaster in Teal-Amber Studio.png"),
     icon: HelpCircle,
     variant: "amber",
   },
   {
     title: "OVERTHINKING",
     desc: "You keep waiting for the perfect take.",
-    image: "/photoshot.png",
+    image: publicAsset("Cinematic Filmmaker’s Storyboard Desk.png"),
     icon: Brain,
     variant: "light",
   },
@@ -106,28 +110,28 @@ const SOLUTION_STEPS: SolutionStep[] = [
   {
     title: "CAMERA IN HAND",
     desc: "Your phone is all you need to start.",
-    image: "/iphone-shooting.png",
+    image: publicAsset("Cinematic Smartphone Filming Setup.png"),
     icon: Smartphone,
     accent: "teal",
   },
   {
     title: "STUDIO AT YOUR PLACE",
     desc: "We set up your studio, so you save time.",
-    image: "/photoshot.png",
+    image: publicAsset("Cozy Creator Studio Workspace.png"),
     icon: Home,
     accent: "amber",
   },
   {
     title: "YOUR STORY MATTERS",
     desc: "Your audience wants to hear you.",
-    image: "/contant-writing.png",
+    image: publicAsset("Modern Creator Studio Setup.png"),
     icon: Sparkles,
     accent: "teal",
   },
   {
     title: "START BEFORE READY",
     desc: "Stop waiting. Start creating today.",
-    image: "/Cinematic Smartphone Filming Rig Studio.png",
+    image: publicAsset("Cinematic Creator Studio Setup.png"),
     icon: Rocket,
     accent: "amber",
   },
@@ -395,7 +399,7 @@ export default function FunnelPage() {
               className="group relative aspect-video w-full rounded-[14px] sm:rounded-[22px] bg-[#071113] overflow-hidden cursor-pointer flex items-center justify-center"
             >
               <img
-                src="/Cinematic Smartphone Filming Rig Studio.png"
+                src={publicAsset("Cinematic Creator Studio Setup.png")}
                 alt="KREATIV by founderstudio Preview"
                 className="h-full w-full object-cover object-center opacity-75 transition-transform duration-700 group-hover:scale-105"
               />
@@ -466,7 +470,7 @@ export default function FunnelPage() {
             </h2>
           </div>
 
-          {/* 2-Column Alternating Cards Grid with Images (No Card Numbering) */}
+          {/* 2-Column Alternating Cards Grid with Images */}
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
             {PROBLEMS.map((item) => {
               const Icon = item.icon;
@@ -572,7 +576,7 @@ export default function FunnelPage() {
             </h2>
           </div>
 
-          {/* 4 Solution Cards with Images (No Card Numbering) */}
+          {/* 4 Solution Cards with Images */}
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {SOLUTION_STEPS.map((step) => {
               const StepIcon = step.icon;
@@ -975,7 +979,7 @@ export default function FunnelPage() {
 
             <div className="mt-4 aspect-video w-full rounded-xl bg-black overflow-hidden relative flex flex-col items-center justify-center text-center p-6 border border-white/10">
               <img
-                src="/Cinematic Smartphone Filming Rig Studio.png"
+                src={publicAsset("Cinematic Creator Studio Setup.png")}
                 alt="VSL Video Frame"
                 className="absolute inset-0 h-full w-full object-cover opacity-40"
               />

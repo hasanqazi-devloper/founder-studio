@@ -257,7 +257,7 @@ export default function Footer() {
             </a>
             <span className="text-white/25">|</span>
             <a
-              href="/terms-of-service"
+              href="/terms"
               className="hover:text-white transition-colors"
             >
               Terms of Service
