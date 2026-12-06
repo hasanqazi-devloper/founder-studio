@@ -10,6 +10,7 @@ import {
 
 interface ReelSlot {
   label: string;
+  tag: string;
   youtubeUrl: string;
 }
 
@@ -62,11 +63,13 @@ const TRANSFORMATION_REELS: TransformationReelPair[] = [
     orderNumber: "01",
     clientName: "Junaid",
     without: {
-      label: "Before",
+      label: "Without Founderstudio",
+      tag: "Before",
       youtubeUrl: "https://youtube.com/shorts/w54PDQIKtzs",
     },
     withFounderStudio: {
       label: "With Founderstudio",
+      tag: "After",
       youtubeUrl: "https://youtube.com/shorts/XHpL5dzKzRA",
     },
   },
@@ -75,11 +78,13 @@ const TRANSFORMATION_REELS: TransformationReelPair[] = [
     orderNumber: "02",
     clientName: "Cheema",
     without: {
-      label: "Before",
+      label: "Without Founderstudio",
+      tag: "Before",
       youtubeUrl: "",
     },
     withFounderStudio: {
       label: "With Founderstudio",
+      tag: "After",
       youtubeUrl: "",
     },
   },
@@ -88,11 +93,13 @@ const TRANSFORMATION_REELS: TransformationReelPair[] = [
     orderNumber: "03",
     clientName: "Imran",
     without: {
-      label: "Before",
+      label: "Without Founderstudio",
+      tag: "Before",
       youtubeUrl: "https://youtube.com/shorts/zzHwvu2GrOw?feature=share",
     },
     withFounderStudio: {
       label: "With Founderstudio",
+      tag: "After",
       youtubeUrl: "https://youtube.com/shorts/om-3iHdfJF8?feature=share",
     },
   },
@@ -101,11 +108,13 @@ const TRANSFORMATION_REELS: TransformationReelPair[] = [
     orderNumber: "04",
     clientName: "Baseema",
     without: {
-      label: "Before",
+      label: "Without Founderstudio",
+      tag: "Before",
       youtubeUrl: "https://youtube.com/shorts/h9hsB6nJNo4?feature=share",
     },
     withFounderStudio: {
       label: "With Founderstudio",
+      tag: "After",
       youtubeUrl: "https://youtube.com/shorts/II0tnNKqoeA",
     },
   },
@@ -259,7 +268,7 @@ export default function Portfolio() {
           isVisible ? "animate-section-up" : "opacity-0"
         }`}
       >
-        {/* Clean Centered Header (Matches Other Sections) */}
+        {/* Clean Centered Header */}
         <div className="text-center max-w-xl mx-auto">
           <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#091315]/75 mb-1.5">
             <span className="h-[1.5px] w-4 bg-[#139A8B]" />
@@ -293,7 +302,7 @@ export default function Portfolio() {
           ))}
         </div>
 
-        {/* Sleek 2-Card Reels Comparison */}
+        {/* Mobile Top-Bottom / Desktop Side-by-Side Reels */}
         <div
           className="mt-5 flex items-center justify-center gap-2 sm:gap-4"
           onTouchStart={handleTouchStart}
@@ -309,28 +318,31 @@ export default function Portfolio() {
             <ChevronLeft className="h-4 w-4" />
           </button>
 
-          {/* 2 Sleek Cards */}
+          {/* 1 Col (Top-Bottom) on Mobile, 2 Cols (Side-by-Side) on md+ */}
           <div
             key={`${currentPair.id}-${activeIndex}`}
-            className={`${animClass} grid flex-1 max-w-[540px] grid-cols-2 gap-3 sm:gap-5`}
+            className={`${animClass} grid flex-1 max-w-[310px] sm:max-w-[560px] grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5`}
           >
-            {/* LEFT SLEEK CARD */}
-            <div className="flex flex-col rounded-2xl border border-[#091315]/12 bg-[#FAF7F2]/90 p-2 sm:p-2.5 shadow-[0_6px_20px_rgba(9,19,21,0.06)]">
-              <div className="pb-1.5 px-1 flex items-center justify-between">
-                <span className="text-[11px] sm:text-xs font-semibold text-[#091315]/70">
+            {/* FIRST / LEFT SLEEK CARD */}
+            <div className="flex flex-col rounded-2xl border border-[#091315]/15 bg-[#FAF7F2]/95 p-2.5 sm:p-3 shadow-[0_6px_20px_rgba(9,19,21,0.06)]">
+              <div className="pb-2 px-1 flex items-center justify-between gap-2 border-b border-[#091315]/10 mb-2">
+                <h3 className="text-sm sm:text-[15px] font-bold tracking-tight text-[#091315]">
                   {currentPair.without.label}
+                </h3>
+                <span className="rounded-full bg-[#091315]/8 px-2.5 py-0.5 text-[10px] font-semibold text-[#091315]/75 shrink-0">
+                  {currentPair.without.tag}
                 </span>
               </div>
 
               <div className="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#091315] relative">
                 {!withoutEmbedSrc ? (
-                  <div className="flex h-full w-full items-center justify-center p-3 text-center text-[11px] text-[#F3E7D9]/60">
+                  <div className="flex h-full w-full items-center justify-center p-3 text-center text-xs text-[#F3E7D9]/60">
                     <span>Coming soon</span>
                   </div>
                 ) : playingKeys[leftKey] ? (
                   <iframe
                     src={withoutEmbedSrc}
-                    title={`${currentPair.clientName} — Before`}
+                    title={`${currentPair.clientName} — Without Founderstudio`}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
                     className="h-full w-full"
@@ -339,36 +351,39 @@ export default function Portfolio() {
                   <button
                     type="button"
                     onClick={() => triggerPlay(leftKey)}
-                    aria-label={`Play ${currentPair.clientName} before reel`}
+                    aria-label={`Play ${currentPair.clientName} without founderstudio reel`}
                     className="group relative h-full w-full flex items-center justify-center cursor-pointer overflow-hidden"
                   >
                     {withoutPoster && (
                       <img
                         src={withoutPoster}
-                        alt={`${currentPair.clientName} before`}
+                        alt={`${currentPair.clientName} without founderstudio`}
                         className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       />
                     )}
                     <div className="pointer-events-none absolute inset-0 bg-black/15" />
-                    <span className="relative z-10 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-[#091315]/80 text-white backdrop-blur-xs transition-transform duration-200 group-hover:scale-110">
-                      <Play className="h-4 w-4 sm:h-5 sm:w-5 fill-current translate-x-[1px]" />
+                    <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-[#091315]/85 text-white backdrop-blur-xs transition-transform duration-200 group-hover:scale-110">
+                      <Play className="h-5 w-5 fill-current translate-x-[1px]" />
                     </span>
                   </button>
                 )}
               </div>
             </div>
 
-            {/* RIGHT SLEEK CARD */}
-            <div className="flex flex-col rounded-2xl border border-[#139A8B]/45 bg-[#FAF7F2]/95 p-2 sm:p-2.5 shadow-[0_8px_24px_rgba(19,154,139,0.12)]">
-              <div className="pb-1.5 px-1 flex items-center justify-between">
-                <span className="text-[11px] sm:text-xs font-semibold text-[#139A8B]">
+            {/* SECOND / RIGHT SLEEK CARD */}
+            <div className="flex flex-col rounded-2xl border border-[#139A8B]/50 bg-[#FAF7F2] p-2.5 sm:p-3 shadow-[0_8px_24px_rgba(19,154,139,0.14)]">
+              <div className="pb-2 px-1 flex items-center justify-between gap-2 border-b border-[#139A8B]/20 mb-2">
+                <h3 className="text-sm sm:text-[15px] font-bold tracking-tight text-[#091315]">
                   {currentPair.withFounderStudio.label}
+                </h3>
+                <span className="rounded-full bg-[#139A8B]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#0F766E] shrink-0">
+                  {currentPair.withFounderStudio.tag}
                 </span>
               </div>
 
               <div className="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#091315] relative">
                 {!withEmbedSrc ? (
-                  <div className="flex h-full w-full items-center justify-center p-3 text-center text-[11px] text-[#F3E7D9]/60">
+                  <div className="flex h-full w-full items-center justify-center p-3 text-center text-xs text-[#F3E7D9]/60">
                     <span>Coming soon</span>
                   </div>
                 ) : playingKeys[rightKey] ? (
@@ -383,7 +398,7 @@ export default function Portfolio() {
                   <button
                     type="button"
                     onClick={() => triggerPlay(rightKey)}
-                    aria-label={`Play ${currentPair.clientName} after reel`}
+                    aria-label={`Play ${currentPair.clientName} with founderstudio reel`}
                     className="group relative h-full w-full flex items-center justify-center cursor-pointer overflow-hidden"
                   >
                     {withPoster && (
@@ -394,8 +409,8 @@ export default function Portfolio() {
                       />
                     )}
                     <div className="pointer-events-none absolute inset-0 bg-black/10" />
-                    <span className="relative z-10 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-[#139A8B] text-white shadow-md transition-transform duration-200 group-hover:scale-110">
-                      <Play className="h-4 w-4 sm:h-5 sm:w-5 fill-current translate-x-[1px]" />
+                    <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-[#139A8B] text-white shadow-md transition-transform duration-200 group-hover:scale-110">
+                      <Play className="h-5 w-5 fill-current translate-x-[1px]" />
                     </span>
                   </button>
                 )}
