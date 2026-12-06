@@ -118,11 +118,11 @@ export default function ClientsSection() {
             headerVisible ? "animate-client-header" : "opacity-0"
           }`}
         >
-          <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/85 mb-1.5">
+          {/* <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/85 mb-1.5">
             <span className="h-[2px] w-4 bg-[#1DB9A5]" />
             <span>COLLABORATED WITH • WE MAKE THE SHOW</span>
             <span className="h-[2px] w-4 bg-[#1DB9A5]" />
-          </div>
+          </div> */}
 
           <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12] text-[#F3E7D9]">
             Collaborated with{" "}

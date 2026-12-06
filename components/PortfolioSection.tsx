@@ -5,13 +5,10 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
-  AlertCircle,
-  ExternalLink,
+  Play,
 } from "lucide-react";
 
 interface ReelSlot {
-  heading: string;
   label: string;
   youtubeUrl: string;
 }
@@ -24,7 +21,7 @@ interface TransformationReelPair {
   withFounderStudio: ReelSlot;
 }
 
-function getYouTubeEmbedUrl(url: string): string {
+function getYouTubeId(url: string): string {
   const trimmed = url.trim();
   if (!trimmed) return "";
 
@@ -32,80 +29,83 @@ function getYouTubeEmbedUrl(url: string): string {
     const parsed = new URL(trimmed);
     const parts = parsed.pathname.split("/").filter(Boolean);
     const shortsIdx = parts.indexOf("shorts");
-    let videoId = "";
 
     if (shortsIdx !== -1 && parts[shortsIdx + 1]) {
-      videoId = parts[shortsIdx + 1];
-    } else if (parsed.hostname.includes("youtu.be") && parts[0]) {
-      videoId = parts[0];
-    } else {
-      videoId = parsed.searchParams.get("v") || "";
+      return parts[shortsIdx + 1];
     }
-
-    return videoId ? `https://www.youtube.com/embed/${videoId}?rel=0` : "";
+    if (parsed.hostname.includes("youtu.be") && parts[0]) {
+      return parts[0];
+    }
+    return parsed.searchParams.get("v") || "";
   } catch {
     return "";
   }
 }
 
+function getYouTubeEmbedUrl(url: string, autoplay = true): string {
+  const videoId = getYouTubeId(url);
+  if (!videoId) return "";
+  return `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3${
+    autoplay ? "&autoplay=1" : ""
+  }`;
+}
+
+function getYouTubePosterUrl(url: string): string {
+  const videoId = getYouTubeId(url);
+  if (!videoId) return "";
+  return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+}
+
 const TRANSFORMATION_REELS: TransformationReelPair[] = [
   {
     id: "junaid",
-    orderNumber: "1)",
+    orderNumber: "01",
     clientName: "Junaid",
     without: {
-      heading: "Without Founderstudio",
-      label: "Before Reel",
+      label: "Before",
       youtubeUrl: "https://youtube.com/shorts/w54PDQIKtzs",
     },
     withFounderStudio: {
-      heading: "With Founderstudio",
-      label: "After Reel",
+      label: "With Founderstudio",
       youtubeUrl: "https://youtube.com/shorts/XHpL5dzKzRA",
     },
   },
   {
     id: "cheema",
-    orderNumber: "2)",
+    orderNumber: "02",
     clientName: "Cheema",
     without: {
-      heading: "Without Founderstudio",
-      label: "Before Reel",
+      label: "Before",
       youtubeUrl: "",
     },
     withFounderStudio: {
-      heading: "With Founderstudio",
-      label: "After Reel",
+      label: "With Founderstudio",
       youtubeUrl: "",
     },
   },
   {
     id: "imran",
-    orderNumber: "3)",
+    orderNumber: "03",
     clientName: "Imran",
     without: {
-      heading: "Without Founderstudio",
-      label: "Before Reel",
+      label: "Before",
       youtubeUrl: "https://youtube.com/shorts/zzHwvu2GrOw?feature=share",
     },
     withFounderStudio: {
-      heading: "With Founderstudio",
-      label: "After Reel",
+      label: "With Founderstudio",
       youtubeUrl: "https://youtube.com/shorts/om-3iHdfJF8?feature=share",
     },
   },
   {
     id: "baseema",
-    orderNumber: "4)",
+    orderNumber: "04",
     clientName: "Baseema",
     without: {
-      heading: "Without Founderstudio",
-      label: "Before Reel",
+      label: "Before",
       youtubeUrl: "https://youtube.com/shorts/h9hsB6nJNo4?feature=share",
     },
     withFounderStudio: {
-      heading: "With Founderstudio",
-      label: "After Reel",
+      label: "With Founderstudio",
       youtubeUrl: "https://youtube.com/shorts/II0tnNKqoeA",
     },
   },
@@ -117,6 +117,7 @@ export default function Portfolio() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [slideDir, setSlideDir] = useState<"next" | "prev">("next");
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [playingKeys, setPlayingKeys] = useState<Record<string, boolean>>({});
 
   const total = TRANSFORMATION_REELS.length;
   const currentPair = TRANSFORMATION_REELS[activeIndex];
@@ -164,25 +165,41 @@ export default function Portfolio() {
     setTouchStartX(null);
   };
 
+  const triggerPlay = (slotKey: string) => {
+    setPlayingKeys((prev) => ({ ...prev, [slotKey]: true }));
+  };
+
   const animClass =
     slideDir === "next" ? "animate-pair-next" : "animate-pair-prev";
 
-  const withoutEmbedSrc = getYouTubeEmbedUrl(currentPair.without.youtubeUrl);
-  const withEmbedSrc = getYouTubeEmbedUrl(
+  const leftKey = `${currentPair.id}-without`;
+  const rightKey = `${currentPair.id}-with`;
+
+  const withoutPoster = getYouTubePosterUrl(currentPair.without.youtubeUrl);
+  const withPoster = getYouTubePosterUrl(
     currentPair.withFounderStudio.youtubeUrl
+  );
+
+  const withoutEmbedSrc = getYouTubeEmbedUrl(
+    currentPair.without.youtubeUrl,
+    true
+  );
+  const withEmbedSrc = getYouTubeEmbedUrl(
+    currentPair.withFounderStudio.youtubeUrl,
+    true
   );
 
   return (
     <section
       ref={sectionRef}
       id="portfolio"
-      className="relative w-full bg-[#F2EDE4] text-[#091315] py-6 sm:py-8 lg:py-10 overflow-hidden"
+      className="relative w-full bg-[#F2EDE4] text-[#091315] py-7 sm:py-9 lg:py-11 overflow-hidden"
     >
       <style jsx>{`
         @keyframes pairSlideRight {
           0% {
             opacity: 0.4;
-            transform: translateX(22px) scale(0.985);
+            transform: translateX(18px) scale(0.99);
           }
           100% {
             opacity: 1;
@@ -192,7 +209,7 @@ export default function Portfolio() {
         @keyframes pairSlideLeft {
           0% {
             opacity: 0.4;
-            transform: translateX(-22px) scale(0.985);
+            transform: translateX(-18px) scale(0.99);
           }
           100% {
             opacity: 1;
@@ -202,7 +219,7 @@ export default function Portfolio() {
         @keyframes sectionFadeUp {
           0% {
             opacity: 0;
-            transform: translateY(14px);
+            transform: translateY(12px);
           }
           100% {
             opacity: 1;
@@ -210,86 +227,75 @@ export default function Portfolio() {
           }
         }
         .animate-pair-next {
-          animation: pairSlideRight 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          animation: pairSlideRight 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         .animate-pair-prev {
-          animation: pairSlideLeft 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          animation: pairSlideLeft 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         .animate-section-up {
-          animation: sectionFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          animation: sectionFadeUp 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
       `}</style>
 
-      {/* Full-Bleed Light Background Image */}
+      {/* Light Background */}
       <img
         src="/light-bg.png"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center scale-110 sm:scale-100 origin-center select-none"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-50 select-none"
       />
 
-      {/* Seamless Warm Cream Overlay */}
       <div
+        aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 20% 25%, rgba(242, 237, 228, 0.32) 0%, transparent 50%), linear-gradient(180deg, rgba(242, 237, 228, 0.32) 0%, rgba(242, 237, 228, 0.42) 100%)",
+            "linear-gradient(180deg, rgba(242,237,228,0.45) 0%, rgba(235,229,218,0.65) 100%)",
         }}
       />
 
       <div
-        className={`relative z-10 mx-auto max-w-4xl px-2 sm:px-5 lg:px-6 ${
+        className={`relative z-10 mx-auto max-w-3xl px-3 sm:px-6 ${
           isVisible ? "animate-section-up" : "opacity-0"
         }`}
       >
-        {/* Header Row */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-2.5 px-1 sm:px-0">
-          <div>
-            <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.2em] uppercase text-[#091315]/85 mb-1">
-              <span className="h-[2px] w-4 bg-[#139A8B]" />
-              <span>
-                {currentPair.orderNumber} {currentPair.clientName}
-              </span>
-            </div>
-
-            <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-extrabold tracking-tight leading-[1.1] text-[#091315]">
-              Our Portfolio
-            </h2>
+        {/* Clean Centered Header (Matches Other Sections) */}
+        <div className="text-center max-w-xl mx-auto">
+          <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#091315]/75 mb-1.5">
+            <span className="h-[1.5px] w-4 bg-[#139A8B]" />
+            <span>CLIENT TRANSFORMATIONS</span>
+            <span className="h-[1.5px] w-4 bg-[#139A8B]" />
           </div>
 
-          {/* Client Switcher Pills + CTA */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {TRANSFORMATION_REELS.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setSlideDir(idx >= activeIndex ? "next" : "prev");
-                  setActiveIndex(idx);
-                }}
-                className={`rounded-full px-2.5 py-1 text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${
-                  idx === activeIndex
-                    ? "bg-[#091315] text-[#28E8D0] shadow-sm"
-                    : "border border-[#091315]/25 bg-[#F6F1E7]/85 text-[#091315] hover:border-[#139A8B]"
-                }`}
-              >
-                {item.orderNumber} {item.clientName}
-              </button>
-            ))}
-
-            <a
-              href="#consultation"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[#091315]/35 bg-[#F6F1E7]/85 px-3.5 py-1 text-xs font-bold text-[#091315] hover:scale-[1.03] hover:border-[#139A8B] hover:bg-[#091315] hover:text-[#F3E7D9] transition-all duration-200 cursor-pointer"
-            >
-              <span>Book Your Shoot</span>
-              <ArrowRight className="h-3.5 w-3.5 stroke-[2.2]" />
-            </a>
-          </div>
+          <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold tracking-tight leading-[1.15] text-[#091315]">
+            Our <span className="text-[#139A8B]">Portfolio</span>
+          </h2>
         </div>
 
-        {/* ==================== SLEEK 2-CARD REELS ROW ==================== */}
+        {/* Minimal Client Switcher Row */}
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+          {TRANSFORMATION_REELS.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                setSlideDir(idx >= activeIndex ? "next" : "prev");
+                setActiveIndex(idx);
+              }}
+              className={`rounded-full px-3 py-1 text-xs font-medium transition-all cursor-pointer ${
+                idx === activeIndex
+                  ? "bg-[#091315] text-[#28E8D0]"
+                  : "border border-[#091315]/15 bg-[#FAF7F2]/85 text-[#091315]/80 hover:border-[#139A8B]/50 hover:text-[#091315]"
+              }`}
+            >
+              {item.clientName}
+            </button>
+          ))}
+        </div>
+
+        {/* Sleek 2-Card Reels Comparison */}
         <div
-          className="mt-4 sm:mt-5 flex items-center gap-1 sm:gap-3"
+          className="mt-5 flex items-center justify-center gap-2 sm:gap-4"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -297,120 +303,102 @@ export default function Portfolio() {
           <button
             type="button"
             onClick={handlePrev}
-            aria-label="Previous client transformation"
-            className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-[#091315]/35 bg-[#F6F1E7]/90 text-[#091315] shadow-sm hover:scale-105 hover:border-[#139A8B] hover:bg-[#091315] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
+            aria-label="Previous client"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-[#091315]/15 bg-[#FAF7F2]/90 text-[#091315]/80 hover:border-[#139A8B] hover:text-[#139A8B] transition-colors cursor-pointer"
           >
-            <ChevronLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4 stroke-[2.2]" />
+            <ChevronLeft className="h-4 w-4" />
           </button>
 
-          {/* 2 Sleek Cards in 1 Row (Mobile + Desktop) */}
+          {/* 2 Sleek Cards */}
           <div
             key={`${currentPair.id}-${activeIndex}`}
-            className={`${animClass} grid flex-1 grid-cols-2 gap-2 sm:gap-4 items-stretch`}
+            className={`${animClass} grid flex-1 max-w-[540px] grid-cols-2 gap-3 sm:gap-5`}
           >
-            {/* CARD 1: WITHOUT FOUNDERSTUDIO */}
-            <div className="flex flex-col justify-between rounded-2xl border border-[#091315]/30 bg-[#11191B] text-[#F3E7D9] overflow-hidden shadow-[0_10px_24px_rgba(9,19,21,0.18)]">
-              <div className="flex items-center justify-between gap-1.5 border-b border-white/10 bg-[#0B1214] px-2.5 py-2 sm:px-3.5">
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <AlertCircle className="h-3.5 w-3.5 shrink-0 text-amber-400" />
-                  <h3 className="text-[11px] sm:text-xs font-extrabold tracking-tight text-white truncate">
-                    {currentPair.without.heading}
-                  </h3>
-                </div>
-                <span className="hidden sm:inline-block rounded-full border border-amber-400/35 bg-amber-400/10 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-amber-300 shrink-0">
-                  BEFORE
-                </span>
-              </div>
-
-              {/* Tight-Fit 9:16 Reel Embed */}
-              <div className="p-1.5 sm:p-2 bg-[#070E10] flex-1 flex items-center justify-center">
-                <div className="w-full max-w-[205px] sm:max-w-[285px] lg:max-w-[310px] aspect-[9/16] rounded-xl overflow-hidden bg-black">
-                  {withoutEmbedSrc ? (
-                    <iframe
-                      src={withoutEmbedSrc}
-                      title={`${currentPair.orderNumber} ${currentPair.clientName} — ${currentPair.without.heading}`}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                      className="h-full w-full"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center p-3 text-center text-[10px] sm:text-xs text-[#F3E7D9]/65">
-                      <span>Add link for {currentPair.clientName}</span>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div className="px-2.5 py-1.5 sm:px-3.5 sm:py-2 border-t border-white/10 bg-[#0B1214] flex items-center justify-between gap-1.5">
-                <span className="text-[10px] sm:text-xs font-bold text-white/85 truncate">
-                  {currentPair.orderNumber} {currentPair.clientName} •{" "}
+            {/* LEFT SLEEK CARD */}
+            <div className="flex flex-col rounded-2xl border border-[#091315]/12 bg-[#FAF7F2]/90 p-2 sm:p-2.5 shadow-[0_6px_20px_rgba(9,19,21,0.06)]">
+              <div className="pb-1.5 px-1 flex items-center justify-between">
+                <span className="text-[11px] sm:text-xs font-semibold text-[#091315]/70">
                   {currentPair.without.label}
                 </span>
+              </div>
 
-                {currentPair.without.youtubeUrl ? (
-                  <a
-                    href={currentPair.without.youtubeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/[0.04] px-2 py-0.5 text-[10px] font-bold text-[#F3E7D9] hover:border-amber-400 hover:text-amber-300 transition"
+              <div className="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#091315] relative">
+                {!withoutEmbedSrc ? (
+                  <div className="flex h-full w-full items-center justify-center p-3 text-center text-[11px] text-[#F3E7D9]/60">
+                    <span>Coming soon</span>
+                  </div>
+                ) : playingKeys[leftKey] ? (
+                  <iframe
+                    src={withoutEmbedSrc}
+                    title={`${currentPair.clientName} — Before`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="h-full w-full"
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => triggerPlay(leftKey)}
+                    aria-label={`Play ${currentPair.clientName} before reel`}
+                    className="group relative h-full w-full flex items-center justify-center cursor-pointer overflow-hidden"
                   >
-                    <span>YT</span>
-                    <ExternalLink className="h-2.5 w-2.5" />
-                  </a>
-                ) : null}
+                    {withoutPoster && (
+                      <img
+                        src={withoutPoster}
+                        alt={`${currentPair.clientName} before`}
+                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
+                    <div className="pointer-events-none absolute inset-0 bg-black/15" />
+                    <span className="relative z-10 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-[#091315]/80 text-white backdrop-blur-xs transition-transform duration-200 group-hover:scale-110">
+                      <Play className="h-4 w-4 sm:h-5 sm:w-5 fill-current translate-x-[1px]" />
+                    </span>
+                  </button>
+                )}
               </div>
             </div>
 
-            {/* CARD 2: WITH FOUNDERSTUDIO */}
-            <div className="flex flex-col justify-between rounded-2xl border-2 border-[#139A8B] bg-[#091315] text-[#F3E7D9] overflow-hidden shadow-[0_12px_28px_rgba(19,154,139,0.22)]">
-              <div className="flex items-center justify-between gap-1.5 border-b border-[#28E8D0]/25 bg-[#07181B] px-2.5 py-2 sm:px-3.5">
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#28E8D0]" />
-                  <h3 className="text-[11px] sm:text-xs font-extrabold tracking-tight text-white truncate">
-                    {currentPair.withFounderStudio.heading}
-                  </h3>
-                </div>
-                <span className="hidden sm:inline-block rounded-full bg-[#28E8D0] px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-[#091315] shrink-0">
-                  AFTER
-                </span>
-              </div>
-
-              {/* Tight-Fit 9:16 Reel Embed */}
-              <div className="p-1.5 sm:p-2 bg-[#071113] flex-1 flex items-center justify-center">
-                <div className="w-full max-w-[205px] sm:max-w-[285px] lg:max-w-[310px] aspect-[9/16] rounded-xl overflow-hidden bg-black">
-                  {withEmbedSrc ? (
-                    <iframe
-                      src={withEmbedSrc}
-                      title={`${currentPair.orderNumber} ${currentPair.clientName} — ${currentPair.withFounderStudio.heading}`}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                      className="h-full w-full"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center p-3 text-center text-[10px] sm:text-xs text-[#F3E7D9]/65">
-                      <span>Add link for {currentPair.clientName}</span>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div className="px-2.5 py-1.5 sm:px-3.5 sm:py-2 border-t border-[#28E8D0]/20 bg-[#07181B] flex items-center justify-between gap-1.5">
-                <span className="text-[10px] sm:text-xs font-bold text-white truncate">
-                  {currentPair.orderNumber} {currentPair.clientName} •{" "}
+            {/* RIGHT SLEEK CARD */}
+            <div className="flex flex-col rounded-2xl border border-[#139A8B]/45 bg-[#FAF7F2]/95 p-2 sm:p-2.5 shadow-[0_8px_24px_rgba(19,154,139,0.12)]">
+              <div className="pb-1.5 px-1 flex items-center justify-between">
+                <span className="text-[11px] sm:text-xs font-semibold text-[#139A8B]">
                   {currentPair.withFounderStudio.label}
                 </span>
+              </div>
 
-                {currentPair.withFounderStudio.youtubeUrl ? (
-                  <a
-                    href={currentPair.withFounderStudio.youtubeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#28E8D0] px-2 py-0.5 text-[10px] font-extrabold text-[#091315] hover:brightness-105 transition"
+              <div className="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#091315] relative">
+                {!withEmbedSrc ? (
+                  <div className="flex h-full w-full items-center justify-center p-3 text-center text-[11px] text-[#F3E7D9]/60">
+                    <span>Coming soon</span>
+                  </div>
+                ) : playingKeys[rightKey] ? (
+                  <iframe
+                    src={withEmbedSrc}
+                    title={`${currentPair.clientName} — With Founderstudio`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="h-full w-full"
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => triggerPlay(rightKey)}
+                    aria-label={`Play ${currentPair.clientName} after reel`}
+                    className="group relative h-full w-full flex items-center justify-center cursor-pointer overflow-hidden"
                   >
-                    <span>YT</span>
-                    <ExternalLink className="h-2.5 w-2.5" />
-                  </a>
-                ) : null}
+                    {withPoster && (
+                      <img
+                        src={withPoster}
+                        alt={`${currentPair.clientName} with founderstudio`}
+                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
+                    <div className="pointer-events-none absolute inset-0 bg-black/10" />
+                    <span className="relative z-10 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-[#139A8B] text-white shadow-md transition-transform duration-200 group-hover:scale-110">
+                      <Play className="h-4 w-4 sm:h-5 sm:w-5 fill-current translate-x-[1px]" />
+                    </span>
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -419,34 +407,22 @@ export default function Portfolio() {
           <button
             type="button"
             onClick={handleNext}
-            aria-label="Next client transformation"
-            className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-[#091315]/35 bg-[#F6F1E7]/90 text-[#091315] shadow-sm hover:scale-105 hover:border-[#139A8B] hover:bg-[#091315] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
+            aria-label="Next client"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-[#091315]/15 bg-[#FAF7F2]/90 text-[#091315]/80 hover:border-[#139A8B] hover:text-[#139A8B] transition-colors cursor-pointer"
           >
-            <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 stroke-[2.2]" />
+            <ChevronRight className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Pagination Dots */}
-        <div className="mt-3.5 flex items-center justify-center gap-2">
-          {TRANSFORMATION_REELS.map((pair, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={pair.id}
-                type="button"
-                onClick={() => {
-                  setSlideDir(idx >= activeIndex ? "next" : "prev");
-                  setActiveIndex(idx);
-                }}
-                aria-label={`View ${pair.orderNumber} ${pair.clientName}`}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
-                  isActive
-                    ? "w-6 bg-[#139A8B]"
-                    : "w-2 bg-[#091315]/25 hover:bg-[#091315]/45"
-                }`}
-              />
-            );
-          })}
+        {/* Clean CTA */}
+        <div className="mt-6 flex justify-center">
+          <a
+            href="#packages"
+            className="inline-flex items-center gap-2 rounded-full bg-[#139A8B] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#108275] transition-colors cursor-pointer"
+          >
+            <span>Choose Your Setup</span>
+            <ArrowRight className="h-4 w-4" />
+          </a>
         </div>
       </div>
     </section>

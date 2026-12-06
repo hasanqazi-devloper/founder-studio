@@ -217,7 +217,7 @@ export default function ConsultationCta() {
             </div>
           </div>
         </div>
-      </div>
+      </div> 
     </section>
   );
 }
