@@ -225,7 +225,7 @@ export default function ProcessSection() {
               </div>
 
               <h2 className="text-2xl sm:text-4xl lg:text-[44px] font-black tracking-tight leading-[1.08] text-[#091315]">
-                Here&apos;s how:
+                We make the Show.
               </h2>
             </div>
           </div>

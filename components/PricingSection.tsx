@@ -7,7 +7,7 @@ const WHATSAPP_NUMBER = "923239869805";
 
 function getWhatsAppStudioHref(planName: string, actionLabel: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hi Founder Studio, I want to ${actionLabel.toLowerCase()} — ${planName} (12 videos/month).`
+    `Hi Founders Studio, I want to ${actionLabel.toLowerCase()} — ${planName} (12 videos/month).`
   )}`;
 }
 
@@ -16,6 +16,7 @@ interface PricingPlan {
   name: string;
   tagline: string;
   originalPrice: string;
+  discountBadge: string;
   price: string;
   period: string;
   ctaLabel: string;
@@ -29,6 +30,7 @@ const PRICING_PLANS: PricingPlan[] = [
     name: "SHOOT AT OUR STUDIO",
     tagline: "Shoot at our fully-equipped studio • 12 videos/month",
     originalPrice: "PKR 60,000",
+    discountBadge: "20% OFF",
     price: "47,999 PKR.",
     period: "12 VIDEOS / MONTH",
     ctaLabel: "BOOK YOUR SHOOT",
@@ -44,6 +46,7 @@ const PRICING_PLANS: PricingPlan[] = [
     name: "AT YOUR OFFICE (WITH OUR EQUIPMENT)",
     tagline: "We shoot at your office with our complete setup • 12 videos/month",
     originalPrice: "PKR 50,000",
+    discountBadge: "20% OFF",
     price: "39,999 PKR.",
     period: "12 VIDEOS / MONTH",
     ctaLabel: "BOOK YOUR SHOOT",
@@ -60,6 +63,7 @@ const PRICING_PLANS: PricingPlan[] = [
     name: "AT YOUR OFFICE (WITH YOUR EQUIPMENT)",
     tagline: "We shoot at your office using your equipment • 12 videos/month",
     originalPrice: "PKR 40,000",
+    discountBadge: "20% OFF",
     price: "31,999 PKR.",
     period: "12 VIDEOS / MONTH",
     ctaLabel: "BOOK YOUR SHOOT",
@@ -108,7 +112,7 @@ export default function PricingSection() {
     <section
       ref={sectionRef}
       id="pricing"
-      className="relative w-full bg-[#091315] text-[#F3E7D9] py-12 sm:py-16 lg:py-20 overflow-hidden"
+      className="relative w-full bg-[#091315] text-[#F3E7D9] py-12 sm:py-16 lg:py-20 overflow-x-clip"
     >
       <style jsx>{`
         @keyframes pricingCardReveal {
@@ -126,7 +130,7 @@ export default function PricingSection() {
         }
       `}</style>
 
-      {/* Full-Bleed Dark Studio Background Image (Mobile Zoomed, Desktop Full Fit) */}
+      {/* Full-Bleed Dark Studio Background Image */}
       <img
         src="/dark-bg.png"
         alt=""
@@ -134,7 +138,7 @@ export default function PricingSection() {
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center scale-125 sm:scale-100 origin-center select-none"
       />
 
-      {/* Dark Atmospheric Vignette & Top/Bottom Rim Accents */}
+      {/* Dark Atmospheric Vignette */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -149,17 +153,17 @@ export default function PricingSection() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Eyebrow + Section Heading */}
         <div>
-          <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/85 mb-2">
+          <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#F3E7D9]/85 mb-2">
             <span className="h-[2px] w-4 bg-[#28E8D0]" />
             <span>VIDEO CONTENT CREATION SERVICE PACKAGE • 12 VIDEOS/MONTH</span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12] text-white">
+          <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-tight leading-[1.12] text-white">
             12 Videos/Month Packages.{" "}
             <span className="text-[#28E8D0]">BAS AB SOCHNA BAND KARO.</span>
           </h2>
 
-          <p className="mt-2.5 max-w-2xl text-xs sm:text-sm text-[#F3E7D9]/75 leading-relaxed">
+          <p className="mt-2.5 max-w-2xl text-xs sm:text-sm text-[#F3E7D9]/80 leading-relaxed">
             You deserve to be found. Choose between shooting at our fully-equipped
             studio or having us shoot at your office with our complete setup or
             your equipment.
@@ -182,16 +186,16 @@ export default function PricingSection() {
                 style={{
                   animationDelay: `${idx * 80}ms`,
                   background: isPopular
-                    ? "linear-gradient(145deg, rgba(12, 39, 43, 0.92) 0%, rgba(6, 18, 21, 0.96) 100%)"
-                    : "linear-gradient(145deg, rgba(11, 24, 27, 0.88) 0%, rgba(6, 14, 16, 0.94) 100%)",
+                    ? "linear-gradient(145deg, rgba(12, 39, 43, 0.94) 0%, rgba(6, 18, 21, 0.98) 100%)"
+                    : "linear-gradient(145deg, rgba(11, 24, 27, 0.9) 0%, rgba(6, 14, 16, 0.96) 100%)",
                   border: isPopular
-                    ? "1.5px solid rgba(40, 232, 208, 0.65)"
-                    : "1px solid rgba(243, 231, 217, 0.16)",
+                    ? "1.5px solid rgba(40, 232, 208, 0.7)"
+                    : "1px solid rgba(243, 231, 217, 0.18)",
                   boxShadow: isPopular
-                    ? "0 0 22px rgba(40, 232, 208, 0.16)"
+                    ? "0 0 22px rgba(40, 232, 208, 0.18)"
                     : "0 8px 20px rgba(0, 0, 0, 0.35)",
                 }}
-                className={`group relative rounded-[24px] overflow-hidden transition-all duration-300 active:scale-[0.99] ${
+                className={`group relative rounded-[24px] transition-all duration-300 active:scale-[0.99] ${
                   isVisible ? "animate-pricing-card" : "opacity-0"
                 }`}
               >
@@ -202,12 +206,12 @@ export default function PricingSection() {
                   className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="text-base font-extrabold text-white tracking-tight truncate">
+                    <span className="text-base font-bold text-white tracking-tight truncate">
                       {plan.name}
                     </span>
 
                     {isPopular && (
-                      <span className="rounded-full bg-[#28E8D0] px-3 py-0.5 text-[11px] font-extrabold text-[#061315] shadow-[0_0_14px_rgba(40,232,208,0.55)] shrink-0">
+                      <span className="rounded-full bg-[#28E8D0] px-3 py-0.5 text-[11px] font-bold text-[#061315] shadow-[0_0_14px_rgba(40,232,208,0.55)] shrink-0">
                         Most Popular
                       </span>
                     )}
@@ -222,20 +226,28 @@ export default function PricingSection() {
 
                 {isOpen && (
                   <div className="px-5 pb-5 pt-3 border-t border-white/10">
-                    <p className="text-xs leading-[1.55] text-[#F3E7D9]/75">
+                    <p className="text-xs leading-[1.55] text-[#F3E7D9]/80">
                       {plan.tagline}
                     </p>
 
-                    <div className="mt-3 flex flex-wrap items-baseline gap-2">
-                      <span className="text-xs line-through text-[#F3E7D9]/55">
-                        {plan.originalPrice}
-                      </span>
-                      <span className="text-xl font-black text-white tracking-tight">
-                        {plan.price}
-                      </span>
-                      <span className="text-xs font-semibold text-[#28E8D0]">
-                        {plan.period}
-                      </span>
+                    <div className="mt-3.5 rounded-xl bg-white/[0.04] border border-white/10 p-3">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-medium line-through text-[#F3E7D9]/70">
+                          {plan.originalPrice}
+                        </span>
+                        <span className="rounded-full bg-amber-400/20 border border-amber-300/40 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                          {plan.discountBadge}
+                        </span>
+                      </div>
+
+                      <div className="mt-1 flex flex-wrap items-baseline gap-2">
+                        <span className="text-xl font-bold text-white tracking-tight">
+                          {plan.price}
+                        </span>
+                        <span className="text-[11px] font-bold tracking-wider uppercase text-[#28E8D0]">
+                          {plan.period}
+                        </span>
+                      </div>
                     </div>
 
                     <ul className="mt-4 space-y-2.5">
@@ -271,7 +283,7 @@ export default function PricingSection() {
         </div>
 
         {/* ==================== DESKTOP 3-COLUMN CARDS (md and up) ==================== */}
-        <div className="hidden md:grid md:grid-cols-3 gap-5 lg:gap-6 mt-10 lg:mt-11 items-stretch">
+        <div className="hidden md:grid md:grid-cols-3 gap-5 lg:gap-6 mt-11 items-stretch">
           {PRICING_PLANS.map((plan, idx) => {
             const isPopular = Boolean(plan.popular);
             const whatsappHref = getWhatsAppStudioHref(
@@ -285,47 +297,48 @@ export default function PricingSection() {
                 style={{
                   animationDelay: `${idx * 90}ms`,
                   background: isPopular
-                    ? "radial-gradient(circle at 50% 0%, rgba(40, 232, 208, 0.16) 0%, transparent 62%), linear-gradient(160deg, rgba(10, 32, 36, 0.92) 0%, rgba(6, 16, 18, 0.96) 100%)"
-                    : "linear-gradient(160deg, rgba(11, 23, 26, 0.84) 0%, rgba(6, 13, 15, 0.92) 100%)",
+                    ? "radial-gradient(circle at 50% 0%, rgba(40, 232, 208, 0.16) 0%, transparent 62%), linear-gradient(160deg, rgba(10, 32, 36, 0.94) 0%, rgba(6, 16, 18, 0.98) 100%)"
+                    : "linear-gradient(160deg, rgba(11, 23, 26, 0.88) 0%, rgba(6, 13, 15, 0.94) 100%)",
                   border: isPopular
-                    ? "1.5px solid rgba(40, 232, 208, 0.72)"
-                    : "1px solid rgba(243, 231, 217, 0.14)",
+                    ? "1.5px solid rgba(40, 232, 208, 0.75)"
+                    : "1px solid rgba(243, 231, 217, 0.16)",
                   boxShadow: isPopular
-                    ? "0 0 32px rgba(40, 232, 208, 0.18), 0 18px 40px rgba(0, 0, 0, 0.5)"
+                    ? "0 0 32px rgba(40, 232, 208, 0.2), 0 18px 40px rgba(0, 0, 0, 0.5)"
                     : "0 14px 32px rgba(0, 0, 0, 0.4)",
                 }}
-                className={`group relative flex flex-col justify-between rounded-[22px] p-5 lg:p-6 overflow-hidden transition-all duration-300 hover:scale-[1.03] hover:border-[#28E8D0]/75 hover:shadow-[0_22px_48px_rgba(40,232,208,0.2)] ${
+                className={`group relative flex flex-col justify-between rounded-[22px] p-5 lg:p-6 transition-all duration-300 hover:scale-[1.02] hover:border-[#28E8D0]/75 hover:shadow-[0_22px_48px_rgba(40,232,208,0.2)] ${
                   isVisible ? "animate-pricing-card" : "opacity-0"
                 }`}
               >
-                {/* Hover Light Sheen */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#28E8D0]/10 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-                />
-
-                {/* Floating "Most Popular" Badge on Growth Card */}
+                {/* Floating "Most Popular" Badge on Popular Card */}
                 {isPopular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-[#28E8D0] px-3.5 py-0.5 text-[11px] font-extrabold text-[#061315] shadow-[0_0_16px_rgba(40,232,208,0.65)] whitespace-nowrap transition-transform duration-300 group-hover:scale-105">
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 rounded-full bg-[#28E8D0] px-4 py-1 text-[11px] font-bold tracking-wide text-[#061315] shadow-[0_0_18px_rgba(40,232,208,0.7)] whitespace-nowrap">
                     Most Popular
                   </div>
                 )}
 
                 <div className="relative z-10">
-                  <h3 className="text-lg lg:text-xl font-extrabold text-white tracking-tight leading-snug transition-colors duration-200 group-hover:text-[#28E8D0]">
+                  <h3 className="text-lg lg:text-xl font-bold text-white tracking-tight leading-snug transition-colors duration-200 group-hover:text-[#28E8D0]">
                     {plan.name}
                   </h3>
 
-                  <p className="mt-2 text-xs leading-[1.52] text-[#F3E7D9]/70 min-h-[48px]">
+                  <p className="mt-2 text-xs leading-[1.52] text-[#F3E7D9]/75 min-h-[48px]">
                     {plan.tagline}
                   </p>
 
-                  <div className="mt-4 pt-3 border-t border-white/10">
-                    <div className="text-xs line-through text-[#F3E7D9]/55">
-                      {plan.originalPrice}
+                  {/* Clear Discounted + Total Payable Price Block */}
+                  <div className="mt-4 pt-3.5 border-t border-white/12">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-medium line-through text-[#F3E7D9]/70">
+                        {plan.originalPrice}
+                      </span>
+                      <span className="rounded-full bg-amber-400/20 border border-amber-300/40 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                        {plan.discountBadge}
+                      </span>
                     </div>
-                    <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                      <span className="text-2xl lg:text-[26px] font-black text-white tracking-tight transition-transform duration-300 group-hover:scale-[1.03]">
+
+                    <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <span className="text-2xl lg:text-[26px] font-bold text-white tracking-tight">
                         {plan.price}
                       </span>
                       <span className="text-[11px] font-bold tracking-wider uppercase text-[#28E8D0]">
@@ -338,7 +351,7 @@ export default function PricingSection() {
                     {plan.features.map((feat) => (
                       <li
                         key={feat}
-                        className="flex items-start gap-2.5 text-xs leading-[1.45] text-[#F3E7D9]/88"
+                        className="flex items-start gap-2.5 text-xs leading-[1.45] text-[#F3E7D9]/90"
                       >
                         <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#28E8D0] stroke-[2.5]" />
                         <span>{feat}</span>
@@ -351,7 +364,7 @@ export default function PricingSection() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`relative z-10 mt-6 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 px-4 text-xs lg:text-[13px] font-bold transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer ${
+                  className={`relative z-10 mt-6 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 px-4 text-xs lg:text-[13px] font-bold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer ${
                     isPopular
                       ? "bg-gradient-to-r from-[#22D3EE] to-[#28E8D0] text-[#051214] shadow-[0_0_24px_rgba(40,232,208,0.5)] hover:brightness-105"
                       : "border border-white/15 bg-white/[0.04] text-white hover:border-[#28E8D0]/55 hover:bg-white/[0.08]"

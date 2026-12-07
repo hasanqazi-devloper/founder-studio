@@ -23,7 +23,7 @@ const WHATSAPP_NUMBER = "923239869805";
 
 function getWhatsAppBuildHref(contextLabel: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hi KREATIV by Founderstudio, I want to build my studio (${contextLabel}).`
+    `Hi KREATIVE by Founders Studio, I want to build my studio (${contextLabel}).`
   )}`;
 }
 
@@ -151,7 +151,7 @@ const PACKAGES: StudioPackage[] = [
       "1x Ambient Light",
       "1x Rim Light",
       "4x Light Stands",
-      "1x Three-in-One Tripod Stand",
+      "1x Tripod Stand",
     ],
     ctaText: "CHOOSE YOUR SETUP",
     featured: false,
@@ -207,72 +207,27 @@ const FAQS: FaqItem[] = [
   {
     id: "faq-02",
     num: "02",
-    question: "What is the minimum commitment period?",
-    answer:
-      "We require a minimum commitment of 3 months (90 days). This gives us time to understand your brand, build a content strategy and work towards meaningful growth.",
-  },
-  {
-    id: "faq-03",
-    num: "03",
-    question: "What are your payment terms?",
-    answer: (
-      <div className="space-y-1.5">
-        <p>We follow an advance payment model with two flexible options:</p>
-        <p>
-          <span className="font-bold text-[#091315]">Option 1:</span> 100%
-          payment at the beginning of each month.
-        </p>
-        <p>
-          <span className="font-bold text-[#091315]">Option 2:</span> 50% at
-          the beginning of the month and the remaining 50% midway through the
-          month.
-        </p>
-      </div>
-    ),
-  },
-  {
-    id: "faq-04",
-    num: "04",
-    question: "Do you guarantee results?",
-    answer: (
-      <div className="space-y-1.5">
-        <p>
-          We&apos;ve helped founders achieve 3M+ impressions, secure brand
-          deals, and grow their audiences. However, social media growth depends
-          on several factors, so we don&apos;t guarantee specific numbers or
-          outcomes.
-        </p>
-        <p>
-          What we do guarantee is a structured process to help you build your
-          personal brand.
-        </p>
-      </div>
-    ),
-  },
-  {
-    id: "faq-05",
-    num: "05",
     question: "Do I need a dedicated studio room?",
     answer:
       "Not necessarily. A suitable corner or small space at your home or office can work perfectly.",
   },
   {
-    id: "faq-06",
-    num: "06",
+    id: "faq-03",
+    num: "03",
     question: "What if I don't know how to use the equipment?",
     answer:
       "We'll guide you through the setup and help you understand how to use your equipment.",
   },
   {
-    id: "faq-07",
-    num: "07",
+    id: "faq-04",
+    num: "04",
     question: "Can I use the setup for different types of content?",
     answer:
       "Yes. Your studio can be used for personal branding videos, educational content, product videos, podcasts, interviews, and online meetings.",
   },
   {
-    id: "faq-08",
-    num: "08",
+    id: "faq-05",
+    num: "05",
     question: "Is the equipment easy to set up and use?",
     answer:
       "Yes. Our studio setups are designed to make content creation simple. We'll help you get your lights, microphone, and recording space ready so you can focus on creating.",
@@ -303,10 +258,10 @@ export default function FunnelPage() {
       ref={pageRef}
       className="w-full bg-[#091315] text-[#F3E7D9] selection:bg-[#28E8D0]/30 selection:text-white"
     >
-      {/* ==================== 1. KREATIV HERO & VSL (DARK STUDIO) ==================== */}
+      {/* ==================== 1. KREATIVE HERO & VSL ==================== */}
       <section
         id="offer"
-        className="relative w-full bg-[#091315] text-[#F3E7D9] pt-8 pb-8 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-11 overflow-hidden"
+        className="relative w-full bg-[#091315] text-[#F3E7D9] py-10 sm:py-12 lg:py-14 overflow-x-clip"
       >
         <img
           src="/dark-bg.png"
@@ -325,40 +280,40 @@ export default function FunnelPage() {
         />
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
-          {/* Main Brand Logo Lockup: KREATIV with by founderstudio below */}
-          <div className="flex flex-col items-center justify-center mb-5 sm:mb-6">
-            <div className="inline-flex flex-col items-center justify-center rounded-2xl border border-[#28E8D0]/30 bg-[#071113]/85 px-6 py-3 sm:px-8 sm:py-3.5 shadow-[0_0_32px_rgba(40,232,208,0.16)] backdrop-blur-xs">
+          {/* Brand Lockup */}
+          <div className="flex flex-col items-center justify-center mb-6">
+            <div className="inline-flex flex-col items-center justify-center rounded-2xl border border-[#28E8D0]/30 bg-[#071113]/85 px-6 py-3.5 sm:px-8 sm:py-4 shadow-[0_0_32px_rgba(40,232,208,0.16)] backdrop-blur-xs">
               <div className="flex items-center gap-3">
                 <span className="h-[2px] w-5 sm:w-7 bg-gradient-to-r from-transparent to-[#28E8D0]" />
-                <span className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-[0.14em] uppercase text-[#28E8D0] leading-none drop-shadow-[0_0_18px_rgba(40,232,208,0.35)]">
-                  KREATIV
+                <span className="text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[0.14em] uppercase text-[#28E8D0] leading-none">
+                  KREATIVE
                 </span>
                 <span className="h-[2px] w-5 sm:w-7 bg-gradient-to-l from-transparent to-amber-400" />
               </div>
-              <span className="mt-1.5 text-[11px] sm:text-xs font-semibold tracking-[0.18em] lowercase text-[#F3E7D9]/75 leading-none">
-                by founderstudio
+              <span className="mt-1.5 text-[11px] sm:text-xs font-medium tracking-[0.16em] text-[#F3E7D9]/75 leading-none">
+                by Founders Studio
               </span>
             </div>
           </div>
 
-          {/* Centered Headline + Left/Right Floating Accents */}
+          {/* Headline & Subcopy */}
           <div className="relative flex items-center justify-center">
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden md:flex absolute left-2 lg:left-6 top-1/2 -translate-y-1/2 h-16 w-16 lg:h-20 lg:w-20 items-center justify-center rounded-2xl border border-[#28E8D0]/35 bg-[#071113]/85 text-[#28E8D0] shadow-[0_0_28px_rgba(40,232,208,0.22)] -rotate-6"
+              className="pointer-events-none hidden md:flex absolute left-2 lg:left-6 top-1/2 -translate-y-1/2 h-16 w-16 lg:h-20 lg:w-20 items-center justify-center rounded-2xl border border-[#28E8D0]/35 bg-[#071113]/85 text-[#28E8D0] shadow-[0_0_28px_rgba(40,232,208,0.2)] -rotate-6"
             >
               <Smartphone className="h-7 w-7 lg:h-8 lg:w-8" />
             </div>
 
             <div className="max-w-3xl">
-              <h1 className="text-2xl sm:text-4xl lg:text-[48px] font-black tracking-tight leading-[1.1] text-white">
+              <h1 className="text-2xl sm:text-4xl lg:text-[46px] font-bold tracking-tight leading-[1.12] text-white">
                 APNA STUDIO HOGA, TOH CONTENT BANANA{" "}
                 <span className="block mt-1 text-[#28E8D0]">
                   AUR BHI AASAAN HOGA!
                 </span>
               </h1>
 
-              <p className="mt-3 mx-auto max-w-2xl text-xs sm:text-sm lg:text-[15px] text-[#F3E7D9]/85 font-semibold leading-relaxed">
+              <p className="mt-3 mx-auto max-w-2xl text-xs sm:text-sm lg:text-[15px] text-[#F3E7D9]/90 font-semibold leading-relaxed">
                 If you want to build your content studio at your own place,
                 we&apos;ve got you!
               </p>
@@ -371,13 +326,13 @@ export default function FunnelPage() {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden md:flex absolute right-2 lg:right-6 top-1/2 -translate-y-1/2 h-16 w-16 lg:h-20 lg:w-20 items-center justify-center rounded-2xl border border-amber-400/40 bg-[#071113]/85 text-amber-400 shadow-[0_0_28px_rgba(245,158,11,0.22)] rotate-6"
+              className="pointer-events-none hidden md:flex absolute right-2 lg:right-6 top-1/2 -translate-y-1/2 h-16 w-16 lg:h-20 lg:w-20 items-center justify-center rounded-2xl border border-amber-400/40 bg-[#071113]/85 text-amber-400 shadow-[0_0_28px_rgba(245,158,11,0.2)] rotate-6"
             >
               <Home className="h-7 w-7 lg:h-8 lg:w-8" />
             </div>
           </div>
 
-          {/* Centered VSL Video Frame */}
+          {/* VSL Video Frame */}
           <div
             id="vsl"
             className="mt-6 sm:mt-7 mx-auto max-w-3xl p-[2px] rounded-2xl sm:rounded-3xl"
@@ -395,12 +350,12 @@ export default function FunnelPage() {
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") setVslOpen(true);
               }}
-              aria-label="Play KREATIV by founderstudio Video"
+              aria-label="Play KREATIVE by Founders Studio Video"
               className="group relative aspect-video w-full rounded-[14px] sm:rounded-[22px] bg-[#071113] overflow-hidden cursor-pointer flex items-center justify-center"
             >
               <img
                 src={publicAsset("Cinematic Creator Studio Setup.png")}
-                alt="KREATIV by founderstudio Preview"
+                alt="KREATIVE by Founders Studio Preview"
                 className="h-full w-full object-cover object-center opacity-75 transition-transform duration-700 group-hover:scale-105"
               />
 
@@ -423,11 +378,11 @@ export default function FunnelPage() {
             </div>
           </div>
 
-          {/* Centered Primary CTA Button Below VSL */}
+          {/* Primary CTA */}
           <div className="mt-6 flex items-center justify-center">
             <a
               href="#packages"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#28E8D0] to-[#1DB9A5] px-7 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#091315] shadow-[0_0_24px_rgba(40,232,208,0.3)] hover:brightness-105 hover:scale-[1.03] active:scale-[0.99] transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#28E8D0] to-[#1DB9A5] px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#091315] shadow-[0_0_24px_rgba(40,232,208,0.3)] hover:brightness-105 hover:scale-[1.02] active:scale-[0.99] transition-all duration-200 cursor-pointer"
             >
               <span>CHOOSE YOUR SETUP</span>
               <ArrowRight className="h-4 w-4 stroke-[2.3]" />
@@ -436,10 +391,10 @@ export default function FunnelPage() {
         </div>
       </section>
 
-      {/* ==================== 2. WHY DO FOUNDERS STRUGGLE WITH CONTENT? (DARK STUDIO) ==================== */}
+      {/* ==================== 2. WHY DO FOUNDERS STRUGGLE WITH CONTENT? ==================== */}
       <section
         id="problem"
-        className="relative w-full bg-[#091315] text-[#F3E7D9] py-7 sm:py-9 lg:py-10 overflow-hidden"
+        className="relative w-full bg-[#091315] text-[#F3E7D9] py-10 sm:py-12 lg:py-14 overflow-x-clip"
       >
         <img
           src="/dark-bg.png"
@@ -458,20 +413,20 @@ export default function FunnelPage() {
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
-            <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/80 mb-1.5">
-              <span className="h-[2px] w-4 bg-[#28E8D0]" />
+            <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#F3E7D9]/80 mb-1.5">
+              <span className="h-[1.5px] w-4 bg-[#28E8D0]" />
               <span>THE REALITY</span>
-              <span className="h-[2px] w-4 bg-[#28E8D0]" />
+              <span className="h-[1.5px] w-4 bg-[#28E8D0]" />
             </div>
 
-            <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.1] text-white">
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-bold tracking-tight leading-[1.15] text-white">
               WHY DO FOUNDERS STRUGGLE{" "}
               <span className="text-[#28E8D0]">WITH CONTENT?</span>
             </h2>
           </div>
 
-          {/* 2-Column Alternating Cards Grid with Images */}
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+          {/* Equal-Padding 2-Column Problem Cards */}
+          <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
             {PROBLEMS.map((item) => {
               const Icon = item.icon;
               const isLight = item.variant === "light";
@@ -480,7 +435,7 @@ export default function FunnelPage() {
               return (
                 <div
                   key={item.title}
-                  className={`group flex items-center justify-between gap-3 sm:gap-4 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 transition-all duration-300 hover:scale-[1.015] ${
+                  className={`group flex h-full items-center justify-between gap-4 rounded-2xl p-4 sm:p-5 transition-all duration-300 hover:scale-[1.01] ${
                     isLight
                       ? "bg-[#F2EDE4] text-[#091315] shadow-[0_10px_25px_rgba(0,0,0,0.28)]"
                       : isTeal
@@ -488,9 +443,9 @@ export default function FunnelPage() {
                         : "border border-amber-400/50 bg-gradient-to-r from-[#24190B] via-[#1A140C] to-[#F59E0B]/25 text-white"
                   }`}
                 >
-                  <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                  <div className="flex items-center gap-3.5 min-w-0 flex-1">
                     <div
-                      className={`flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl ${
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                         isLight
                           ? "bg-[#139A8B]/15 text-[#139A8B]"
                           : isTeal
@@ -503,14 +458,14 @@ export default function FunnelPage() {
 
                     <div className="min-w-0">
                       <h3
-                        className={`text-sm sm:text-base font-extrabold leading-snug ${
+                        className={`text-sm sm:text-base font-bold leading-snug ${
                           isLight ? "text-[#091315]" : "text-white"
                         }`}
                       >
                         {item.title}
                       </h3>
                       <p
-                        className={`mt-0.5 text-xs sm:text-[13px] leading-snug ${
+                        className={`mt-1 text-xs sm:text-[13px] leading-snug ${
                           isLight ? "text-[#091315]/75" : "text-[#F3E7D9]/80"
                         }`}
                       >
@@ -519,7 +474,7 @@ export default function FunnelPage() {
                     </div>
                   </div>
 
-                  <div className="h-16 w-22 sm:h-20 sm:w-28 shrink-0 rounded-xl overflow-hidden bg-[#091315] border border-black/15">
+                  <div className="h-18 w-24 sm:h-20 sm:w-28 shrink-0 rounded-xl overflow-hidden bg-[#091315] border border-black/15">
                     <img
                       src={item.image}
                       alt={item.title}
@@ -531,10 +486,10 @@ export default function FunnelPage() {
             })}
           </div>
 
-          <div className="mt-6 flex justify-center">
+          <div className="mt-7 flex justify-center">
             <a
               href="#solution"
-              className="inline-flex items-center gap-2 rounded-full bg-[#28E8D0] px-6 py-2.5 text-xs sm:text-sm font-extrabold text-[#091315] hover:bg-[#3df2db] transition cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#28E8D0] px-6 py-2.5 text-xs sm:text-sm font-bold text-[#091315] hover:bg-[#3df2db] transition cursor-pointer"
             >
               <span>The Solution</span>
               <ArrowRight className="h-4 w-4 stroke-[2.2]" />
@@ -543,10 +498,10 @@ export default function FunnelPage() {
         </div>
       </section>
 
-      {/* ==================== 3. THE SOLUTION (WARM CREAM PLASTER) ==================== */}
+      {/* ==================== 3. THE SOLUTION ==================== */}
       <section
         id="solution"
-        className="relative w-full bg-[#F2EDE4] text-[#091315] py-7 sm:py-9 lg:py-10 overflow-hidden"
+        className="relative w-full bg-[#F2EDE4] text-[#091315] py-10 sm:py-12 lg:py-14 overflow-x-clip"
       >
         <img
           src="/light-bg.png"
@@ -565,49 +520,49 @@ export default function FunnelPage() {
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
-            <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#091315]/80 mb-1.5">
-              <span className="h-[2px] w-4 bg-[#139A8B]" />
+            <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#091315]/80 mb-1.5">
+              <span className="h-[1.5px] w-4 bg-[#139A8B]" />
               <span>HOW IT WORKS</span>
-              <span className="h-[2px] w-4 bg-[#139A8B]" />
+              <span className="h-[1.5px] w-4 bg-[#139A8B]" />
             </div>
 
-            <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-black tracking-tight leading-[1.1] text-[#091315]">
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-bold tracking-tight leading-[1.15] text-[#091315]">
               The <span className="text-[#139A8B]">Solution</span>
             </h2>
           </div>
 
-          {/* 4 Solution Cards with Images */}
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          {/* Equal-Padding Solution Cards */}
+          <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
             {SOLUTION_STEPS.map((step) => {
               const StepIcon = step.icon;
               const isAmber = step.accent === "amber";
               return (
                 <div
                   key={step.title}
-                  className="group flex items-center justify-between gap-4 rounded-2xl border border-[#091315]/12 bg-[#FAF7F2]/90 p-3.5 sm:p-4 shadow-[0_10px_24px_rgba(9,19,21,0.08)] hover:border-[#139A8B]/50 transition-all duration-300"
+                  className="group flex h-full items-center justify-between gap-4 rounded-2xl border border-[#091315]/12 bg-[#FAF7F2]/90 p-4 sm:p-5 shadow-[0_10px_24px_rgba(9,19,21,0.08)] hover:border-[#139A8B]/50 transition-all duration-300"
                 >
-                  <div className="flex items-start gap-3 sm:gap-3.5 flex-1 min-w-0">
+                  <div className="flex items-center gap-3.5 flex-1 min-w-0">
                     <div
-                      className={`mt-0.5 flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl ${
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                         isAmber
                           ? "bg-amber-500/15 text-amber-600"
                           : "bg-[#139A8B]/15 text-[#139A8B]"
                       }`}
                     >
-                      <StepIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+                      <StepIcon className="h-5 w-5" />
                     </div>
 
                     <div className="min-w-0">
-                      <h3 className="text-sm sm:text-base font-extrabold text-[#091315] leading-snug">
+                      <h3 className="text-sm sm:text-base font-bold text-[#091315] leading-snug">
                         {step.title}
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[#091315]/75">
+                      <p className="mt-1 text-xs sm:text-[13px] leading-snug text-[#091315]/75">
                         {step.desc}
                       </p>
                     </div>
                   </div>
 
-                  <div className="h-20 w-28 sm:h-24 sm:w-32 shrink-0 rounded-xl overflow-hidden bg-[#091315] border border-[#091315]/10">
+                  <div className="h-18 w-24 sm:h-20 sm:w-28 shrink-0 rounded-xl overflow-hidden bg-[#091315] border border-[#091315]/10">
                     <img
                       src={step.image}
                       alt={step.title}
@@ -619,10 +574,10 @@ export default function FunnelPage() {
             })}
           </div>
 
-          <div className="mt-6 flex justify-center">
+          <div className="mt-7 flex justify-center">
             <a
               href="#packages"
-              className="inline-flex items-center gap-2 rounded-full bg-[#139A8B] px-6 py-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white hover:bg-[#108275] transition cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#139A8B] px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white hover:bg-[#108275] transition cursor-pointer"
             >
               <span>CHOOSE YOUR SETUP</span>
               <ArrowRight className="h-4 w-4 stroke-[2.2]" />
@@ -631,10 +586,10 @@ export default function FunnelPage() {
         </div>
       </section>
 
-      {/* ==================== 4. PACKAGES & BONUSES (DARK STUDIO) ==================== */}
+      {/* ==================== 4. PACKAGES & BONUSES ==================== */}
       <section
         id="packages"
-        className="relative w-full bg-[#091315] text-[#F3E7D9] py-7 sm:py-9 lg:py-10 overflow-hidden"
+        className="relative w-full bg-[#091315] text-[#F3E7D9] py-10 sm:py-12 lg:py-14 overflow-x-clip"
       >
         <img
           src="/dark-bg.png"
@@ -653,20 +608,20 @@ export default function FunnelPage() {
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
-            <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3E7D9]/80 mb-1.5">
-              <span className="h-[2px] w-4 bg-[#28E8D0]" />
+            <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#F3E7D9]/80 mb-1.5">
+              <span className="h-[1.5px] w-4 bg-[#28E8D0]" />
               <span>STUDIO SETUPS</span>
-              <span className="h-[2px] w-4 bg-[#28E8D0]" />
+              <span className="h-[1.5px] w-4 bg-[#28E8D0]" />
             </div>
 
-            <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.1] text-white">
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-bold tracking-tight leading-[1.15] text-white">
               Packages —{" "}
               <span className="text-[#28E8D0]">Choose Your Setup</span>
             </h2>
           </div>
 
-          {/* 2-Column Studio Package Cards */}
-          <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-stretch">
+          {/* Equal-Padding Package Cards */}
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-stretch">
             {PACKAGES.map((pkg) => {
               const isSelected = selectedPackage === pkg.id;
               const isFeatured = Boolean(pkg.featured);
@@ -678,7 +633,7 @@ export default function FunnelPage() {
                 <div
                   key={pkg.id}
                   onClick={() => setSelectedPackage(pkg.id)}
-                  className={`relative flex flex-col justify-between rounded-2xl sm:rounded-3xl p-5 sm:p-7 transition-all duration-300 cursor-pointer ${
+                  className={`relative flex h-full flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 cursor-pointer ${
                     isFeatured
                       ? "border-2 border-amber-400/90 bg-[#071113]/95 shadow-[0_0_32px_rgba(245,158,11,0.2)]"
                       : isSelected
@@ -687,34 +642,34 @@ export default function FunnelPage() {
                   }`}
                 >
                   {pkg.badge && (
-                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 px-3.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-[#091315] shadow-md whitespace-nowrap">
+                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#091315] shadow-md whitespace-nowrap">
                       {pkg.badge}
                     </span>
                   )}
 
                   <div>
                     <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <span className="rounded-full bg-[#28E8D0]/15 border border-[#28E8D0]/40 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#28E8D0]">
+                      <span className="rounded-full bg-[#28E8D0]/15 border border-[#28E8D0]/40 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#28E8D0]">
                         {pkg.discount}
                       </span>
-                      <span className="text-xs font-semibold text-[#F3E7D9]/65 line-through">
-                        Original Price: {pkg.originalPrice}
+                      <span className="text-xs font-medium text-[#F3E7D9]/70 line-through">
+                        Original: {pkg.originalPrice}
                       </span>
                     </div>
 
-                    <h3 className="mt-3 text-2xl font-extrabold text-white">
+                    <h3 className="mt-3 text-xl sm:text-2xl font-bold text-white">
                       {pkg.name}
                     </h3>
-                    <p className="mt-1.5 text-xs sm:text-sm text-[#F3E7D9]/75 leading-relaxed">
+                    <p className="mt-1.5 text-xs sm:text-sm text-[#F3E7D9]/75 leading-relaxed min-h-[42px]">
                       {pkg.tagline}
                     </p>
 
                     <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 flex items-baseline justify-between gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#F3E7D9]/65">
-                        EVENT PRICE
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#F3E7D9]/70">
+                        TOTAL PAYABLE
                       </span>
                       <span
-                        className={`text-xl sm:text-2xl font-black tracking-tight ${
+                        className={`text-xl sm:text-2xl font-bold tracking-tight ${
                           isFeatured ? "text-amber-400" : "text-[#28E8D0]"
                         }`}
                       >
@@ -723,7 +678,7 @@ export default function FunnelPage() {
                     </div>
 
                     <div className="mt-4 border-t border-white/10 pt-4">
-                      <div className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F3E7D9]/75 mb-2.5">
+                      <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F3E7D9]/75 mb-2.5">
                         Equipment included
                       </div>
                       <ul className="space-y-2">
@@ -749,7 +704,7 @@ export default function FunnelPage() {
                       href={waHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider transition cursor-pointer ${
+                      className={`flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider transition cursor-pointer ${
                         isFeatured
                           ? "bg-gradient-to-r from-amber-400 to-amber-500 text-[#091315] hover:brightness-105"
                           : "border border-[#28E8D0]/60 bg-[#28E8D0]/15 text-[#28E8D0] hover:bg-[#28E8D0] hover:text-[#091315]"
@@ -764,39 +719,39 @@ export default function FunnelPage() {
             })}
           </div>
 
-          {/* YOUR BONUSES ARE ON US! Block */}
+          {/* Bonuses Block */}
           <div
             id="bonuses"
-            className="mt-8 rounded-2xl sm:rounded-3xl border border-[#28E8D0]/35 bg-[#071113]/90 p-5 sm:p-7 shadow-[0_14px_34px_rgba(0,0,0,0.4)]"
+            className="mt-8 rounded-2xl border border-[#28E8D0]/35 bg-[#071113]/90 p-5 sm:p-6 shadow-[0_14px_34px_rgba(0,0,0,0.4)]"
           >
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-white/10">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#28E8D0]/15 text-[#28E8D0]">
                   <Gift className="h-5 w-5" />
                 </span>
-                <h3 className="text-lg sm:text-2xl font-black tracking-tight text-white">
+                <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white">
                   YOUR BONUSES ARE ON US!
                 </h3>
               </div>
 
-              <span className="inline-flex items-center self-start sm:self-auto rounded-full bg-amber-400/15 border border-amber-400/40 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-300">
+              <span className="inline-flex items-center self-start sm:self-auto rounded-full bg-amber-400/15 border border-amber-400/40 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
                 TOTAL BONUS VALUE: PKR 30,000
               </span>
             </div>
 
-            <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
               {BONUSES.map((bonus) => {
                 const isAmber = bonus.accent === "amber";
                 return (
                   <div
                     key={bonus.code}
-                    className="rounded-xl border border-white/10 bg-white/[0.03] p-4 flex flex-col justify-between gap-2.5"
+                    className="h-full rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5 flex flex-col justify-between gap-2.5"
                   >
                     <div>
-                      <div className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#28E8D0]">
+                      <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#28E8D0]">
                         {bonus.code}
                       </div>
-                      <h4 className="mt-1 text-sm sm:text-base font-extrabold text-white">
+                      <h4 className="mt-1 text-sm sm:text-base font-bold text-white">
                         {bonus.title}
                       </h4>
                       <p className="mt-1 text-xs text-[#F3E7D9]/75 leading-relaxed">
@@ -804,7 +759,7 @@ export default function FunnelPage() {
                       </p>
                     </div>
                     <div
-                      className={`text-xs font-extrabold ${
+                      className={`text-xs font-bold ${
                         isAmber ? "text-amber-400" : "text-[#28E8D0]"
                       }`}
                     >
@@ -815,17 +770,17 @@ export default function FunnelPage() {
               })}
             </div>
 
-            <p className="mt-5 text-center text-xs sm:text-sm font-black uppercase tracking-[0.14em] text-[#28E8D0]">
+            <p className="mt-5 text-center text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-[#28E8D0]">
               SETUP HUM KARENGE. AUR CONTENT AAP BANAYENGE!
             </p>
           </div>
         </div>
       </section>
 
-      {/* ==================== 5. FAQS (WARM CREAM PLASTER) ==================== */}
+      {/* ==================== 5. FAQS ==================== */}
       <section
         id="faqs"
-        className="relative w-full bg-[#F2EDE4] text-[#091315] py-7 sm:py-9 lg:py-10 overflow-hidden"
+        className="relative w-full bg-[#F2EDE4] text-[#091315] py-10 sm:py-12 lg:py-14 overflow-x-clip"
       >
         <img
           src="/light-bg.png"
@@ -844,20 +799,19 @@ export default function FunnelPage() {
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
-            <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#091315]/80 mb-1.5">
-              <span className="h-[2px] w-4 bg-[#139A8B]" />
+            <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#091315]/80 mb-1.5">
+              <span className="h-[1.5px] w-4 bg-[#139A8B]" />
               <span>FAQ&apos;S</span>
-              <span className="h-[2px] w-4 bg-[#139A8B]" />
+              <span className="h-[1.5px] w-4 bg-[#139A8B]" />
             </div>
 
-            <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-black tracking-tight leading-[1.1] text-[#091315]">
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-bold tracking-tight leading-[1.15] text-[#091315]">
               Frequently Asked{" "}
               <span className="text-[#139A8B]">Questions.</span>
             </h2>
           </div>
 
-          {/* 2-Column FAQ Grid */}
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 items-start">
+          <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
             {FAQS.map((faq) => {
               const isOpen = openFaqId === faq.id;
               return (
@@ -869,10 +823,10 @@ export default function FunnelPage() {
                     type="button"
                     onClick={() => toggleFaq(faq.id)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-xs sm:text-sm font-extrabold text-[#091315] hover:bg-[#091315]/[0.03] transition cursor-pointer"
+                    className="flex w-full items-center justify-between gap-3 p-4 text-left text-xs sm:text-sm font-bold text-[#091315] hover:bg-[#091315]/[0.03] transition cursor-pointer"
                   >
                     <span className="flex items-center gap-2.5">
-                      <span className="text-[#139A8B] font-black">
+                      <span className="text-[#139A8B] font-bold">
                         {faq.num}.
                       </span>
                       <span>{faq.question}</span>
@@ -885,7 +839,7 @@ export default function FunnelPage() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-4 pb-3.5 pt-2 text-xs sm:text-[13px] leading-relaxed text-[#091315]/80 border-t border-[#091315]/10">
+                    <div className="px-4 pb-4 pt-2.5 text-xs sm:text-[13px] leading-relaxed text-[#091315]/80 border-t border-[#091315]/10">
                       {faq.answer}
                     </div>
                   )}
@@ -894,10 +848,10 @@ export default function FunnelPage() {
             })}
           </div>
 
-          <div className="mt-6 flex justify-center">
+          <div className="mt-7 flex justify-center">
             <a
               href="#consultation"
-              className="inline-flex items-center gap-2 rounded-full bg-[#139A8B] px-6 py-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white hover:bg-[#108275] transition cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#139A8B] px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white hover:bg-[#108275] transition cursor-pointer"
             >
               <span>BUILD MY STUDIO</span>
               <ArrowRight className="h-4 w-4" />
@@ -906,10 +860,10 @@ export default function FunnelPage() {
         </div>
       </section>
 
-      {/* ==================== 6. READY TO BUILD YOUR OWN STUDIO? (DARK STUDIO) ==================== */}
+      {/* ==================== 6. READY TO BUILD YOUR OWN STUDIO? ==================== */}
       <section
         id="consultation"
-        className="relative w-full bg-[#091315] text-[#F3E7D9] py-7 sm:py-9 overflow-hidden"
+        className="relative w-full bg-[#091315] text-[#F3E7D9] py-10 sm:py-12 overflow-x-clip"
       >
         <img
           src="/dark-bg.png"
@@ -928,7 +882,7 @@ export default function FunnelPage() {
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white">
               READY TO BUILD YOUR{" "}
               <span className="text-[#28E8D0]">OWN STUDIO?</span>
             </h2>
@@ -936,7 +890,7 @@ export default function FunnelPage() {
               Your stories deserve more than just a camera roll. Give them a
               space to come to life.
             </p>
-            <p className="mt-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em] text-amber-400">
+            <p className="mt-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-amber-400">
               APNA STUDIO. APNI STORY. APNA BRAND.
             </p>
           </div>
@@ -945,7 +899,7 @@ export default function FunnelPage() {
             href={getWhatsAppBuildHref("READY TO BUILD YOUR OWN STUDIO?")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#28E8D0] px-6 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#091315] shadow-[0_0_24px_rgba(40,232,208,0.28)] hover:bg-[#3df2db] transition cursor-pointer"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#28E8D0] px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#091315] shadow-[0_0_24px_rgba(40,232,208,0.28)] hover:bg-[#3df2db] transition cursor-pointer"
           >
             <span>BUILD MY STUDIO</span>
             <ArrowRight className="h-4 w-4 stroke-[2.3]" />
@@ -965,7 +919,7 @@ export default function FunnelPage() {
           >
             <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
               <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#28E8D0]">
-                KREATIV by founderstudio — Video Preview
+                KREATIVE by Founders Studio — Video Preview
               </div>
               <button
                 type="button"
@@ -984,7 +938,7 @@ export default function FunnelPage() {
                 className="absolute inset-0 h-full w-full object-cover opacity-40"
               />
               <div className="relative z-10 max-w-md space-y-2">
-                <p className="text-base sm:text-xl font-extrabold text-white">
+                <p className="text-base sm:text-xl font-bold text-white">
                   Connect Your VSL Video URL or Embed Here
                 </p>
                 <p className="text-xs sm:text-sm text-[#F3E7D9]/80">

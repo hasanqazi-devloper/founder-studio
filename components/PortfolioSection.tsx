@@ -5,24 +5,24 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Play,
+  MoveHorizontal,
+  Sparkles,
+  MinusCircle,
 } from "lucide-react";
 
 interface ReelSlot {
   label: string;
-  tag: string;
   youtubeUrl: string;
 }
 
 interface TransformationReelPair {
   id: string;
-  orderNumber: string;
-  clientName: string;
+  sampleName: string;
   without: ReelSlot;
-  withFounderStudio: ReelSlot;
+  withFoundersStudio: ReelSlot;
 }
 
-function getYouTubeId(url: string): string {
+function getYouTubeEmbedUrl(url: string): string {
   const trimmed = url.trim();
   if (!trimmed) return "";
 
@@ -30,91 +30,70 @@ function getYouTubeId(url: string): string {
     const parsed = new URL(trimmed);
     const parts = parsed.pathname.split("/").filter(Boolean);
     const shortsIdx = parts.indexOf("shorts");
+    let videoId = "";
 
     if (shortsIdx !== -1 && parts[shortsIdx + 1]) {
-      return parts[shortsIdx + 1];
+      videoId = parts[shortsIdx + 1];
+    } else if (parsed.hostname.includes("youtu.be") && parts[0]) {
+      videoId = parts[0];
+    } else {
+      videoId = parsed.searchParams.get("v") || "";
     }
-    if (parsed.hostname.includes("youtu.be") && parts[0]) {
-      return parts[0];
-    }
-    return parsed.searchParams.get("v") || "";
+
+    return videoId
+      ? `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1`
+      : "";
   } catch {
     return "";
   }
 }
 
-function getYouTubeEmbedUrl(url: string, autoplay = true): string {
-  const videoId = getYouTubeId(url);
-  if (!videoId) return "";
-  return `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3${
-    autoplay ? "&autoplay=1" : ""
-  }`;
-}
-
-function getYouTubePosterUrl(url: string): string {
-  const videoId = getYouTubeId(url);
-  if (!videoId) return "";
-  return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-}
-
 const TRANSFORMATION_REELS: TransformationReelPair[] = [
   {
-    id: "junaid",
-    orderNumber: "01",
-    clientName: "Junaid",
+    id: "sample-1",
+    sampleName: "Sample 1",
     without: {
-      label: "Without Founderstudio",
-      tag: "Before",
+      label: "Without Founders Studio",
       youtubeUrl: "https://youtube.com/shorts/w54PDQIKtzs",
     },
-    withFounderStudio: {
-      label: "With Founderstudio",
-      tag: "After",
+    withFoundersStudio: {
+      label: "With Founders Studio",
       youtubeUrl: "https://youtube.com/shorts/XHpL5dzKzRA",
     },
   },
   {
-    id: "cheema",
-    orderNumber: "02",
-    clientName: "Cheema",
+    id: "sample-2",
+    sampleName: "Sample 2",
     without: {
-      label: "Without Founderstudio",
-      tag: "Before",
+      label: "Without Founders Studio",
       youtubeUrl: "",
     },
-    withFounderStudio: {
-      label: "With Founderstudio",
-      tag: "After",
+    withFoundersStudio: {
+      label: "With Founders Studio",
       youtubeUrl: "",
     },
   },
   {
-    id: "imran",
-    orderNumber: "03",
-    clientName: "Imran",
+    id: "sample-3",
+    sampleName: "Sample 3",
     without: {
-      label: "Without Founderstudio",
-      tag: "Before",
+      label: "Without Founders Studio",
       youtubeUrl: "https://youtube.com/shorts/zzHwvu2GrOw?feature=share",
     },
-    withFounderStudio: {
-      label: "With Founderstudio",
-      tag: "After",
+    withFoundersStudio: {
+      label: "With Founders Studio",
       youtubeUrl: "https://youtube.com/shorts/om-3iHdfJF8?feature=share",
     },
   },
   {
-    id: "baseema",
-    orderNumber: "04",
-    clientName: "Baseema",
+    id: "sample-4",
+    sampleName: "Sample 4",
     without: {
-      label: "Without Founderstudio",
-      tag: "Before",
+      label: "Without Founders Studio",
       youtubeUrl: "https://youtube.com/shorts/h9hsB6nJNo4?feature=share",
     },
-    withFounderStudio: {
-      label: "With Founderstudio",
-      tag: "After",
+    withFoundersStudio: {
+      label: "With Founders Studio",
       youtubeUrl: "https://youtube.com/shorts/II0tnNKqoeA",
     },
   },
@@ -122,14 +101,23 @@ const TRANSFORMATION_REELS: TransformationReelPair[] = [
 
 export default function Portfolio() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const splitBoxRef = useRef<HTMLDivElement | null>(null);
+
   const [isVisible, setIsVisible] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [slideDir, setSlideDir] = useState<"next" | "prev">("next");
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
-  const [playingKeys, setPlayingKeys] = useState<Record<string, boolean>>({});
+
+  const [splitPercent, setSplitPercent] = useState<number>(50);
+  const [isDraggingSplit, setIsDraggingSplit] = useState(false);
 
   const total = TRANSFORMATION_REELS.length;
+  const prevIndex = activeIndex === 0 ? total - 1 : activeIndex - 1;
+  const nextIndex = activeIndex === total - 1 ? 0 : activeIndex + 1;
+
   const currentPair = TRANSFORMATION_REELS[activeIndex];
+  const prevPair = TRANSFORMATION_REELS[prevIndex];
+  const nextPair = TRANSFORMATION_REELS[nextIndex];
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -152,51 +140,87 @@ export default function Portfolio() {
     return () => observer.disconnect();
   }, []);
 
+  const updateSplitFromClientX = (clientX: number) => {
+    const box = splitBoxRef.current;
+    if (!box) return;
+    const rect = box.getBoundingClientRect();
+    const rawPercent = ((clientX - rect.left) / rect.width) * 100;
+    const clamped = Math.max(0, Math.min(100, rawPercent));
+    setSplitPercent(clamped);
+  };
+
+  useEffect(() => {
+    if (!isDraggingSplit) return;
+
+    const onMouseMove = (e: MouseEvent) => {
+      updateSplitFromClientX(e.clientX);
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches[0]) {
+        updateSplitFromClientX(e.touches[0].clientX);
+      }
+    };
+    const stopDrag = () => {
+      setIsDraggingSplit(false);
+    };
+
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("mouseup", stopDrag);
+    window.addEventListener("touchend", stopDrag);
+
+    return () => {
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("mouseup", stopDrag);
+      window.removeEventListener("touchend", stopDrag);
+    };
+  }, [isDraggingSplit]);
+
+  const selectSample = (idx: number) => {
+    setSlideDir(idx >= activeIndex ? "next" : "prev");
+    setActiveIndex(idx);
+    setSplitPercent(50);
+  };
+
   const handlePrev = () => {
-    setSlideDir("prev");
-    setActiveIndex((prev) => (prev === 0 ? total - 1 : prev - 1));
+    selectSample(prevIndex);
   };
 
   const handleNext = () => {
-    setSlideDir("next");
-    setActiveIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
+    selectSample(nextIndex);
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    if (isDraggingSplit) return;
     setTouchStartX(e.touches[0].clientX);
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX === null) return;
+    if (isDraggingSplit || touchStartX === null) return;
     const diff = touchStartX - e.changedTouches[0].clientX;
-    if (diff > 40) handleNext();
-    if (diff < -40) handlePrev();
+    if (diff > 55) handleNext();
+    if (diff < -55) handlePrev();
     setTouchStartX(null);
-  };
-
-  const triggerPlay = (slotKey: string) => {
-    setPlayingKeys((prev) => ({ ...prev, [slotKey]: true }));
   };
 
   const animClass =
     slideDir === "next" ? "animate-pair-next" : "animate-pair-prev";
 
-  const leftKey = `${currentPair.id}-without`;
-  const rightKey = `${currentPair.id}-with`;
-
-  const withoutPoster = getYouTubePosterUrl(currentPair.without.youtubeUrl);
-  const withPoster = getYouTubePosterUrl(
-    currentPair.withFounderStudio.youtubeUrl
-  );
-
-  const withoutEmbedSrc = getYouTubeEmbedUrl(
-    currentPair.without.youtubeUrl,
-    true
-  );
+  const withoutEmbedSrc = getYouTubeEmbedUrl(currentPair.without.youtubeUrl);
   const withEmbedSrc = getYouTubeEmbedUrl(
-    currentPair.withFounderStudio.youtubeUrl,
-    true
+    currentPair.withFoundersStudio.youtubeUrl
   );
+
+  const prevPreviewSrc = getYouTubeEmbedUrl(
+    prevPair.withFoundersStudio.youtubeUrl || prevPair.without.youtubeUrl
+  );
+  const nextPreviewSrc = getYouTubeEmbedUrl(
+    nextPair.withFoundersStudio.youtubeUrl || nextPair.without.youtubeUrl
+  );
+
+  const isWithFocused = splitPercent > 55;
+  const isWithoutFocused = splitPercent < 45;
 
   return (
     <section
@@ -207,22 +231,22 @@ export default function Portfolio() {
       <style jsx>{`
         @keyframes pairSlideRight {
           0% {
-            opacity: 0.4;
-            transform: translateX(18px) scale(0.99);
+            opacity: 0.45;
+            transform: translateX(18px);
           }
           100% {
             opacity: 1;
-            transform: translateX(0) scale(1);
+            transform: translateX(0);
           }
         }
         @keyframes pairSlideLeft {
           0% {
-            opacity: 0.4;
-            transform: translateX(-18px) scale(0.99);
+            opacity: 0.45;
+            transform: translateX(-18px);
           }
           100% {
             opacity: 1;
-            transform: translateX(0) scale(1);
+            transform: translateX(0);
           }
         }
         @keyframes sectionFadeUp {
@@ -236,13 +260,13 @@ export default function Portfolio() {
           }
         }
         .animate-pair-next {
-          animation: pairSlideRight 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          animation: pairSlideRight 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         .animate-pair-prev {
-          animation: pairSlideLeft 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          animation: pairSlideLeft 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         .animate-section-up {
-          animation: sectionFadeUp 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          animation: sectionFadeUp 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
       `}</style>
 
@@ -264,7 +288,7 @@ export default function Portfolio() {
       />
 
       <div
-        className={`relative z-10 mx-auto max-w-3xl px-3 sm:px-6 ${
+        className={`relative z-10 mx-auto max-w-4xl px-3 sm:px-6 ${
           isVisible ? "animate-section-up" : "opacity-0"
         }`}
       >
@@ -281,28 +305,25 @@ export default function Portfolio() {
           </h2>
         </div>
 
-        {/* Minimal Client Switcher Row */}
+        {/* Sample Switcher Row */}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
           {TRANSFORMATION_REELS.map((item, idx) => (
             <button
               key={item.id}
               type="button"
-              onClick={() => {
-                setSlideDir(idx >= activeIndex ? "next" : "prev");
-                setActiveIndex(idx);
-              }}
-              className={`rounded-full px-3 py-1 text-xs font-medium transition-all cursor-pointer ${
+              onClick={() => selectSample(idx)}
+              className={`rounded-full px-3.5 py-1 text-xs font-medium transition-all cursor-pointer ${
                 idx === activeIndex
                   ? "bg-[#091315] text-[#28E8D0]"
                   : "border border-[#091315]/15 bg-[#FAF7F2]/85 text-[#091315]/80 hover:border-[#139A8B]/50 hover:text-[#091315]"
               }`}
             >
-              {item.clientName}
+              {item.sampleName}
             </button>
           ))}
         </div>
 
-        {/* Mobile Top-Bottom / Desktop Side-by-Side Reels */}
+        {/* Carousel with Left/Right Blurred Peek Cards + Center Split Reel */}
         <div
           className="mt-5 flex items-center justify-center gap-2 sm:gap-4"
           onTouchStart={handleTouchStart}
@@ -312,117 +333,166 @@ export default function Portfolio() {
           <button
             type="button"
             onClick={handlePrev}
-            aria-label="Previous client"
+            aria-label="Previous sample"
             className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-[#091315]/15 bg-[#FAF7F2]/90 text-[#091315]/80 hover:border-[#139A8B] hover:text-[#139A8B] transition-colors cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
 
-          {/* 1 Col (Top-Bottom) on Mobile, 2 Cols (Side-by-Side) on md+ */}
-          <div
-            key={`${currentPair.id}-${activeIndex}`}
-            className={`${animClass} grid flex-1 max-w-[310px] sm:max-w-[560px] grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5`}
-          >
-            {/* FIRST / LEFT SLEEK CARD */}
-            <div className="flex flex-col rounded-2xl border border-[#091315]/15 bg-[#FAF7F2]/95 p-2.5 sm:p-3 shadow-[0_6px_20px_rgba(9,19,21,0.06)]">
-              <div className="pb-2 px-1 flex items-center justify-between gap-2 border-b border-[#091315]/10 mb-2">
-                <h3 className="text-sm sm:text-[15px] font-bold tracking-tight text-[#091315]">
-                  {currentPair.without.label}
-                </h3>
-                <span className="rounded-full bg-[#091315]/8 px-2.5 py-0.5 text-[10px] font-semibold text-[#091315]/75 shrink-0">
-                  {currentPair.without.tag}
-                </span>
+          <div className="flex items-center justify-center gap-3 sm:gap-5 flex-1">
+            {/* LEFT BLURRED PEEK CARD */}
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label={`Go to ${prevPair.sampleName}`}
+              className="hidden sm:block relative w-[150px] lg:w-[175px] shrink-0 aspect-[9/16] rounded-2xl overflow-hidden bg-[#091315]/80 border border-[#091315]/10 opacity-55 blur-[2px] scale-[0.94] hover:opacity-75 transition-all cursor-pointer"
+            >
+              {prevPreviewSrc && (
+                <iframe
+                  src={prevPreviewSrc}
+                  loading="lazy"
+                  tabIndex={-1}
+                  title={`${prevPair.sampleName} preview`}
+                  className="h-full w-full pointer-events-none"
+                />
+              )}
+              <div className="absolute inset-0 bg-[#091315]/25" />
+            </button>
+
+            {/* CENTER ACTIVE 9:16 SPLIT REEL */}
+            <div
+              key={`${currentPair.id}-${activeIndex}`}
+              className={`${animClass} w-full max-w-[305px] sm:max-w-[300px] shrink-0`}
+            >
+              <div
+                ref={splitBoxRef}
+                className="relative w-full aspect-[9/16] rounded-2xl overflow-hidden bg-[#091315] shadow-[0_12px_30px_rgba(9,19,21,0.16)] border border-[#091315]/15 select-none"
+              >
+                {/* Right Side Embed: Without Founders Studio */}
+                <div className="absolute inset-0 h-full w-full bg-black">
+                  {withoutEmbedSrc ? (
+                    <iframe
+                      src={withoutEmbedSrc}
+                      loading="lazy"
+                      title={`${currentPair.sampleName} — Without Founders Studio`}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                      className={`h-full w-full ${
+                        isDraggingSplit ? "pointer-events-none" : ""
+                      }`}
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs text-[#F3E7D9]/65">
+                      <span>Coming soon</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Left Clipped Embed: With Founders Studio */}
+                <div
+                  className="absolute inset-0 h-full w-full overflow-hidden bg-black"
+                  style={{
+                    clipPath: `inset(0 ${100 - splitPercent}% 0 0)`,
+                  }}
+                >
+                  {withEmbedSrc ? (
+                    <iframe
+                      src={withEmbedSrc}
+                      loading="lazy"
+                      title={`${currentPair.sampleName} — With Founders Studio`}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                      className={`h-full w-full ${
+                        isDraggingSplit ? "pointer-events-none" : ""
+                      }`}
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs text-[#F3E7D9]/65">
+                      <span>Coming soon</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Center Vertical Line & Full-Range Slider Handle */}
+                <div
+                  className="pointer-events-none absolute top-0 bottom-0 z-10 w-[2px] bg-white/95 shadow-[0_0_8px_rgba(0,0,0,0.4)]"
+                  style={{ left: `${splitPercent}%` }}
+                />
+
+                <button
+                  type="button"
+                  aria-label="Drag slider left or right to compare With and Without Founders Studio"
+                  onMouseDown={() => setIsDraggingSplit(true)}
+                  onTouchStart={() => setIsDraggingSplit(true)}
+                  style={{ left: `${splitPercent}%` }}
+                  className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#091315] shadow-[0_4px_16px_rgba(0,0,0,0.38)] hover:scale-105 active:scale-95 transition-transform cursor-ew-resize"
+                >
+                  <MoveHorizontal className="h-4 w-4 stroke-[2.3]" />
+                </button>
+
+                {/* Attractive Badge: With Founders Studio */}
+                <button
+                  type="button"
+                  onClick={() => setSplitPercent(100)}
+                  className={`absolute bottom-3 left-2.5 z-20 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] sm:text-[11px] font-bold tracking-wide backdrop-blur-md shadow-lg transition-all duration-200 cursor-pointer ${
+                    isWithoutFocused
+                      ? "opacity-40 blur-[1.5px] scale-95 bg-[#091315]/75 text-[#28E8D0]/80 border border-[#28E8D0]/20"
+                      : isWithFocused
+                        ? "opacity-100 blur-0 scale-105 bg-gradient-to-r from-[#139A8B] to-[#0E7A6E] text-white ring-2 ring-[#28E8D0]"
+                        : "opacity-100 blur-0 scale-100 bg-[#091315]/90 text-[#28E8D0] border border-[#28E8D0]/50 hover:bg-[#139A8B] hover:text-white"
+                  }`}
+                >
+                  <Sparkles className="h-3 w-3 shrink-0" />
+                  <span>With Founders Studio</span>
+                </button>
+
+                {/* Attractive Badge: Without Founders Studio */}
+                <button
+                  type="button"
+                  onClick={() => setSplitPercent(0)}
+                  className={`absolute bottom-3 right-2.5 z-20 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] sm:text-[11px] font-bold tracking-wide backdrop-blur-md shadow-lg transition-all duration-200 cursor-pointer ${
+                    isWithFocused
+                      ? "opacity-40 blur-[1.5px] scale-95 bg-[#091315]/75 text-amber-300/75 border border-amber-400/20"
+                      : isWithoutFocused
+                        ? "opacity-100 blur-0 scale-105 bg-gradient-to-r from-amber-400 to-amber-500 text-[#091315] ring-2 ring-white"
+                        : "opacity-100 blur-0 scale-100 bg-[#091315]/90 text-amber-300 border border-amber-400/45 hover:bg-amber-400 hover:text-[#091315]"
+                  }`}
+                >
+                  <MinusCircle className="h-3 w-3 shrink-0" />
+                  <span>Without Founders Studio</span>
+                </button>
               </div>
 
-              <div className="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#091315] relative">
-                {!withoutEmbedSrc ? (
-                  <div className="flex h-full w-full items-center justify-center p-3 text-center text-xs text-[#F3E7D9]/60">
-                    <span>Coming soon</span>
-                  </div>
-                ) : playingKeys[leftKey] ? (
-                  <iframe
-                    src={withoutEmbedSrc}
-                    title={`${currentPair.clientName} — Without Founderstudio`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    className="h-full w-full"
-                  />
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => triggerPlay(leftKey)}
-                    aria-label={`Play ${currentPair.clientName} without founderstudio reel`}
-                    className="group relative h-full w-full flex items-center justify-center cursor-pointer overflow-hidden"
-                  >
-                    {withoutPoster && (
-                      <img
-                        src={withoutPoster}
-                        alt={`${currentPair.clientName} without founderstudio`}
-                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                      />
-                    )}
-                    <div className="pointer-events-none absolute inset-0 bg-black/15" />
-                    <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-[#091315]/85 text-white backdrop-blur-xs transition-transform duration-200 group-hover:scale-110">
-                      <Play className="h-5 w-5 fill-current translate-x-[1px]" />
-                    </span>
-                  </button>
-                )}
-              </div>
+              <p className="mt-2.5 text-center text-[11px] font-medium text-[#091315]/75">
+                Slide left or right — or tap a badge to focus
+              </p>
             </div>
 
-            {/* SECOND / RIGHT SLEEK CARD */}
-            <div className="flex flex-col rounded-2xl border border-[#139A8B]/50 bg-[#FAF7F2] p-2.5 sm:p-3 shadow-[0_8px_24px_rgba(19,154,139,0.14)]">
-              <div className="pb-2 px-1 flex items-center justify-between gap-2 border-b border-[#139A8B]/20 mb-2">
-                <h3 className="text-sm sm:text-[15px] font-bold tracking-tight text-[#091315]">
-                  {currentPair.withFounderStudio.label}
-                </h3>
-                <span className="rounded-full bg-[#139A8B]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#0F766E] shrink-0">
-                  {currentPair.withFounderStudio.tag}
-                </span>
-              </div>
-
-              <div className="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#091315] relative">
-                {!withEmbedSrc ? (
-                  <div className="flex h-full w-full items-center justify-center p-3 text-center text-xs text-[#F3E7D9]/60">
-                    <span>Coming soon</span>
-                  </div>
-                ) : playingKeys[rightKey] ? (
-                  <iframe
-                    src={withEmbedSrc}
-                    title={`${currentPair.clientName} — With Founderstudio`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    className="h-full w-full"
-                  />
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => triggerPlay(rightKey)}
-                    aria-label={`Play ${currentPair.clientName} with founderstudio reel`}
-                    className="group relative h-full w-full flex items-center justify-center cursor-pointer overflow-hidden"
-                  >
-                    {withPoster && (
-                      <img
-                        src={withPoster}
-                        alt={`${currentPair.clientName} with founderstudio`}
-                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                      />
-                    )}
-                    <div className="pointer-events-none absolute inset-0 bg-black/10" />
-                    <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-[#139A8B] text-white shadow-md transition-transform duration-200 group-hover:scale-110">
-                      <Play className="h-5 w-5 fill-current translate-x-[1px]" />
-                    </span>
-                  </button>
-                )}
-              </div>
-            </div>
+            {/* RIGHT BLURRED PEEK CARD */}
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label={`Go to ${nextPair.sampleName}`}
+              className="hidden sm:block relative w-[150px] lg:w-[175px] shrink-0 aspect-[9/16] rounded-2xl overflow-hidden bg-[#091315]/80 border border-[#091315]/10 opacity-55 blur-[2px] scale-[0.94] hover:opacity-75 transition-all cursor-pointer"
+            >
+              {nextPreviewSrc && (
+                <iframe
+                  src={nextPreviewSrc}
+                  loading="lazy"
+                  tabIndex={-1}
+                  title={`${nextPair.sampleName} preview`}
+                  className="h-full w-full pointer-events-none"
+                />
+              )}
+              <div className="absolute inset-0 bg-[#091315]/25" />
+            </button>
           </div>
 
           {/* Next Button */}
           <button
             type="button"
             onClick={handleNext}
-            aria-label="Next client"
+            aria-label="Next sample"
             className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-[#091315]/15 bg-[#FAF7F2]/90 text-[#091315]/80 hover:border-[#139A8B] hover:text-[#139A8B] transition-colors cursor-pointer"
           >
             <ChevronRight className="h-4 w-4" />
@@ -430,7 +500,7 @@ export default function Portfolio() {
         </div>
 
         {/* Clean CTA */}
-        <div className="mt-6 flex justify-center">
+        <div className="mt-5 flex justify-center">
           <a
             href="#packages"
             className="inline-flex items-center gap-2 rounded-full bg-[#139A8B] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#108275] transition-colors cursor-pointer"

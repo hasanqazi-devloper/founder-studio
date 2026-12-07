@@ -127,11 +127,13 @@ export default function Navbar() {
           <Link
             href="/kreative"
             onClick={() => setMenuOpen(false)}
-            className="mt-2 flex w-full items-baseline justify-center gap-1.5 rounded-full border border-[#28E8D0]/45 bg-[#0E1C1F] px-4 py-2.5 text-sm font-bold text-[#F3E7D9] hover:border-[#28E8D0] hover:text-[#28E8D0] transition-colors"
+            className="mt-2 flex w-full flex-col items-center justify-center rounded-2xl border border-[#28E8D0] bg-[#0E1C1F] px-4 py-2.5 text-[#F3E7D9] hover:border-[#28E8D0] hover:bg-[#112428] transition-all"
           >
-            <span>Kreative</span>
-            <span className="text-[11px] font-medium text-[#F3E7D9]/70">
-              by founderstudio
+            <span className="text-lg font-bold tracking-tight leading-none text-white">
+              Kreative
+            </span>
+            <span className="mt-1 text-[10px] font-medium tracking-wide leading-none text-[#28E8D0]/85">
+              by Founders Studio
             </span>
           </Link>
 

@@ -126,7 +126,7 @@ export default function ClientsSection() {
 
           <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12] text-[#F3E7D9]">
             Collaborated with{" "}
-            <span className="text-[#1DB9A5]">We make the Show.</span>
+            {/* <span className="text-[#1DB9A5]">We make the Show.</span> */}
           </h2>
         </div>
 
