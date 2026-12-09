@@ -7,10 +7,10 @@ import {
   ChevronRight,
   MoveHorizontal,
   Sparkles,
-  MinusCircle,
 } from "lucide-react";
 
 interface ReelSlot {
+  tag: string;
   label: string;
   youtubeUrl: string;
 }
@@ -18,8 +18,8 @@ interface ReelSlot {
 interface TransformationReelPair {
   id: string;
   sampleName: string;
-  without: ReelSlot;
-  withFoundersStudio: ReelSlot;
+  before: ReelSlot;
+  after: ReelSlot;
 }
 
 function getYouTubeEmbedUrl(url: string): string {
@@ -52,11 +52,13 @@ const TRANSFORMATION_REELS: TransformationReelPair[] = [
   {
     id: "sample-1",
     sampleName: "Sample 1",
-    without: {
+    before: {
+      tag: "BEFORE",
       label: "Without Founders Studio",
       youtubeUrl: "https://youtube.com/shorts/w54PDQIKtzs",
     },
-    withFoundersStudio: {
+    after: {
+      tag: "AFTER",
       label: "With Founders Studio",
       youtubeUrl: "https://youtube.com/shorts/XHpL5dzKzRA",
     },
@@ -64,37 +66,57 @@ const TRANSFORMATION_REELS: TransformationReelPair[] = [
   {
     id: "sample-2",
     sampleName: "Sample 2",
-    without: {
+    before: {
+      tag: "BEFORE",
       label: "Without Founders Studio",
-      youtubeUrl: "",
+      youtubeUrl: "https://youtube.com/shorts/4MMEAfK6yRM?feature=share",
     },
-    withFoundersStudio: {
+    after: {
+      tag: "AFTER",
       label: "With Founders Studio",
-      youtubeUrl: "",
+      youtubeUrl: "https://youtube.com/shorts/2xxiInMw54I?feature=share",
     },
   },
   {
     id: "sample-3",
     sampleName: "Sample 3",
-    without: {
+    before: {
+      tag: "BEFORE",
       label: "Without Founders Studio",
-      youtubeUrl: "https://youtube.com/shorts/zzHwvu2GrOw?feature=share",
+      youtubeUrl: "https://youtube.com/shorts/h9hsB6nJNo4?feature=share",
     },
-    withFoundersStudio: {
+    after: {
+      tag: "AFTER",
       label: "With Founders Studio",
-      youtubeUrl: "https://youtube.com/shorts/om-3iHdfJF8?feature=share",
+      youtubeUrl: "https://youtube.com/shorts/II0tnNKqoeA",
     },
   },
   {
     id: "sample-4",
     sampleName: "Sample 4",
-    without: {
+    before: {
+      tag: "BEFORE",
       label: "Without Founders Studio",
-      youtubeUrl: "https://youtube.com/shorts/h9hsB6nJNo4?feature=share",
+      youtubeUrl: "https://youtube.com/shorts/zzHwvu2GrOw?feature=share",
     },
-    withFoundersStudio: {
+    after: {
+      tag: "AFTER",
       label: "With Founders Studio",
-      youtubeUrl: "https://youtube.com/shorts/II0tnNKqoeA",
+      youtubeUrl: "https://youtube.com/shorts/om-3iHdfJF8?feature=share",
+    },
+  },
+  {
+    id: "sample-5",
+    sampleName: "Sample 5",
+    before: {
+      tag: "BEFORE",
+      label: "Without Founders Studio",
+      youtubeUrl: "https://youtube.com/shorts/xq5f7o_86u4?feature=share",
+    },
+    after: {
+      tag: "AFTER",
+      label: "With Founders Studio",
+      youtubeUrl: "https://youtube.com/shorts/2o-YN9Ziy88?feature=share",
     },
   },
 ];
@@ -108,6 +130,7 @@ export default function Portfolio() {
   const [slideDir, setSlideDir] = useState<"next" | "prev">("next");
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
+  // Left = Before ("Without Founders Studio"), Right = After ("With Founders Studio")
   const [splitPercent, setSplitPercent] = useState<number>(50);
   const [isDraggingSplit, setIsDraggingSplit] = useState(false);
 
@@ -207,26 +230,25 @@ export default function Portfolio() {
   const animClass =
     slideDir === "next" ? "animate-pair-next" : "animate-pair-prev";
 
-  const withoutEmbedSrc = getYouTubeEmbedUrl(currentPair.without.youtubeUrl);
-  const withEmbedSrc = getYouTubeEmbedUrl(
-    currentPair.withFoundersStudio.youtubeUrl
-  );
+  const beforeEmbedSrc = getYouTubeEmbedUrl(currentPair.before.youtubeUrl);
+  const afterEmbedSrc = getYouTubeEmbedUrl(currentPair.after.youtubeUrl);
 
   const prevPreviewSrc = getYouTubeEmbedUrl(
-    prevPair.withFoundersStudio.youtubeUrl || prevPair.without.youtubeUrl
+    prevPair.after.youtubeUrl || prevPair.before.youtubeUrl
   );
   const nextPreviewSrc = getYouTubeEmbedUrl(
-    nextPair.withFoundersStudio.youtubeUrl || nextPair.without.youtubeUrl
+    nextPair.after.youtubeUrl || nextPair.before.youtubeUrl
   );
 
-  const isWithFocused = splitPercent > 55;
-  const isWithoutFocused = splitPercent < 45;
+  // Left = Before, Right = After
+  const isBeforeFocused = splitPercent > 55;
+  const isAfterFocused = splitPercent < 45;
 
   return (
     <section
       ref={sectionRef}
       id="portfolio"
-      className="relative w-full bg-[#F2EDE4] text-[#091315] py-7 sm:py-9 lg:py-11 overflow-hidden"
+      className="relative w-full bg-[#F2EDE4] text-[#091315] py-8 sm:py-10 lg:py-12 overflow-hidden"
     >
       <style jsx>{`
         @keyframes pairSlideRight {
@@ -305,16 +327,16 @@ export default function Portfolio() {
           </h2>
         </div>
 
-        {/* Sample Switcher Row */}
+        {/* Sample Switcher Row (Sample 1 to Sample 5) */}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
           {TRANSFORMATION_REELS.map((item, idx) => (
             <button
               key={item.id}
               type="button"
               onClick={() => selectSample(idx)}
-              className={`rounded-full px-3.5 py-1 text-xs font-medium transition-all cursor-pointer ${
+              className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
                 idx === activeIndex
-                  ? "bg-[#091315] text-[#28E8D0]"
+                  ? "bg-[#091315] text-[#28E8D0] shadow-xs"
                   : "border border-[#091315]/15 bg-[#FAF7F2]/85 text-[#091315]/80 hover:border-[#139A8B]/50 hover:text-[#091315]"
               }`}
             >
@@ -362,19 +384,70 @@ export default function Portfolio() {
             {/* CENTER ACTIVE 9:16 SPLIT REEL */}
             <div
               key={`${currentPair.id}-${activeIndex}`}
-              className={`${animClass} w-full max-w-[305px] sm:max-w-[300px] shrink-0`}
+              className={`${animClass} w-full max-w-[310px] sm:max-w-[312px] shrink-0`}
             >
+              {/* Clean, Easy-to-Read Before / After Header Bar Above Reel */}
+              <div className="mb-2 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSplitPercent(100)}
+                  className={`flex flex-col items-start rounded-xl px-3 py-2 text-left transition-all cursor-pointer ${
+                    isAfterFocused
+                      ? "opacity-45 blur-[1px] bg-[#FAF7F2]/75 border border-[#091315]/12"
+                      : isBeforeFocused
+                        ? "bg-[#091315] text-white border border-[#091315] shadow-md"
+                        : "bg-[#FAF7F2] text-[#091315] border border-[#091315]/20 hover:border-[#091315]"
+                  }`}
+                >
+                  <span
+                    className={`text-[9px] font-bold tracking-[0.16em] uppercase ${
+                      isBeforeFocused ? "text-amber-300" : "text-amber-700"
+                    }`}
+                  >
+                    {currentPair.before.tag}
+                  </span>
+                  <span className="text-[11px] sm:text-xs font-bold leading-tight mt-0.5">
+                    {currentPair.before.label}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSplitPercent(0)}
+                  className={`flex flex-col items-end rounded-xl px-3 py-2 text-right transition-all cursor-pointer ${
+                    isBeforeFocused
+                      ? "opacity-45 blur-[1px] bg-[#FAF7F2]/75 border border-[#091315]/12"
+                      : isAfterFocused
+                        ? "bg-[#139A8B] text-white border border-[#139A8B] shadow-md"
+                        : "bg-[#FAF7F2] text-[#091315] border border-[#139A8B]/45 hover:border-[#139A8B]"
+                  }`}
+                >
+                  <span
+                    className={`inline-flex items-center gap-1 text-[9px] font-bold tracking-[0.16em] uppercase ${
+                      isAfterFocused ? "text-[#28E8D0]" : "text-[#0F766E]"
+                    }`}
+                  >
+                    <Sparkles className="h-2.5 w-2.5" />
+                    <span>{currentPair.after.tag}</span>
+                  </span>
+                  <span className="text-[11px] sm:text-xs font-bold leading-tight mt-0.5">
+                    {currentPair.after.label}
+                  </span>
+                </button>
+              </div>
+
+              {/* 9:16 Video Comparison Box */}
               <div
                 ref={splitBoxRef}
                 className="relative w-full aspect-[9/16] rounded-2xl overflow-hidden bg-[#091315] shadow-[0_12px_30px_rgba(9,19,21,0.16)] border border-[#091315]/15 select-none"
               >
-                {/* Right Side Embed: Without Founders Studio */}
+                {/* Right Side Embed: AFTER ("With Founders Studio") */}
                 <div className="absolute inset-0 h-full w-full bg-black">
-                  {withoutEmbedSrc ? (
+                  {afterEmbedSrc ? (
                     <iframe
-                      src={withoutEmbedSrc}
+                      src={afterEmbedSrc}
                       loading="lazy"
-                      title={`${currentPair.sampleName} — Without Founders Studio`}
+                      title={`${currentPair.sampleName} — With Founders Studio (After)`}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowFullScreen
                       className={`h-full w-full ${
@@ -388,18 +461,18 @@ export default function Portfolio() {
                   )}
                 </div>
 
-                {/* Left Clipped Embed: With Founders Studio */}
+                {/* Left Clipped Embed: BEFORE ("Without Founders Studio") */}
                 <div
                   className="absolute inset-0 h-full w-full overflow-hidden bg-black"
                   style={{
                     clipPath: `inset(0 ${100 - splitPercent}% 0 0)`,
                   }}
                 >
-                  {withEmbedSrc ? (
+                  {beforeEmbedSrc ? (
                     <iframe
-                      src={withEmbedSrc}
+                      src={beforeEmbedSrc}
                       loading="lazy"
-                      title={`${currentPair.sampleName} — With Founders Studio`}
+                      title={`${currentPair.sampleName} — Without Founders Studio (Before)`}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowFullScreen
                       className={`h-full w-full ${
@@ -413,59 +486,33 @@ export default function Portfolio() {
                   )}
                 </div>
 
-                {/* Center Vertical Line & Full-Range Slider Handle */}
+                {/* Bold Center Divider Line & Slider Handle */}
                 <div
-                  className="pointer-events-none absolute top-0 bottom-0 z-10 w-[2px] bg-white/95 shadow-[0_0_8px_rgba(0,0,0,0.4)]"
+                  className="pointer-events-none absolute top-0 bottom-0 z-10 w-[3px] bg-white shadow-[0_0_12px_rgba(0,0,0,0.6)]"
                   style={{ left: `${splitPercent}%` }}
                 />
 
                 <button
                   type="button"
-                  aria-label="Drag slider left or right to compare With and Without Founders Studio"
+                  aria-label="Drag slider left or right to compare Before and After"
                   onMouseDown={() => setIsDraggingSplit(true)}
                   onTouchStart={() => setIsDraggingSplit(true)}
                   style={{ left: `${splitPercent}%` }}
-                  className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#091315] shadow-[0_4px_16px_rgba(0,0,0,0.38)] hover:scale-105 active:scale-95 transition-transform cursor-ew-resize"
+                  className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#139A8B] bg-white text-[#091315] shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:scale-105 active:scale-95 transition-transform cursor-ew-resize"
                 >
-                  <MoveHorizontal className="h-4 w-4 stroke-[2.3]" />
-                </button>
-
-                {/* Attractive Badge: With Founders Studio */}
-                <button
-                  type="button"
-                  onClick={() => setSplitPercent(100)}
-                  className={`absolute bottom-3 left-2.5 z-20 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] sm:text-[11px] font-bold tracking-wide backdrop-blur-md shadow-lg transition-all duration-200 cursor-pointer ${
-                    isWithoutFocused
-                      ? "opacity-40 blur-[1.5px] scale-95 bg-[#091315]/75 text-[#28E8D0]/80 border border-[#28E8D0]/20"
-                      : isWithFocused
-                        ? "opacity-100 blur-0 scale-105 bg-gradient-to-r from-[#139A8B] to-[#0E7A6E] text-white ring-2 ring-[#28E8D0]"
-                        : "opacity-100 blur-0 scale-100 bg-[#091315]/90 text-[#28E8D0] border border-[#28E8D0]/50 hover:bg-[#139A8B] hover:text-white"
-                  }`}
-                >
-                  <Sparkles className="h-3 w-3 shrink-0" />
-                  <span>With Founders Studio</span>
-                </button>
-
-                {/* Attractive Badge: Without Founders Studio */}
-                <button
-                  type="button"
-                  onClick={() => setSplitPercent(0)}
-                  className={`absolute bottom-3 right-2.5 z-20 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] sm:text-[11px] font-bold tracking-wide backdrop-blur-md shadow-lg transition-all duration-200 cursor-pointer ${
-                    isWithFocused
-                      ? "opacity-40 blur-[1.5px] scale-95 bg-[#091315]/75 text-amber-300/75 border border-amber-400/20"
-                      : isWithoutFocused
-                        ? "opacity-100 blur-0 scale-105 bg-gradient-to-r from-amber-400 to-amber-500 text-[#091315] ring-2 ring-white"
-                        : "opacity-100 blur-0 scale-100 bg-[#091315]/90 text-amber-300 border border-amber-400/45 hover:bg-amber-400 hover:text-[#091315]"
-                  }`}
-                >
-                  <MinusCircle className="h-3 w-3 shrink-0" />
-                  <span>Without Founders Studio</span>
+                  <MoveHorizontal className="h-5 w-5 stroke-[2.6]" />
                 </button>
               </div>
 
-              <p className="mt-2.5 text-center text-[11px] font-medium text-[#091315]/75">
-                Slide left or right — or tap a badge to focus
-              </p>
+              {/* Bold, Clear Slider Guide Text Below Reel */}
+              <div className="mt-3 text-center">
+                <p className="text-xs sm:text-sm font-bold tracking-tight text-[#091315]">
+                  Slide Left &amp; Right to Compare Before vs. After
+                </p>
+                <p className="mt-0.5 text-[11px] sm:text-xs font-semibold text-[#091315]/75">
+                  Left: Without Founders Studio · Right: With Founders Studio
+                </p>
+              </div>
             </div>
 
             {/* RIGHT BLURRED PEEK CARD */}

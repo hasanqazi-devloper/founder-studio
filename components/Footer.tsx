@@ -18,11 +18,16 @@ const SUPPORT_LINKS = [
 ];
 
 const SOCIAL_LINKS: { name: string; href: string; platform: SocialPlatform }[] = [
-  { name: "YouTube", href: "#youtube", platform: "youtube" },
-  { name: "Instagram", href: "#instagram", platform: "instagram" },
-  // { name: "LinkedIn", href: "#linkedin", platform: "linkedin" },
-  // { name: "TikTok", href: "#tiktok", platform: "tiktok" },
-  { name: "Facebook", href: "#facebook", platform: "facebook" },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/founder.studios",
+    platform: "instagram",
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/share/1AFAQgzYcZ/?mibextid=wwXIfr",
+    platform: "facebook",
+  },
 ];
 
 function SocialBrandIcon({ platform }: { platform: SocialPlatform }) {
@@ -49,18 +54,18 @@ function SocialBrandIcon({ platform }: { platform: SocialPlatform }) {
           <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
         </svg>
       );
-    // case "linkedin":
-    //   return (
-    //     <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
-    //       <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A1.99 1.99 0 1 0 5.27 7.48 1.99 1.99 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
-    //     </svg>
-    //   );
-    // case "tiktok":
-    //   return (
-    //     <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
-    //       <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z" />
-    //     </svg>
-    //   );
+    case "linkedin":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
+          <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A1.99 1.99 0 1 0 5.27 7.48 1.99 1.99 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+        </svg>
+      );
+    case "tiktok":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z" />
+        </svg>
+      );
     case "facebook":
       return (
         <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
@@ -231,6 +236,8 @@ export default function Footer() {
                 <a
                   key={social.name}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={social.name}
                   className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-white/85 hover:scale-110 hover:border-[#28E8D0]/65 hover:text-[#28E8D0] hover:bg-white/[0.08] hover:shadow-[0_0_14px_rgba(40,232,208,0.25)] transition-all duration-200"
                 >
